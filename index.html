@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>मुंगेली धान उपार्जन मास्टर रिपोर्ट (2025-26 बनाम 2026-27) | v69</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', Arial, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; }
+    .topbar {
+      background: #1e3a5f; color: #fff; padding: 12px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .topbar h1 { margin: 0; font-size: 17px; }
+    .topbar small { display: block; font-size: 11px; opacity: 0.92; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    button {
+      background: #1e3a5f; color: #fff; border: none; padding: 7px 12px;
+      border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;
+    }
+    button.green { background: #0f766e; }
+    button.slate { background: #334155; }
+    button.red { background: #991b1b; }
+    .status {
+      margin: 10px; padding: 8px 12px; background: #dcfce7;
+      color: #14532d; border-radius: 6px; font-size: 12px; font-weight: 600;
+    }
+    .panel {
+      background: #fff; margin: 10px; padding: 12px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .panel-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;
+    }
+    .panel-head h3 { margin: 0; font-size: 14px; color: #1e3a5f; }
+    .upload-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); gap: 12px;
+    }
+    .upload-card {
+      border: 1.5px solid #cbd5e1; background: #fff; padding: 12px; border-radius: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .upload-card.primary { border-color: #385723; background: #f4fbf6; }
+    .upload-card.nov { border-color: #1d6fa5; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-size: 13px; font-weight: 700; color: #1e3a5f; }
+    .card-sub { font-size: 11px; color: #475569; margin-top: 2px; }
+    .badge {
+      background: #e2e8f0; color: #1e293b; font-size: 11px; font-weight: 700;
+      padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .pill-all { background: #0f766e; color: #fff; padding: 5px 10px; border-radius: 6px; font-size: 11.5px; }
+    .pill-uncheck { background: #fef3c7; color: #92400e; padding: 5px 10px; border-radius: 6px; font-size: 11.5px; border: 1px solid #f59e0b; }
+    .pill-clear { background: #fee2e2; color: #991b1b; padding: 5px 10px; border-radius: 6px; font-size: 11.5px; border: 1px solid #f87171; }
+    .pill-reset { background: #ede9fe; color: #5b21b6; padding: 5px 10px; border-radius: 6px; font-size: 11.5px; border: 1px solid #a78bfa; }
+    .pill-preview { background: #dbeafe; color: #1e40af; padding: 5px 10px; border-radius: 6px; font-size: 11.5px; border: 1px solid #93c5fd; }
+    .file-list { font-size: 11px; color: #334155; display: flex; flex-direction: column; gap: 3px; }
+    .file-item { display: flex; align-items: center; gap: 5px; background: #f8fafc; padding: 3px 6px; border-radius: 4px; border: 1px solid #e2e8f0; }
+    .sheet-container {
+      margin: 10px; background: #fff; padding: 10px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08); overflow-x: auto;
+    }
+    .month-block { margin-bottom: 18px; page-break-inside: avoid; }
+    .block-title {
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: 15px; color: #1e3a5f; margin-bottom: 4px; padding: 0 4px;
+    }
+    table.comp-table { width: 100%; border-collapse: collapse; font-size: 10.2px; color: #000; }
+    table.comp-table th, table.comp-table td { border: 1px solid #000; padding: 3px 4px; text-align: center; }
+    th.hdr-blue { background: #2f5597; color: #fff; }
+    th.hdr-green { background: #385723; color: #fff; }
+    th.sub-blue { background: #d9e1f2; color: #000; }
+    th.sub-green { background: #e2efda; color: #000; }
+    td.num { text-align: right; }
+    td.sep-col { width: 6px; background: #fff; border-top: none; border-bottom: none; }
+    tr.total-row td { background: #e2e8f0; font-weight: 700; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none;
+      align-items: center; justify-content: center; z-index: 999; padding: 12px;
+    }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 820px; border-radius: 10px;
+      padding: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .modal-box iframe { width: 100%; height: 460px; border: 1px solid #94a3b8; border-radius: 6px; }
+    @media print {
+      @page { size: A4 portrait; margin: 5mm; }
+      .topbar, .panel, .status, .modal-backdrop { display: none !important; }
+      table.comp-table { font-size: 8.2px; }
+    }
+  
+    button.wa { background: #15803d; }
+    .summary-panel {
+      background: #fff; margin: 10px; padding: 14px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-left: 5px solid #15803d;
+    }
+    .summary-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .summary-head h2 { margin: 0; font-size: 15px; color: #14532d; }
+    table.sum-table { width: 100%; border-collapse: collapse; font-size: 11.5px; color: #000; }
+    table.sum-table th, table.sum-table td { border: 1px solid #000; padding: 5px 7px; text-align: center; }
+    table.sum-table th { background: #14532d; color: #fff; }
+    table.sum-table td.num { text-align: right; }
+    table.sum-table tr.grand-row td { background: #dcfce7; font-weight: 700; }
+    @media print {
+      .summary-panel { box-shadow: none; border-left: none; page-break-after: always; }
+    }
+
+  
+    .summary-panel .btn-group button {
+      border: 1px solid #94a3b8;
+      font-weight: 700;
+    }
+    .summary-panel .btn-group button.green {
+      background: #e6f4ea;
+      color: #137333;
+      border-color: #81c995;
+    }
+    .summary-panel .btn-group button.wa {
+      background: #e8f5e9;
+      color: #1b5e20;
+      border-color: #a5d6a7;
+    }
+    .summary-panel .btn-group button.slate {
+      background: #f1f5f9;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+
+  
+    body { margin: 0; background: #f8fafc; color: #0f172a; }
+    .topbar {
+      background: #e8eef6; color: #0f172a; padding: 12px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .topbar h1 { margin: 0; font-size: 17px; color: #0f172a; }
+    .topbar small { display: block; font-size: 11px; color: #334155; opacity: 1; }
+    button {
+      background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; padding: 7px 12px;
+      border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;
+    }
+    button.green { background: #dcfce7; color: #14532d; border-color: #86efac; }
+    button.wa { background: #e6f4ea; color: #137333; border-color: #81c995; }
+    button.slate { background: #f1f5f9; color: #1e293b; border-color: #cbd5e1; }
+    button.red { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .modal-box {
+      background: #ffffff; color: #0f172a; width: 100%; max-width: 820px; border-radius: 10px;
+      padding: 14px; box-shadow: 0 12px 32px rgba(15,23,42,0.16); border: 1px solid #cbd5e1;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+      background: #f1f5f9; color: #0f172a; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+    }
+    table.sum-table th { background: #e6f4ea; color: #14532d; border: 1px solid #334155; }
+    th.hdr-blue { background: #dbeafe; color: #1e3a8a; }
+    th.hdr-green { background: #dcfce7; color: #14532d; }
+    th.sub-blue { background: #eff6ff; color: #0f172a; }
+    th.sub-green { background: #f0fdf4; color: #0f172a; }
+
+  
+    #loginGateOverlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 55%, #064e3b 55%, #064e3b 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px; gap: 14px; overflow-y: auto;
+    }
+    .login-card {
+      width: 100%; max-width: 440px; background: #ffffff;
+      border-radius: 18px; padding: 26px 24px;
+      box-shadow: 0 18px 42px rgba(6, 78, 59, 0.22);
+      border: 1px solid #bbf7d0; text-align: left;
+    }
+    .login-card h2 {
+      margin: 0 0 6px; font-size: 22px; color: #0f172a; text-align: center; font-weight: 800;
+    }
+    .login-sub {
+      text-align: center; font-size: 13px; color: #475569; margin-bottom: 20px;
+    }
+    .login-field { margin-bottom: 14px; }
+    .login-field label { display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .login-input-wrap { position: relative; display: flex; align-items: center; }
+    .login-input-wrap input {
+      width: 100%; padding: 13px 44px 13px 14px; font-size: 15px;
+      border: 1.5px solid #cbd5e1; border-radius: 12px; outline: none; color: #0f172a; background: #fff;
+    }
+    .login-input-wrap input:focus { border-color: #0f766e; }
+    .eye-btn {
+      position: absolute; right: 10px; background: transparent; border: none;
+      color: #64748b; font-size: 18px; cursor: pointer; padding: 4px 6px;
+    }
+    .login-remember {
+      display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #334155;
+      margin: 10px 0 18px; font-weight: 600;
+    }
+    .login-remember input { width: 18px; height: 18px; accent-color: #0f766e; cursor: pointer; }
+    .login-submit {
+      width: 100%; padding: 13px 16px; border-radius: 12px; border: none;
+      background: #0f766e; color: #ffffff; font-size: 16px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .login-submit:hover { background: #115e59; }
+    .login-reset {
+      display: block; width: 100%; margin-top: 14px; background: transparent; border: none;
+      color: #0f766e; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer;
+    }
+    .login-footer {
+      margin-top: 14px; text-align: center; font-size: 12px; color: #64748b;
+    }
+    .login-error {
+      margin-top: 10px; padding: 8px 12px; border-radius: 8px;
+      background: #fee2e2; color: #991b1b; font-size: 12.5px; font-weight: 700; display: none;
+    }
+    .pwa-banner-card {
+      width: 100%; max-width: 440px; background: #065f46; color: #ffffff;
+      border-radius: 16px; padding: 16px 18px; border: 1px solid #10b981;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+    .pwa-banner-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pwa-install-btn {
+      background: #f59e0b; color: #0f172a; border: none; border-radius: 10px;
+      padding: 10px 16px; font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .pwa-hint {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2);
+      font-size: 12px; color: #d1fae5; line-height: 1.45;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div id="loginGateOverlay">
+    <div class="login-card">
+      <h2>मुंगेली धान उपार्जन मास्टर रिपोर्ट</h2>
+      <div class="login-sub">सुरक्षित प्रवेश — कृपया अपनी लॉगिन आईडी और पासवर्ड दर्ज करें</div>
+      <div class="login-field">
+        <label for="loginUserId">लॉगिन आईडी (User ID)</label>
+        <div class="login-input-wrap">
+          <input type="text" id="loginUserId" value="admin" autocomplete="username" />
+        </div>
+      </div>
+      <div class="login-field">
+        <label for="loginPassword">पासवर्ड (Password)</label>
+        <div class="login-input-wrap">
+          <input type="password" id="loginPassword" placeholder="पासवर्ड लिखें" autocomplete="current-password" />
+          <button type="button" class="eye-btn" onclick="toggleLoginPasswordVisibility()" aria-label="पासवर्ड दिखाएँ">👁</button>
+        </div>
+      </div>
+      <label class="login-remember">
+        <input type="checkbox" id="loginRemember" checked />
+        <span>इस मोबाइल / कंप्यूटर पर लॉगिन याद रखें</span>
+      </label>
+      <button type="button" class="login-submit" onclick="attemptMasterLogin()">🔒 सुरक्षित लॉगिन करें</button>
+      <div id="loginErrorMsg" class="login-error"></div>
+      <button type="button" class="login-reset" onclick="resetMasterCredentials()">पासवर्ड रीसेट करें (डिफ़ॉल्ट: admin / admin@123)</button>
+      <div class="login-footer">जिला मुंगेली (छ.ग.) • केवल अधिकृत उपयोग हेतु</div>
+    </div>
+
+    <div class="pwa-banner-card">
+      <div class="pwa-banner-top">
+        <div>
+          <div style="font-size:15px;font-weight:800;">📲 मोबाइल में ऐप इंस्टॉल करें (PWA)</div>
+          <div style="font-size:12px;color:#d1fae5;margin-top:2px;">होम स्क्रीन पर आइकन बनाएँ — बिना APK के सीधे ऐप की तरह चलाएँ</div>
+        </div>
+        <button type="button" class="pwa-install-btn" onclick="triggerPwaInstall()">इंस्टॉल करें</button>
+      </div>
+      <div class="pwa-hint">
+        👉 यदि पॉपअप न खुले, तो Chrome में दाईं ओर <b>⋮ (3 डॉट्स)</b> दबाएँ → <b>"Install app"</b> या <b>"Add to Home screen"</b> चुनें।
+      </div>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div>
+      <h1>धान खरीदी व टोकन तुलनात्मक रिपोर्ट (2025-26 बनाम 2026-27)</h1>
+      <small>जिला - मुंगेली (छ.ग.) | v68 धान खरीदी (क्विंटल) लेबल + Acrobat स्ट्रीम फिक्स | बाएँ: 25-26 लॉक | दाएँ: KMS 26-27</small>
+    </div>
+    <div class="btn-group">
+      <button class="slate" onclick="openReportInTab()">↗ नए टैब में खोलें</button>
+      <button class="green" onclick="downloadUnifiedReportPDF()">⬇ संयुक्त PDF डाउनलोड</button>
+      <button class="wa" onclick="shareUnifiedReportPDFWhatsApp()">📤 WhatsApp PDF शेयर</button>
+      <button class="slate" onclick="exportExcel()">📥 Excel डाउनलोड</button>
+      <button class="slate" onclick="backupJSON()">💾 JSON बैकअप</button>
+      <button class="slate" onclick="document.getElementById('jsonRestore').click()">♻️ रिस्टोर</button>
+      <input type="file" id="jsonRestore" accept=".json" style="display:none" />
+      <button class="red" onclick="resetAllCards()">🔄 सभी रीसेट</button>
+    </div>
+  </div>
+
+  <div id="statusMsg" class="status">✅ v68 तैयार है: KMS 2026-27 माहवार समराइज रिपोर्ट और धान खरीदी व टोकन तुलनात्मक तालिका दोनों में "धान खरीदी (क्विंटल)" जोड़ दिया गया है।</div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>📂 PDF / Excel अपलोड कार्ड (मुंगेली फ़िल्टर • नवंबर: सिंगल-फ़ाइल रिप्लेस • ऑटो प्रीव्यू लॉक)</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+        <label style="font-size:12px;font-weight:700;color:#1e3a5f;">
+          <input type="checkbox" id="tonMulToggle" checked /> क्विंटल में (×10) — अनचेक करने पर टन (×1)
+        </label>
+        <label style="font-size:12px;font-weight:700;color:#14532d;">
+          PDF शेयर नाम मोड:
+          <select id="pdfNameMode" onchange="renderReport()" style="padding:3px 6px;border-radius:5px;border:1px solid #94a3b8;font-size:12px;">
+            <option value="hindi_nfc" selected>शुद्ध हिंदी (KMS 2026-27 माहवार समराइज रिपोर्ट एवं धान खरीदी व टोकन तुलनात्मक)</option>
+            <option value="ascii_safe">सुरक्षित अंग्रेज़ी (KMS 2026-27 Mungeli)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="upload-grid">
+      <div class="upload-card primary" id="card-BUY26">
+        <div class="card-top">
+          <div>
+            <div class="card-title">1. दैनिक धान खरीदी 2026-27 (रिपोर्ट 51)</div>
+            <div class="card-sub">किसान संख्या व कुल धान खरीदी ऑटो-अपडेट</div>
+          </div>
+          <span class="badge" id="badge-BUY26">0/12</span>
+        </div>
+        <input type="file" multiple accept=".pdf,.xlsx,.xls,.csv" onchange="onCardUpload(this, 'BUY26')" />
+        <div class="file-list" id="files-BUY26"></div>
+        <div class="card-actions">
+          <button class="pill-all" onclick="toggleCardChecks('BUY26', true)">सब</button>
+          <button class="pill-uncheck" onclick="toggleCardChecks('BUY26', false)">टिक हटाएँ</button>
+          <button class="pill-clear" onclick="clearCardFiles('BUY26')">सभी हटाएँ</button>
+          <button class="pill-reset" onclick="resetCardData('BUY26')">डेटा रिसेट</button>
+          <button class="pill-preview" onclick="openCardPreview('BUY26')">👁️ प्रीव्यू</button>
+        </div>
+      </div>
+
+      <div class="upload-card nov" id="card-NOV26">
+        <div class="card-top">
+          <div>
+            <div class="card-title">2. नवंबर टोकन 2026-27 (सिर्फ 1 फ़ाइल)</div>
+            <div class="card-sub">नवंबर PDF से मुंगेली टोकन • 0 नहीं, ब्लैंक</div>
+          </div>
+          <span class="badge" id="badge-NOV26">0/12</span>
+        </div>
+        <input type="file" accept=".pdf,.xlsx,.xls,.csv" onchange="onCardUpload(this, 'NOV26')" />
+        <div class="file-list" id="files-NOV26"></div>
+        <div class="card-actions">
+          <button class="pill-all" onclick="toggleCardChecks('NOV26', true)">सब</button>
+          <button class="pill-uncheck" onclick="toggleCardChecks('NOV26', false)">टिक हटाएँ</button>
+          <button class="pill-clear" onclick="clearCardFiles('NOV26')">सभी हटाएँ</button>
+          <button class="pill-reset" onclick="resetCardData('NOV26')">डेटा रिसेट</button>
+          <button class="pill-preview" onclick="openCardPreview('NOV26')">👁️ प्रीव्यू</button>
+        </div>
+      </div>
+
+      <div class="upload-card" id="card-DEC26">
+        <div class="card-top">
+          <div>
+            <div class="card-title">3. दिसंबर टोकन 2026-27 (मुंगेली)</div>
+            <div class="card-sub">दिसंबर PDF से मुंगेली टोकन • 0 नहीं, ब्लैंक</div>
+          </div>
+          <span class="badge" id="badge-DEC26">0/12</span>
+        </div>
+        <input type="file" multiple accept=".pdf,.xlsx,.xls,.csv" onchange="onCardUpload(this, 'DEC26')" />
+        <div class="file-list" id="files-DEC26"></div>
+        <div class="card-actions">
+          <button class="pill-all" onclick="toggleCardChecks('DEC26', true)">सब</button>
+          <button class="pill-uncheck" onclick="toggleCardChecks('DEC26', false)">टिक हटाएँ</button>
+          <button class="pill-clear" onclick="clearCardFiles('DEC26')">सभी हटाएँ</button>
+          <button class="pill-reset" onclick="resetCardData('DEC26')">डेटा रिसेट</button>
+          <button class="pill-preview" onclick="openCardPreview('DEC26')">👁️ प्रीव्यू</button>
+        </div>
+      </div>
+
+      <div class="upload-card" id="card-JAN27">
+        <div class="card-top">
+          <div>
+            <div class="card-title">4. जनवरी टोकन 2027 (मुंगेली)</div>
+            <div class="card-sub">जनवरी PDF से मुंगेली टोकन • 0 नहीं, ब्लैंक</div>
+          </div>
+          <span class="badge" id="badge-JAN27">0/12</span>
+        </div>
+        <input type="file" multiple accept=".pdf,.xlsx,.xls,.csv" onchange="onCardUpload(this, 'JAN27')" />
+        <div class="file-list" id="files-JAN27"></div>
+        <div class="card-actions">
+          <button class="pill-all" onclick="toggleCardChecks('JAN27', true)">सब</button>
+          <button class="pill-uncheck" onclick="toggleCardChecks('JAN27', false)">टिक हटाएँ</button>
+          <button class="pill-clear" onclick="clearCardFiles('JAN27')">सभी हटाएँ</button>
+          <button class="pill-reset" onclick="resetCardData('JAN27')">डेटा रिसेट</button>
+          <button class="pill-preview" onclick="openCardPreview('JAN27')">👁️ प्रीव्यू</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="summary-panel" id="monthlySummaryPanel">
+    <div class="summary-head">
+      <h2>📊 KMS 2026-27 माहवार समराइज रिपोर्ट (जिला - मुंगेली)</h2>
+      <div class="btn-group">
+        <button class="green" onclick="downloadUnifiedReportPDF()">⬇️ संयुक्त PDF डाउनलोड</button>
+        <button class="wa" onclick="shareUnifiedReportPDFWhatsApp()">📤 WhatsApp PDF शेयर</button>
+      </div>
+    </div>
+    <div id="monthlySummaryTableWrap" style="overflow-x:auto;"></div>
+  </div>
+
+  <div class="sheet-container" id="reportContainer"></div>
+
+  
+  <div class="modal-backdrop" id="sharePdfModal">
+    <div class="modal-box" style="max-width:760px;padding:0;overflow:hidden;border-radius:14px;border:1px solid #065f46;">
+      <div style="background:#064e3b;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;border-radius:10px;background:#047857;display:flex;align-items:center;justify-content:center;font-size:18px;">📄</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;line-height:1.2;">PDF प्रीव्यू एवं WhatsApp शेयर</div>
+            <div id="shareModalFileName" style="font-size:11.5px;color:#d1fae5;margin-top:2px;word-break:break-all;">KMS_2026-27_Mahwar_Summarize_Report_Mungeli_28-12-2026.pdf • तैयार हो रहा है...</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" onclick="adjustShareZoom(-0.15)" style="background:#047857;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:700;cursor:pointer;">−</button>
+          <span id="shareZoomLabel" style="font-size:12px;font-weight:700;min-width:42px;text-align:center;">100%</span>
+          <button type="button" onclick="adjustShareZoom(0.15)" style="background:#047857;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:700;cursor:pointer;">+</button>
+          <button type="button" onclick="closeSharePdfModal()" style="background:#047857;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:700;cursor:pointer;">✕</button>
+        </div>
+      </div>
+      <div style="background:#f8fafc;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button type="button" onclick="window.print()" style="background:#f59e0b;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;">🖨️ प्रिंट / Save PDF</button>
+        <button type="button" id="shareModalDownloadBtn" style="flex:1.1;min-width:150px;background:#4f46e5;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;">⬇ PDF डाउनलोड करें</button>
+        <button type="button" id="shareModalNativeBtn" style="flex:1.4;min-width:190px;background:#059669;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;">🔗 WhatsApp पर PDF फ़ाइल शेयर करें</button>
+        <button type="button" onclick="openReportInTab()" title="नए टैब में खोलें" style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;font-size:13px;font-weight:700;cursor:pointer;">↗</button>
+      </div>
+      <div style="background:#fefce8;border-top:1px solid #fde047;border-bottom:1px solid #fde047;padding:8px 14px;font-size:11.5px;color:#713f12;line-height:1.45;">
+        <b>ℹ️ प्रीव्यू सूचना:</b> WhatsApp में अजीब फ़ॉन्ट (<code>à¤®à¤¾à¤¹...</code>) न आए, इसलिए फ़ाइल नाम सुरक्षित रखा गया है (<code>KMS_2026-27_Mahwar_Summarize_Report_Mungeli_28-12-2026.pdf</code>)। 1-क्लिक PDF डाउनलोड व सीधे WhatsApp PDF फ़ाइल शेयर के लिए इसे <b>GitHub Pages / Chrome PWA</b> में खोलें।
+      </div>
+      <div id="sharePreviewWrap" style="background:#e2e8f0;max-height:360px;overflow:auto;padding:10px;text-align:center;">
+        <div id="sharePreviewContent" style="display:inline-block;background:#fff;padding:10px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.12);transform-origin:top center;text-align:left;width:100%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="replaceModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <b>फ़ाइल ओवरराइट / रिप्लेस पुष्टि</b>
+        <button class="slate" onclick="closeReplaceModal(false)">✖</button>
+      </div>
+      <p id="replaceMsg" style="font-size:13px;margin:8px 0 14px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="slate" onclick="closeReplaceModal(false)">रद्द करें</button>
+        <button class="red" onclick="closeReplaceModal(true)">ओवरराइट / रिप्लेस करें</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-box" style="max-width:920px;max-height:92vh;overflow:auto;">
+      <div class="modal-head" style="gap:8px;flex-wrap:wrap;">
+        <b id="previewTitle" style="font-size:13px;word-break:break-all;">PDF प्रीव्यू</b>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="slate" onclick="prevPreviewPage()">◀ पिछला</button>
+          <span id="previewPageInfo" style="font-size:12px;font-weight:700;">1 / 1</span>
+          <button class="slate" onclick="nextPreviewPage()">अगला ▶</button>
+          <button class="slate" onclick="setPreviewScale(1.0)">100%</button>
+          <button class="slate" onclick="setPreviewScale(1.35)">Fit</button>
+          <button class="slate" onclick="setPreviewScale(1.75)">175%</button>
+          <a id="previewOpenTab" href="#" target="_blank" rel="noopener" style="background:#0f766e;color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:600;">↗ नए टैब में खोलें</a>
+          <button class="red" onclick="closePreviewModal()">✖ बंद करें</button>
+        </div>
+      </div>
+      <div id="previewStatus" style="font-size:11.5px;color:#334155;margin-bottom:6px;"></div>
+      <div id="previewCanvasWrap" style="text-align:center;background:#e2e8f0;padding:8px;border-radius:6px;overflow:auto;max-height:68vh;">
+        <canvas id="previewCanvas" style="max-width:100%;height:auto;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.18);"></canvas>
+      </div>
+      <iframe id="previewFrame" style="display:none;width:100%;height:68vh;border:1px solid #94a3b8;border-radius:6px;"></iframe>
+    </div>
+  </div>
+
+  <script>
+    
+    window.__MUNGELI_BUILD__ = { version: 'v69', stamp: '2026-12-28T07:50:00+05:30', storageKey: 'mungeli_26_27_v69' };
+    window.addEventListener('error', function(ev) {
+      const el = document.getElementById('statusMsg');
+      if (el && !el.dataset.errShown) {
+        el.dataset.errShown = '1';
+        el.textContent = '⚠️ सेफ़-मोड सक्रिय: ' + (ev && ev.message ? ev.message : 'स्क्रिप्ट त्रुटि संभाली गई');
+      }
+    });
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const STORAGE_KEY = 'mungeli_26_27_v69';
+    const CARDS = ['BUY26', 'NOV26', 'DEC26', 'JAN27'];
+
+    const SEED_TOKENS_26_27 = {
+      NOV26: {},
+      DEC26: {},
+      JAN27: {}
+    };
+
+
+    function deepFreeze(obj) {
+      if (!obj || typeof obj !== 'object') return obj;
+      Object.values(obj).forEach(deepFreeze);
+      return Object.freeze(obj);
+    }
+
+    const LOCKED_25_26 = deepFreeze({
+      NOV: [
+        ['15/11/2025', 5796, 8, 453], ['16/11/2025', 0, 0, 0], ['17/11/2025', 2321.6, 40, 2055],
+        ['18/11/2025', 7163.2, 135, 6738], ['19/11/2025', 16377.4, 319, 15575], ['20/11/2025', 26214.7, 550, 25114],
+        ['21/11/2025', 37863.7, 822, 36304], ['22/11/2025', 0, 0, 0], ['23/11/2025', 0, 0, 0],
+        ['24/11/2025', 74161.8, 1596, 71617], ['25/11/2025', 75414.8, 1740, 73183], ['26/11/2025', 77230.8, 1763, 74895],
+        ['27/11/2025', 78163.4, 1804, 76054], ['28/11/2025', 84166.7, 1837, 82274], ['29/11/2025', 0, 0, 0],
+        ['30/11/2025', 0, 0, 0]
+      ],
+      DEC: [
+        ['01/12/2025', 87119, 1934, 85258], ['02/12/2025', 86838, 1919, 85162], ['03/12/2025', 86918, 1940, 84552],
+        ['04/12/2025', 87311, 1964, 86045], ['05/12/2025', 87939, 1960, 86109], ['06/12/2025', 0, 0, 0],
+        ['07/12/2025', 0, 0, 0], ['08/12/2025', 121787, 2934, 119615], ['09/12/2025', 121132, 2868, 119594],
+        ['10/12/2025', 122455, 2953, 120802], ['11/12/2025', 121912, 2884, 120178], ['12/12/2025', 117107, 2733, 115242],
+        ['13/12/2025', 0, 0, 0], ['14/12/2025', 0, 0, 0], ['15/12/2025', 126899, 2898, 125152],
+        ['16/12/2025', 122077, 2693, 120109], ['17/12/2025', 122946, 2705, 120720], ['18/12/2025', 0, 0, 0],
+        ['19/12/2025', 124070, 2725, 122015], ['20/12/2025', 0, 0, 0], ['21/12/2025', 0, 0, 0],
+        ['22/12/2025', 123978, 2607, 122254], ['23/12/2025', 121654, 2735, 119755], ['24/12/2025', 122660, 2783, 120859],
+        ['25/12/2025', 0, 0, 0], ['26/12/2025', 124010, 2653, 121591], ['27/12/2025', 0, 0, 0],
+        ['28/12/2025', 0, 0, 0], ['29/12/2025', 122795, 2656, 120490], ['30/12/2025', 122198, 2598, 119913],
+        ['31/12/2025', 123133, 2508, 120548]
+      ],
+      JAN: [
+        ['01/01/2026', 125752.4, 2620, 122863], ['02/01/2026', 129226, 2755, 126497], ['03/01/2026', 0, 0, 0],
+        ['04/01/2026', 0, 0, 0], ['05/01/2026', 131303.2, 2802, 128466], ['06/01/2026', 130806.3, 2767, 127491],
+        ['07/01/2026', 130890.4, 2742, 127649], ['08/01/2026', 130822, 2746, 127526], ['09/01/2026', 131354.5, 2759, 126758],
+        ['10/01/2026', 0, 0, 0], ['11/01/2026', 0, 0, 0], ['12/01/2026', 129931.3, 2721, 124585],
+        ['13/01/2026', 128682.7, 2603, 123289], ['14/01/2026', 128137.5, 3496, 122607], ['15/01/2026', 128499.9, 3596, 122742],
+        ['16/01/2026', 129703.8, 3342, 123127], ['17/01/2026', 0, 0, 0], ['18/01/2026', 0, 0, 0],
+        ['19/01/2026', 130716.1, 3122, 122743], ['20/01/2026', 130993, 3096, 121312], ['21/01/2026', 129263.9, 2560, 118202],
+        ['22/01/2026', 130897.1, 2587, 119858], ['23/01/2026', 129501.6, 2454, 116446], ['24/01/2026', 0, 0, 0],
+        ['25/01/2026', 0, 0, 0], ['26/01/2026', 0, 0, 0], ['27/01/2026', 119868, 1985, 105338],
+        ['28/01/2026', 106307.1, 1431, 91944], ['29/01/2026', 101064.1, 1358, 88015], ['30/01/2026', 107080.1, 1585, 92898],
+        ['31/01/2026', 0, 0, 0]
+      ],
+      FEB: [
+        ['05/02/2026', 629.2, 11, 442], ['06/02/2026', 23938.6, 32, 924]
+      ]
+    });
+
+    const cardFiles = { BUY26: [], NOV26: [], DEC26: [], JAN27: [] };
+    let pendingReplace = null;
+
+    function defaultState() {
+      return {
+        BUY26: {},
+        NOV26: Object.assign({}, SEED_TOKENS_26_27.NOV26),
+        DEC26: Object.assign({}, SEED_TOKENS_26_27.DEC26),
+        JAN27: Object.assign({}, SEED_TOKENS_26_27.JAN27)
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          purgeNovDecKeys(parsed.NOV26 || {});
+          return parsed;
+        }
+      } catch (e) {}
+      return defaultState();
+    }
+
+    function saveState(st) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+
+    function purgeNovDecKeys(novObj) {
+      Object.keys(novObj).forEach(k => {
+        if (k.includes('/12/') || k.startsWith('03/12')) delete novObj[k];
+      });
+    }
+
+    function toNum(v) {
+      const n = Number(String(v || '').replace(/,/g, '').trim());
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function fmt(n, dec = 2) {
+      return Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function parseDateKey(raw) {
+      const m = String(raw || '').match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](20\d{2})/);
+      if (!m) return null;
+      return `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}/${m[3]}`;
+    }
+
+    async function onCardUpload(input, cardKey) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      if (cardKey === 'NOV26') {
+        await applyCardFiles(cardKey, [files[0]], true);
+        input.value = '';
+        return;
+      }
+      if (cardFiles[cardKey].length > 0) {
+        pendingReplace = { input, cardKey, files };
+        document.getElementById('replaceMsg').textContent =
+          `${cardKey} कार्ड में पहले से ${cardFiles[cardKey].length} फ़ाइल मौजूद है। क्या आप इसे ओवरराइट / रिप्लेस करना चाहते हैं?`;
+        document.getElementById('replaceModal').style.display = 'flex';
+        return;
+      }
+      await applyCardFiles(cardKey, files, true);
+      input.value = '';
+    }
+
+    async function closeReplaceModal(confirmed) {
+      document.getElementById('replaceModal').style.display = 'none';
+      const job = pendingReplace;
+      pendingReplace = null;
+      if (!job) return;
+      if (confirmed) await applyCardFiles(job.cardKey, job.files, true);
+      job.input.value = '';
+    }
+
+    function mapDateTo2627(dk, cardKey) {
+      const [dd, mm] = dk.split('/');
+      if (cardKey === 'NOV26' && mm === '11') return `${dd}/11/2026`;
+      if (cardKey === 'DEC26' && mm === '12') return `${dd}/12/2026`;
+      if (cardKey === 'JAN27' && mm === '01') return `${dd}/01/2027`;
+      return dk;
+    }
+
+
+
+    function normalizeDistrictText(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[\u0900-\u097f]/g, ch => ch)
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function isMungeliMatch(line) {
+      const t = normalizeDistrictText(line);
+      // Unicode, English, and common Kruti Dev / legacy transliteration patterns for Mungeli
+      return /(?:मुंगेली|mungeli|eqaxsyh|eqaxsy|eqa\s*xsy|eqaxsyh\s*ft|12\s+eqaxsy)/i.test(t);
+    }
+
+    function isOtherDistrictMatch(line) {
+      const t = normalizeDistrictText(line);
+      return /(रायपुर|बिलासपुर|दुर्ग|राजनांदगांव|कोरबा|जांजगीर|रायगढ़|सक्ती|सारंगढ़|कबीरधाम|बेमेतरा|महासमुंद|धमतरी|बालोद|कांकेर|कोंडागांव|बस्तर|दंतेवाड़ा|सुकमा|बीजापुर|नारायणपुर|गरियाबंद|बलौदाबाजार|सूरजपुर|सरगुजा|कोरिया|जशपुर|बलरामपुर|गौरेला|पेण्ड्रा|मरवाही|खैरागढ़|छुईखदान|मोहला|मानपुर|raipur|bilaspur|durg|korba|raigarh)/i.test(t);
+    }
+
+    function clusterLinesByY(items) {
+      const raw = [];
+      (items || []).forEach(it => {
+        const s = String(it.str || '').trim();
+        if (!s || !it.transform) return;
+        raw.push({ x: Number(it.transform[4] || 0), y: Number(it.transform[5] || 0), s });
+      });
+      raw.sort((a, b) => (b.y - a.y) || (a.x - b.x));
+
+      const lines = [];
+      raw.forEach(pt => {
+        let target = null;
+        for (let i = lines.length - 1; i >= 0; i--) {
+          if (Math.abs(lines[i].y - pt.y) <= 6.5) { target = lines[i]; break; }
+        }
+        if (!target) {
+          target = { y: pt.y, objs: [] };
+          lines.push(target);
+        }
+        target.objs.push({ x: pt.x, s: pt.s });
+      });
+
+      lines.forEach(ln => {
+        ln.objs.sort((a, b) => a.x - b.x);
+        ln.text = ln.objs.map(o => o.s).join(' ');
+      });
+      return lines;
+    }
+
+    function buildColumnBoundaries(dayCols) {
+      const sorted = dayCols.slice().sort((a, b) => a.x - b.x);
+      const dedup = [];
+      sorted.forEach(c => {
+        const prev = dedup[dedup.length - 1];
+        if (!prev || Math.abs(prev.x - c.x) > 10) dedup.push(c);
+      });
+      return dedup.map((col, idx) => {
+        const left = idx === 0 ? col.x - 28 : (dedup[idx - 1].x + col.x) / 2;
+        const right = idx === dedup.length - 1 ? col.x + 28 : (col.x + dedup[idx + 1].x) / 2;
+        return { day: col.day, x: col.x, left, right };
+      });
+    }
+
+    function extractMatrixTokensResilient(items, cardKey, mul) {
+      const monthNum = cardKey === 'NOV26' ? '11' : cardKey === 'DEC26' ? '12' : cardKey === 'JAN27' ? '01' : '';
+      const yearStr = cardKey === 'JAN27' ? '2027' : '2026';
+      if (!monthNum) return null;
+
+      const lines = clusterLinesByY(items);
+      if (!lines.length) return null;
+
+      const monthRegex = cardKey === 'NOV26'
+        ? /(november|नवंबर|nov)/i
+        : cardKey === 'DEC26'
+        ? /(december|दिसंबर|dec)/i
+        : /(january|जनवरी|jan)/i;
+
+      const dayCols = [];
+      lines.forEach(ln => {
+        const dayObjs = ln.objs.filter(o => /^([1-9]|[12][0-9]|3[01])$/.test(o.s));
+        if (dayObjs.length >= 4) {
+          const nearMonth = lines.some(other => Math.abs(other.y - ln.y) <= 45 && monthRegex.test(other.text));
+          if (nearMonth || dayObjs.length >= 10) {
+            dayObjs.forEach(o => dayCols.push({ day: Number(o.s), x: o.x }));
+          }
+        }
+      });
+
+      const boundaries = buildColumnBoundaries(dayCols);
+      if (boundaries.length < 4) return null;
+
+      // Candidate Mungeli rows: explicit match first, then serial "12" in 30+ district table fallback
+      let mungeliLines = lines.filter(ln => isMungeliMatch(ln.text));
+      if (!mungeliLines.length) {
+        const numberedRows = lines.filter(ln => {
+          const first = ln.objs[0]?.s || '';
+          const numCount = ln.objs.filter(o => /^[\d,]+(?:\.\d+)?$/.test(o.s.replace(/,/g, ''))).length;
+          return /^([1-9]|[12][0-9]|3[0-5])$/.test(first) && numCount >= 8;
+        });
+        if (numberedRows.length >= 25) {
+          const row12 = numberedRows.find(ln => (ln.objs[0]?.s || '') === '12');
+          if (row12) mungeliLines = [row12];
+        }
+      }
+
+      if (!mungeliLines.length) return null;
+
+      const extracted = {};
+      mungeliLines.forEach(ln => {
+        const numObjs = ln.objs.filter(o => /^[\d,]+(?:\.\d+)?$/.test(o.s.replace(/,/g, '')));
+        boundaries.forEach(b => {
+          if (cardKey === 'NOV26' && b.day < 15) return;
+          const inBand = numObjs.filter(no => no.x >= b.left && no.x < b.right);
+          let best = inBand[0];
+          if (!best) {
+            let bestDist = 9999;
+            numObjs.forEach(no => {
+              const d = Math.abs(no.x - b.x);
+              if (d < bestDist) { bestDist = d; best = no; }
+            });
+            if (bestDist > 26) best = null;
+          }
+          if (!best) return;
+          const val = toNum(best.s) * mul;
+          const dk = `${String(b.day).padStart(2, '0')}/${monthNum}/${yearStr}`;
+          if (val > 0) extracted[dk] = val;
+        });
+      });
+
+      return Object.keys(extracted).length ? extracted : null;
+    }
+
+    async function applyCardFiles(cardKey, files, replaceExisting) {
+      if (replaceExisting) { revokeCardUrls(cardKey); cardFiles[cardKey] = []; }
+      const st = loadState();
+      if (replaceExisting) st[cardKey] = {};
+      const mul = document.getElementById('tonMulToggle').checked ? 10 : 1;
+      let scannedPdfCount = 0;
+      let parseErrorCount = 0;
+
+      for (const f of files) {
+        const lower = f.name.toLowerCase();
+        let buf = null;
+        let url = '';
+        if (lower.endsWith('.pdf')) {
+          try {
+            buf = await f.arrayBuffer();
+            const blob = new Blob([buf.slice(0)], { type: 'application/pdf' });
+            url = URL.createObjectURL(blob);
+          } catch (e) { parseErrorCount++; }
+        }
+        cardFiles[cardKey].push({ name: f.name, checked: true, url, buf });
+
+        if (lower.endsWith('.pdf') && window.pdfjsLib && buf) {
+          try {
+            const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            let currentDistrict = '';
+            const isMungeliLine = (s) => /(?:जिला\s*[-:]?\s*)?(?:मुंगेली|mungeli)/i.test(s);
+            const isOtherDistrictLine = (s) => /(रायपुर|बिलासपुर|दुर्ग|राजनांदगांव|कोरबा|जांजगीर|रायगढ़|सक्ती|सारंगढ़|कबीरधाम|बेमेतरा|महासमुंद|धमतरी|बालोद|कांकेर|कोंडागांव|बस्तर|दंतेवाड़ा|सुकमा|बीजापुर|नारायणपुर|गरियाबंद|बलौदाबाजार|सूरजपुर|सरगुजा|कोरिया|जशपुर|बलरामपुर|गौरेला|पेण्ड्रा|मरवाही|खैरागढ़|छुईखदान|मोहला|मानपुर)/i.test(s);
+            const isBeforeNov15 = (dk) => {
+              const m = dk.match(/^(\d{2})\/(\d{2})\/(20\d{2})$/);
+              if (!m) return false;
+              const d = Number(m[1]), mo = Number(m[2]), y = Number(m[3]);
+              return y === 2026 && mo === 11 && d < 15;
+            };
+            let totalTextChars = 0;
+            for (let p = 1; p <= pdf.numPages; p++) {
+              const page = await pdf.getPage(p);
+              const tc = await page.getTextContent();
+              totalTextChars += (tc.items || []).reduce((acc, it) => acc + String(it.str || '').trim().length, 0);
+              if (cardKey !== 'BUY26') {
+                const matrixMap = extractMatrixTokensResilient(tc.items, cardKey, mul);
+                if (matrixMap) {
+                  Object.assign(st[cardKey], matrixMap);
+                  continue;
+                }
+              }
+              const byY = {};
+              tc.items.forEach(it => {
+                const y = Math.round(it.transform[5] / 4) * 4;
+                (byY[y] = byY[y] || []).push({ x: it.transform[4], s: it.str.trim() });
+              });
+              Object.keys(byY).sort((a, b) => b - a).forEach(y => {
+                const line = byY[y].sort((a, b) => a.x - b.x).map(o => o.s).filter(Boolean).join(' ');
+                if (isMungeliLine(line)) currentDistrict = 'MUNGELI';
+                else if (isOtherDistrictLine(line)) currentDistrict = 'OTHER';
+
+                const dm = line.match(/(\d{1,2}[\/\-]\d{1,2}[\/\-](?:20)?\d{2})/);
+                if (!dm) return;
+                const normalizedDate = dm[1].replace(/(\d{1,2}[\/\-]\d{1,2}[\/\-])(\d{2})$/, '$120$2');
+                const rawDk = parseDateKey(normalizedDate);
+                if (!rawDk) return;
+                if (cardKey === 'NOV26' && (rawDk.includes('/12/') || rawDk.startsWith('03/12') || isBeforeNov15(rawDk))) return;
+                if (cardKey !== 'BUY26') {
+                  const rowHasMungeli = isMungeliLine(line);
+                  if (!rowHasMungeli && currentDistrict !== 'MUNGELI') return;
+                }
+
+                const tail = line.slice(dm.index + dm[0].length);
+                const nums = [...tail.matchAll(/[\d,]+(?:\.\d+)?/g)].map(m => toNum(m[0]));
+                if (!nums.length) return;
+
+                if (cardKey === 'BUY26') {
+                  if (nums.length >= 5) {
+                    st.BUY26[rawDk] = { f: Math.round(nums[0]), p: nums[4] };
+                  }
+                } else {
+                  const val = nums[nums.length - 1] * mul;
+                  const targetDk = mapDateTo2627(rawDk, cardKey);
+                  if (cardKey === 'NOV26' && isBeforeNov15(targetDk)) return;
+                  if (val > 0) st[cardKey][targetDk] = val;
+                  else delete st[cardKey][targetDk];
+                }
+              });
+            }
+          } catch (e) {}
+        } else if ((lower.endsWith('.xlsx') || lower.endsWith('.xls') || lower.endsWith('.csv')) && window.XLSX) {
+          try {
+            const buf = await f.arrayBuffer();
+            const wb = XLSX.read(buf, { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+            rows.forEach(r => {
+              if (!Array.isArray(r) || !r.length) return;
+              const line = r.join(' ');
+              if (cardKey !== 'BUY26' && /रायपुर|बिलासपुर|दुर्ग|कोरबा|राजनांदगांव/i.test(line) && !/मुंगेली|mungeli/i.test(line)) return;
+              const dm = line.match(/(\d{1,2}[\/\-]\d{1,2}[\/\-](?:20)?\d{2})/);
+              if (!dm) return;
+              const normalizedDate = dm[1].replace(/(\d{1,2}[\/\-]\d{1,2}[\/\-])(\d{2})$/, '$120$2');
+              const rawDk = parseDateKey(normalizedDate);
+              if (!rawDk) return;
+              if (cardKey === 'NOV26' && (rawDk.includes('/12/') || rawDk.startsWith('03/12'))) return;
+              const nums = r.map(toNum).filter(n => n > 0);
+              if (!nums.length) return;
+              if (cardKey === 'BUY26') {
+                if (r.length >= 6) st.BUY26[rawDk] = { f: Math.round(toNum(r[2])), p: toNum(r[6]) };
+              } else {
+                const val = nums[nums.length - 1] * mul;
+                const targetDk = mapDateTo2627(rawDk, cardKey);
+                if (val > 0) st[cardKey][targetDk] = val;
+                else delete st[cardKey][targetDk];
+              }
+            });
+          } catch (e) {}
+        }
+      }
+
+      if (cardKey === 'NOV26') purgeNovDecKeys(st.NOV26);
+      saveState(st);
+      renderCardUI(cardKey);
+      renderReport();
+      const cnt = Object.keys(st[cardKey] || {}).length;
+      let diag = `✅ [${cardKey}] (सिर्फ मुंगेली जिला) से ${cnt} दिनांकवार प्रविष्टियाँ अपडेट हुईं (बिना टोकन वाले दिन ब्लैंक)।`;
+      if (scannedPdfCount > 0) diag = `⚠️ ${scannedPdfCount} PDF स्कैन/इमेज प्रतीत हुई (टेक्स्ट लेयर नहीं मिली); OCR या Excel/CSV अपलोड करें।`;
+      else if (parseErrorCount > 0) diag = `⚠️ PDF पढ़ने में ${parseErrorCount} त्रुटि आई; फ़ाइल जाँचें या Excel/CSV से अपडेट करें।`;
+      else if (cnt === 0 && cardKey !== 'BUY26') diag = `ℹ️ [${cardKey}] में मुंगेली की नई पंक्ति/कॉलम नहीं मिला; कॉलम हेडर या Excel/CSV जाँचें।`;
+      const stEl = document.getElementById('statusMsg');
+      if (stEl) stEl.textContent = diag;
+    }
+
+    function toggleCardChecks(cardKey, checked) {
+      cardFiles[cardKey].forEach(x => x.checked = checked);
+      renderCardUI(cardKey);
+    }
+
+    function revokeCardUrls(cardKey) {
+      (cardFiles[cardKey] || []).forEach(x => {
+        if (x && x.url) {
+          try { URL.revokeObjectURL(x.url); } catch (e) {}
+        }
+      });
+    }
+    function clearCardFiles(cardKey) {
+      revokeCardUrls(cardKey);
+      cardFiles[cardKey] = [];
+      const st = loadState();
+      st[cardKey] = {};
+      saveState(st);
+      renderCardUI(cardKey);
+      renderReport();
+      document.getElementById('statusMsg').textContent = `🗑️ [${cardKey}] की सभी फ़ाइलें व प्रविष्टियाँ हटा दी गईं।`;
+    }
+
+    function resetCardData(cardKey) {
+      revokeCardUrls(cardKey);
+      cardFiles[cardKey] = [];
+      const st = loadState();
+      st[cardKey] = cardKey === 'NOV26' ? Object.assign({}, SEED_TOKENS_26_27.NOV26) : {};
+      saveState(st);
+      renderCardUI(cardKey);
+      renderReport();
+      document.getElementById('statusMsg').textContent = `🔄 [${cardKey}] का डेटा डिफ़ॉल्ट/सीड स्थिति में रीसेट हो गया।`;
+    }
+
+    function resetAllCards() {
+      CARDS.forEach(k => { cardFiles[k] = []; });
+      saveState(defaultState());
+      CARDS.forEach(renderCardUI);
+      renderReport();
+      setTimeout(() => { warmSharePDFCache(); }, 500);
+      document.getElementById('statusMsg').textContent = '🔄 चारों कार्ड का 2026-27 डेटा रीसेट हो गया (2025-26 लॉक है)।';
+    }
+
+    let previewDoc = null;
+    let previewPageNum = 1;
+    let previewTotalPages = 1;
+    let previewScale = 1.35;
+
+    async function renderPreviewPage(num) {
+      if (!previewDoc) return;
+      previewPageNum = Math.max(1, Math.min(num, previewTotalPages));
+      const page = await previewDoc.getPage(previewPageNum);
+      const viewport = page.getViewport({ scale: previewScale });
+      const canvas = document.getElementById('previewCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      document.getElementById('previewPageInfo').textContent = `${previewPageNum} / ${previewTotalPages}`;
+    }
+
+    function prevPreviewPage() { if (previewPageNum > 1) renderPreviewPage(previewPageNum - 1); }
+    function nextPreviewPage() { if (previewPageNum < previewTotalPages) renderPreviewPage(previewPageNum + 1); }
+    function setPreviewScale(s) { previewScale = s; renderPreviewPage(previewPageNum); }
+
+    async function openCardPreview(cardKey) {
+      const pdfItem = (cardFiles[cardKey] || []).slice().reverse().find(x => x.url || x.buf);
+      if (!pdfItem) return alert(`${cardKey} कार्ड में कोई PDF प्रीव्यू उपलब्ध नहीं है।`);
+
+      const frame = document.getElementById('previewFrame');
+      const canvasWrap = document.getElementById('previewCanvasWrap');
+      const statusEl = document.getElementById('previewStatus');
+      const openTab = document.getElementById('previewOpenTab');
+
+      document.getElementById('previewTitle').textContent = `PDF प्रीव्यू (${cardKey}): ${pdfItem.name}`;
+      openTab.href = pdfItem.url || '#';
+      frame.style.display = 'none';
+      canvasWrap.style.display = 'block';
+      statusEl.textContent = 'PDF रेंडर हो रहा है...';
+      document.getElementById('previewModal').style.display = 'flex';
+      previewDoc = null;
+      previewPageNum = 1;
+      previewTotalPages = 1;
+
+      if (window.pdfjsLib && pdfItem.buf) {
+        try {
+          const dataCopy = pdfItem.buf.slice(0);
+          previewDoc = await pdfjsLib.getDocument({ data: dataCopy }).promise;
+          previewTotalPages = previewDoc.numPages || 1;
+          statusEl.textContent = `Canvas प्रीव्यू सक्रिय (${previewTotalPages} पृष्ठ)`;
+          await renderPreviewPage(1);
+          return;
+        } catch (e) {
+          statusEl.textContent = 'Canvas रेंडर नहीं हो सका, ब्राउज़र व्यूअर का प्रयास जारी...';
+        }
+      }
+
+      if (pdfItem.url) {
+        canvasWrap.style.display = 'none';
+        frame.style.display = 'block';
+        frame.src = pdfItem.url;
+        statusEl.textContent = 'ब्राउज़र PDF व्यूअर सक्रिय (यदि खाली दिखे तो "नए टैब में खोलें" दबाएँ)।';
+      }
+    }
+
+    function closePreviewModal() {
+      document.getElementById('previewModal').style.display = 'none';
+      document.getElementById('previewFrame').src = '';
+      previewDoc = null;
+    }
+
+    function renderCardUI(cardKey) {
+      const list = cardFiles[cardKey] || [];
+      document.getElementById(`badge-${cardKey}`).textContent = `${list.length}/12`;
+      document.getElementById(`files-${cardKey}`).innerHTML = list.map((f, i) =>
+        `<div class="file-item"><input type="checkbox" ${f.checked ? 'checked' : ''} onchange="cardFiles['${cardKey}'][${i}].checked=this.checked" /> <span>${f.name}</span></div>`
+      ).join('');
+    }
+
+    function getTokenFor2627(st, mKey, dk26) {
+      const map = mKey === 'NOV' ? st.NOV26 : mKey === 'DEC' ? st.DEC26 : mKey === 'JAN' ? st.JAN27 : {};
+      const val = map?.[dk26];
+      return (val && Number(val) > 0) ? Number(val) : '';
+    }
+
+    function renderReport() {
+      const st = loadState();
+      const container = document.getElementById('reportContainer');
+      container.innerHTML = '';
+
+      let cum25 = 0, cum26 = 0;
+      const monthNames = { NOV: 'नवंबर माह', DEC: 'दिसंबर माह', JAN: 'जनवरी माह', FEB: 'फरवरी माह' };
+
+      ['NOV', 'DEC', 'JAN', 'FEB'].forEach(mKey => {
+        const rows25 = LOCKED_25_26[mKey];
+        let sumT25 = 0, sumF25 = 0, sumP25 = 0;
+        let sumT26 = 0, sumF26 = 0, sumP26 = 0;
+        let tbody = '';
+
+        rows25.forEach((r25, i) => {
+          const [d25, t25, f25, p25] = r25;
+          cum25 += p25;
+          sumT25 += t25; sumF25 += f25; sumP25 += p25;
+
+          const parts = d25.split('/');
+          const dk26 = parts.length === 3
+            ? `${parts[0]}/${parts[1]}/${mKey === 'JAN' ? '2027' : '2026'}`
+            : d25;
+
+          const tok26 = getTokenFor2627(st, mKey, dk26);
+          const buy26 = st.BUY26?.[dk26];
+          const far26 = (buy26 && buy26.f > 0) ? buy26.f : '';
+          const pad26 = (buy26 && buy26.p > 0) ? buy26.p : '';
+
+          if (tok26 !== '') sumT26 += Number(tok26);
+          if (far26 !== '') sumF26 += Number(far26);
+          if (pad26 !== '') {
+            sumP26 += Number(pad26);
+            cum26 = Number((cum26 + Number(pad26)).toFixed(2));
+          }
+
+          tbody += `<tr>
+            <td>${i + 1}</td>
+            <td>${i === 0 && mKey === 'NOV' ? '105' : ''}</td>
+            <td>${d25}</td>
+            <td>${i === 0 && mKey === 'NOV' ? '6,745' : ''}</td>
+            <td class="num">${fmt(t25, 1)}</td>
+            <td class="num">${fmt(f25, 0)}</td>
+            <td class="num">${fmt(p25, 0)}</td>
+            <td class="num"><b>${fmt(cum25, 0)}</b></td>
+            <td class="sep-col"></td>
+            <td>${i === 0 && mKey === 'NOV' ? '113' : ''}</td>
+            <td>${dk26}</td>
+            <td class="num">${tok26 === '' ? '' : fmt(tok26, 1)}</td>
+            <td class="num">${far26 === '' ? '' : fmt(far26, 0)}</td>
+            <td class="num">${pad26 === '' ? '' : fmt(pad26, 2)}</td>
+            <td class="num"><b>${pad26 === '' && cum26 === 0 ? '' : fmt(cum26, 2)}</b></td>
+          </tr>`;
+        });
+
+        tbody += `<tr class="total-row">
+          <td colspan="4">कुल योग (2025-26)</td>
+          <td class="num">${fmt(sumT25, 1)}</td>
+          <td class="num">${fmt(sumF25, 0)}</td>
+          <td class="num">${fmt(sumP25, 0)}</td>
+          <td class="num">${fmt(cum25, 0)}</td>
+          <td class="sep-col"></td>
+          <td colspan="2">कुल योग (2026-27)</td>
+          <td class="num">${sumT26 > 0 ? fmt(sumT26, 1) : ''}</td>
+          <td class="num">${sumF26 > 0 ? fmt(sumF26, 0) : ''}</td>
+          <td class="num">${sumP26 > 0 ? fmt(sumP26, 2) : ''}</td>
+          <td class="num">${cum26 > 0 ? fmt(cum26, 2) : ''}</td>
+        </tr>`;
+
+        const div = document.createElement('div');
+        div.className = 'month-block';
+        div.innerHTML = `
+          <div class="block-title"><span>धान खरीदी व टोकन तुलनात्मक</span><span>(${monthNames[mKey]})</span></div>
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th class="hdr-blue" rowspan="2">क्र.</th>
+                <th class="hdr-blue" rowspan="2">केन्द्र</th>
+                <th class="hdr-blue" rowspan="2">दिनांक</th>
+                <th class="hdr-blue" colspan="5">धान खरीदी 2025-26 (लॉक)</th>
+                <th class="sep-col"></th>
+                <th class="hdr-green" colspan="6">KMS - 2026-27 (मुंगेली)</th>
+              </tr>
+              <tr>
+                <th class="sub-blue">दैनिक Limit</th>
+                <th class="sub-blue">जारी टोकन</th>
+                <th class="sub-blue">किसान</th>
+                <th class="sub-blue">धान खरीदी</th>
+                <th class="sub-blue">महा योग</th>
+                <th class="sep-col"></th>
+                <th class="sub-green">केन्द्र</th>
+                <th class="sub-green">दिनांक</th>
+                <th class="sub-green">टोकन जारी (क्विंटल)</th>
+                <th class="sub-green">किसान</th>
+                <th class="sub-green">धान खरीदी (क्विंटल)</th>
+                <th class="sub-green">महा योग</th>
+              </tr>
+            </thead>
+            <tbody>${tbody}</tbody>
+          </table>`;
+        container.appendChild(div);
+      });
+      renderMonthlySummary(st);
+      invalidateShareCache();
+      setTimeout(() => { warmSharePDFCache(); }, 250);
+    }
+
+    function computeMonthlySummary(st) {
+      const monthNames = { NOV: 'नवंबर', DEC: 'दिसंबर', JAN: 'जनवरी', FEB: 'फरवरी' };
+      const rows = [];
+      let grandTok = 0, grandFar = 0, grandPad = 0, grandMahayog = 0;
+
+      ['NOV', 'DEC', 'JAN', 'FEB'].forEach(mKey => {
+        const rows25 = LOCKED_25_26[mKey] || [];
+        let sumTok = 0, sumFar = 0, sumPad = 0, lastMahayog = 0;
+
+        rows25.forEach(r25 => {
+          const d25 = r25[0];
+          const parts = d25.split('/');
+          const dk26 = parts.length === 3
+            ? `${parts[0]}/${parts[1]}/${mKey === 'JAN' ? '2027' : '2026'}`
+            : d25;
+
+          const tok26 = getTokenFor2627(st, mKey, dk26);
+          const buy26 = st.BUY26?.[dk26];
+          const far26 = (buy26 && buy26.f > 0) ? Number(buy26.f) : 0;
+          const pad26 = (buy26 && buy26.p > 0) ? Number(buy26.p) : 0;
+
+          if (tok26 !== '') sumTok += Number(tok26);
+          sumFar += far26;
+          if (pad26 > 0) {
+            sumPad += pad26;
+            grandMahayog = Number((grandMahayog + pad26).toFixed(2));
+            lastMahayog = grandMahayog;
+          }
+        });
+
+        grandTok += sumTok;
+        grandFar += sumFar;
+        grandPad += sumPad;
+
+        rows.push({
+          mKey,
+          label: monthNames[mKey],
+          tok: sumTok,
+          far: sumFar,
+          pad: sumPad,
+          mahayog: lastMahayog
+        });
+      });
+
+      return { rows, grandTok, grandFar, grandPad, grandMahayog };
+    }
+
+    function renderMonthlySummary(st) {
+      const wrap = document.getElementById('monthlySummaryTableWrap');
+      if (!wrap) return;
+      const summary = computeMonthlySummary(st || loadState());
+
+      let bodyHtml = summary.rows.map((r, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><b>${r.label} (2026-27)</b></td>
+          <td class="num">${r.tok > 0 ? fmt(r.tok, 1) : ''}</td>
+          <td class="num">${r.far > 0 ? fmt(r.far, 0) : ''}</td>
+          <td class="num">${r.pad > 0 ? fmt(r.pad, 2) : ''}</td>
+          <td class="num"><b>${r.mahayog > 0 ? fmt(r.mahayog, 2) : ''}</b></td>
+        </tr>
+      `).join('');
+
+      bodyHtml += `
+        <tr class="grand-row">
+          <td colspan="2">कुल योग / महा योग (KMS 2026-27)</td>
+          <td class="num">${summary.grandTok > 0 ? fmt(summary.grandTok, 1) : ''}</td>
+          <td class="num">${summary.grandFar > 0 ? fmt(summary.grandFar, 0) : ''}</td>
+          <td class="num">${summary.grandPad > 0 ? fmt(summary.grandPad, 2) : ''}</td>
+          <td class="num">${summary.grandMahayog > 0 ? fmt(summary.grandMahayog, 2) : ''}</td>
+        </tr>
+      `;
+
+      wrap.innerHTML = `
+        <table class="sum-table">
+          <thead>
+            <tr>
+              <th>क्र.</th>
+              <th>माह</th>
+              <th>टोकन जारी (क्विंटल)</th>
+              <th>किसान संख्या</th>
+              <th>धान खरीदी (क्विंटल)</th>
+              <th>महा योग</th>
+            </tr>
+          </thead>
+          <tbody>${bodyHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function buildSummaryWhatsAppText() {
+      const st = loadState();
+      const s = computeMonthlySummary(st);
+      const unitLabel = document.getElementById('tonMulToggle')?.checked ? 'क्विंटल (×10)' : 'टन (×1)';
+      const lines = [
+        `*KMS 2026-27 माहवार समराइज रिपोर्ट*`,
+        `जिला: मुंगेली (छ.ग.) | इकाई: ${unitLabel}`,
+        `------------------------------`
+      ];
+      s.rows.forEach(r => {
+        lines.push(
+          `• *${r.label}:* टोकन ${r.tok > 0 ? fmt(r.tok, 1) : '—'} | किसान ${r.far > 0 ? fmt(r.far, 0) : '—'} | खरीदी ${r.pad > 0 ? fmt(r.pad, 2) : '—'} | महा योग ${r.mahayog > 0 ? fmt(r.mahayog, 2) : '—'}`
+        );
+      });
+      lines.push(`------------------------------`);
+      lines.push(`*कुल टोकन:* ${s.grandTok > 0 ? fmt(s.grandTok, 1) : '—'}`);
+      lines.push(`*कुल किसान:* ${s.grandFar > 0 ? fmt(s.grandFar, 0) : '—'}`);
+      lines.push(`*कुल धान खरीदी:* ${s.grandPad > 0 ? fmt(s.grandPad, 2) : '—'}`);
+      lines.push(`*महा योग:* ${s.grandMahayog > 0 ? fmt(s.grandMahayog, 2) : '—'}`);
+      return lines.join('\n');
+    }
+
+    function buildFullReportWhatsAppText() {
+      const st = loadState();
+      const base = buildSummaryWhatsAppText();
+      const fileSummary = CARDS.map(k => `${k}: ${(cardFiles[k] || []).length} फ़ाइल`).join(' | ');
+      const statusTxt = document.getElementById('statusMsg')?.textContent || '';
+      return `${base}\n------------------------------\n*अपलोड स्थिति:* ${fileSummary}\n*नोट:* ${statusTxt}`;
+    }
+
+    function openWhatsAppWithText(text) {
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function shareSummaryWhatsApp() {
+      openWhatsAppWithText(buildSummaryWhatsAppText());
+    }
+
+    function shareFullReportWhatsApp() {
+      openWhatsAppWithText(buildFullReportWhatsAppText());
+    }
+
+    async function copyWhatsAppText() {
+      const txt = buildFullReportWhatsAppText();
+      try {
+        await navigator.clipboard.writeText(txt);
+        const el = document.getElementById('statusMsg');
+        if (el) el.textContent = '📋 WhatsApp रिपोर्ट टेक्स्ट क्लिपबोर्ड पर कॉपी हो गया।';
+      } catch (e) {
+        alert(txt);
+      }
+    }
+
+        const HINDI_PDF_NAME = 'KMS_2026-27_Mahwar_Summarize_Report_Mungeli_28-12-2026.pdf';
+    const DISPLAY_HINDI_TITLE = 'KMS 2026-27 माहवार समराइज रिपोर्ट एवं धान खरीदी व टोकन तुलनात्मक (जिला - मुंगेली)';
+    const ASCII_PDF_NAME = 'KMS 2026-27 Summary and Comparison - Mungeli.pdf';
+
+    function getActivePdfFileName() {
+      return HINDI_PDF_NAME;
+    }
+
+    function ensurePureHindiFileName(rawName) {
+      let s = String(rawName || HINDI_PDF_NAME);
+      if (/[\u00c0-\u00ff]/.test(s) && !/[\u0900-\u097f]/.test(s)) {
+        try {
+          const bytes = Uint8Array.from([...s].map(c => c.charCodeAt(0) & 0xff));
+          const dec = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+          if (/[\u0900-\u097f]/.test(dec)) s = dec;
+        } catch (e) {}
+      }
+      s = s.normalize('NFC').replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim();
+      return s.toLowerCase().endsWith('.pdf') ? s : `${s}.pdf`;
+    }
+
+    function toPdfUtf16Hex(str) {
+      const s = String(str || '').normalize('NFC');
+      let hex = 'FEFF';
+      for (let i = 0; i < s.length; i++) {
+        const code = s.charCodeAt(i);
+        hex += ((code >> 8) & 0xff).toString(16).padStart(2, '0');
+        hex += (code & 0xff).toString(16).padStart(2, '0');
+      }
+      return `<${hex.toUpperCase()}>`;
+    }
+
+    async function embedPdfMetadata(blob, hindiTitle) {
+      // Binary-safe no-op: NEVER mutate PDF bytes via latin1 regex (it breaks xref offsets & causes Adobe Acrobat stream errors).
+      return blob;
+    }
+
+    function buildUnifiedPrintHtml() {
+      const summaryHtml = document.getElementById('monthlySummaryTableWrap')?.innerHTML || '';
+      const reportHtml = document.getElementById('reportContainer')?.innerHTML || '';
+      const unitLabel = document.getElementById('tonMulToggle')?.checked ? 'क्विंटल (×10)' : 'टन (×1)';
+      const fileName = getActivePdfFileName();
+      return `<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>मुंगेली धान उपार्जन मास्टर रिपोर्ट (2025-26 बनाम 2026-27) | v69</title>
+        </head><body>
+        <div class="pdf-header">
+          <h1>धान खरीदी व टोकन तुलनात्मक एवं माहवार समराइज रिपोर्ट (2025-26 बनाम 2026-27)</h1>
+          <small>जिला - मुंगेली (छ.ग.) | इकाई: ${unitLabel}</small>
+        </div>
+        <div class="sec-title">1. KMS 2026-27 माहवार समराइज रिपोर्ट</div>
+        ${summaryHtml}
+        <div class="sec-title" style="page-break-before: always;">2. धान खरीदी व टोकन तुलनात्मक रिपोर्ट</div>
+        ${reportHtml}
+      <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      });
+    }
+</script>
+<script>
+    const AUTH_KEY = 'mungeli_auth_v69';
+    let deferredPwaPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+    });
+
+    function toggleLoginPasswordVisibility() {
+      const inp = document.getElementById('loginPassword');
+      if (!inp) return;
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function getSavedCredentials() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { user: 'admin', pass: 'admin@123', loggedIn: false };
+    }
+
+    function attemptMasterLogin() {
+      const uid = (document.getElementById('loginUserId')?.value || '').trim();
+      const pwd = (document.getElementById('loginPassword')?.value || '').trim();
+      const rem = !!document.getElementById('loginRemember')?.checked;
+      const errEl = document.getElementById('loginErrorMsg');
+      const saved = getSavedCredentials();
+
+      if (uid === saved.user && pwd === saved.pass) {
+        if (errEl) errEl.style.display = 'none';
+        if (rem) {
+          try { localStorage.setItem(AUTH_KEY, JSON.stringify({ user: saved.user, pass: saved.pass, loggedIn: true })); } catch (e) {}
+        }
+        const gate = document.getElementById('loginGateOverlay');
+        if (gate) gate.style.display = 'none';
+      } else {
+        if (errEl) {
+          errEl.textContent = '❌ गलत लॉगिन आईडी या पासवर्ड। डिफ़ॉल्ट: admin / admin@123';
+          errEl.style.display = 'block';
+        }
+      }
+    }
+
+    function resetMasterCredentials() {
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ user: 'admin', pass: 'admin@123', loggedIn: false }));
+      const u = document.getElementById('loginUserId');
+      const p = document.getElementById('loginPassword');
+      if (u) u.value = 'admin';
+      if (p) p.value = 'admin@123';
+      const errEl = document.getElementById('loginErrorMsg');
+      if (errEl) {
+        errEl.style.background = '#dcfce7';
+        errEl.style.color = '#14532d';
+        errEl.textContent = '✅ क्रेडेंशियल रीसेट हो गए (admin / admin@123)। अब "सुरक्षित लॉगिन करें" दबाएँ।';
+        errEl.style.display = 'block';
+      }
+    }
+
+    async function triggerPwaInstall() {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        await deferredPwaPrompt.userChoice.catch(() => {});
+        deferredPwaPrompt = null;
+        return;
+      }
+      alert('Chrome में दाईं ओर ⋮ (3 डॉट्स) दबाएँ → "Install app" या "Add to Home screen" चुनें।');
+    }
+
+    (function initLoginGate() {
+      const saved = getSavedCredentials();
+      const u = document.getElementById('loginUserId');
+      if (u && saved.user) u.value = saved.user;
+      if (saved.loggedIn) {
+        const gate = document.getElementById('loginGateOverlay');
+        if (gate) gate.style.display = 'none';
+      }
+    })();
+</script>
+</body></html>`;
+    }
+
+    function escapePdfText(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+    }
+
+    function buildNativeSummaryPDFBytes(fileName) {
+      const st = loadState();
+      const s = computeMonthlySummary(st);
+      const lines = [
+        'KMS 2026-27 Mahwar Summarize Report & Comparison (Mungeli)',
+        'File: ' + fileName.replace(/\.pdf$/i, ''),
+        '------------------------------------------------------------',
+        'Month          | Token(Q)   | Farmers | Paddy(Q)   | Mahayog(Q)'
+      ];
+      s.rows.forEach(r => {
+        const mapLabel = { 'नवंबर': 'November', 'दिसंबर': 'December', 'जनवरी': 'January', 'फरवरी': 'February' }[r.label] || r.label;
+        lines.push(
+          mapLabel.padEnd(14, ' ') + ' | ' +
+          (r.tok > 0 ? fmt(r.tok, 1) : '-').padStart(10, ' ') + ' | ' +
+          (r.far > 0 ? fmt(r.far, 0) : '-').padStart(7, ' ') + ' | ' +
+          (r.pad > 0 ? fmt(r.pad, 2) : '-').padStart(10, ' ') + ' | ' +
+          (r.mahayog > 0 ? fmt(r.mahayog, 2) : '-').padStart(10, ' ')
+        );
+      });
+      lines.push('------------------------------------------------------------');
+      lines.push('Grand Total    | ' + fmt(s.grandTok, 1) + ' | ' + fmt(s.grandFar, 0) + ' | ' + fmt(s.grandPad, 2) + ' | ' + fmt(s.grandMahayog, 2));
+
+      let streamOps = 'BT\n/F1 11 Tf\n36 790 Td\n16 TL\n';
+      lines.forEach((ln, idx) => {
+        if (idx > 0) streamOps += 'T*\n';
+        streamOps += '(' + escapePdfText(ln) + ') Tj\n';
+      });
+      streamOps += 'ET';
+
+      const enc = new TextEncoder();
+      const streamBytes = enc.encode(streamOps);
+      const titleHex = toPdfUtf16Hex(fileName.replace(/\.pdf$/i, ''));
+
+      const objs = [
+        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+        '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n',
+        '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+        '5 0 obj\n<< /Length ' + streamBytes.length + ' >>\nstream\n' + streamOps + '\nendstream\nendobj\n',
+        '6 0 obj\n<< /Title ' + titleHex + ' /Producer (Mungeli-KMS-v60) >>\nendobj\n'
+      ];
+
+      let pdfStr = '%PDF-1.4\n';
+      const offsets = [0];
+      for (const o of objs) {
+        offsets.push(pdfStr.length);
+        pdfStr += o;
+      }
+      const xrefStart = pdfStr.length;
+      pdfStr += 'xref\n0 ' + (objs.length + 1) + '\n';
+      pdfStr += '0000000000 65535 f \n';
+      for (let i = 1; i <= objs.length; i++) {
+        pdfStr += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdfStr += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R /Info 6 0 R >>\nstartxref\n' + xrefStart + '\n%%EOF';
+      return new Uint8Array([...pdfStr].map(ch => ch.charCodeAt(0) & 0xff));
+    }
+
+    function renderSummaryPageToCanvas(st, unitLabel) {
+      const s = computeMonthlySummary(st);
+      const W = 1240, H = 1754; // A4 @ 150 DPI
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      const font = '"Nirmala UI","Noto Sans Devanagari","Segoe UI",Arial,sans-serif';
+      const padX = 48;
+      let y = 64;
+
+      // Header
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `bold 28px ${font}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('धान खरीदी व टोकन तुलनात्मक एवं माहवार समराइज रिपोर्ट', W / 2, y);
+      y += 34;
+      ctx.font = `bold 22px ${font}`;
+      ctx.fillStyle = '#1e3a5f';
+      ctx.fillText(`जिला - मुंगेली (छ.ग.) | KMS 2026-27 | इकाई: ${unitLabel}`, W / 2, y);
+      y += 18;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(W - padX, y); ctx.stroke();
+      y += 38;
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#14532d';
+      ctx.font = `bold 22px ${font}`;
+      ctx.fillText('1. KMS 2026-27 माहवार समराइज रिपोर्ट', padX, y);
+      y += 18;
+
+      // Summary Table
+      const colWidths = [80, 260, 210, 170, 212, 212]; // sum = 1144
+      const headers = ['क्र.', 'माह', 'टोकन जारी (क्विंटल)', 'किसान संख्या', 'धान खरीदी (क्विंटल)', 'महा योग'];
+      const rowH = 54;
+
+      // Header Row
+      let x = padX;
+      ctx.fillStyle = '#e6f4ea';
+      ctx.fillRect(x, y, colWidths.reduce((a, b) => a + b, 0), rowH);
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 1.5;
+      headers.forEach((h, i) => {
+        ctx.strokeRect(x, y, colWidths[i], rowH);
+        ctx.fillStyle = '#14532d';
+        ctx.font = `bold 18px ${font}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(h, x + colWidths[i] / 2, y + 34);
+        x += colWidths[i];
+      });
+      y += rowH;
+
+      // Data Rows
+      s.rows.forEach((r, idx) => {
+        x = padX;
+        ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+        ctx.fillRect(x, y, colWidths.reduce((a, b) => a + b, 0), rowH);
+        const vals = [
+          String(idx + 1),
+          `${r.label} (2026-27)`,
+          r.tok > 0 ? fmt(r.tok, 1) : '',
+          r.far > 0 ? fmt(r.far, 0) : '',
+          r.pad > 0 ? fmt(r.pad, 2) : '',
+          r.mahayog > 0 ? fmt(r.mahayog, 2) : ''
+        ];
+        vals.forEach((v, i) => {
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(x, y, colWidths[i], rowH);
+          ctx.fillStyle = '#000000';
+          ctx.font = (i === 1 || i === 5) ? `bold 18px ${font}` : `18px ${font}`;
+          if (i >= 2) {
+            ctx.textAlign = 'right';
+            ctx.fillText(v, x + colWidths[i] - 12, y + 34);
+          } else {
+            ctx.textAlign = 'center';
+            ctx.fillText(v, x + colWidths[i] / 2, y + 34);
+          }
+          x += colWidths[i];
+        });
+        y += rowH;
+      });
+
+      // Grand Total Row
+      x = padX;
+      ctx.fillStyle = '#dcfce7';
+      ctx.fillRect(x, y, colWidths.reduce((a, b) => a + b, 0), rowH);
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 2;
+      const wMerge = colWidths[0] + colWidths[1];
+      ctx.strokeRect(x, y, wMerge, rowH);
+      ctx.fillStyle = '#000000';
+      ctx.font = `bold 19px ${font}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('कुल योग / महा योग (KMS 2026-27)', x + wMerge / 2, y + 34);
+      x += wMerge;
+      const gVals = [
+        s.grandTok > 0 ? fmt(s.grandTok, 1) : '',
+        s.grandFar > 0 ? fmt(s.grandFar, 0) : '',
+        s.grandPad > 0 ? fmt(s.grandPad, 2) : '',
+        s.grandMahayog > 0 ? fmt(s.grandMahayog, 2) : ''
+      ];
+      gVals.forEach((v, i) => {
+        ctx.strokeRect(x, y, colWidths[i + 2], rowH);
+        ctx.textAlign = 'right';
+        ctx.fillText(v, x + colWidths[i + 2] - 12, y + 34);
+        x += colWidths[i + 2];
+      });
+      y += rowH + 40;
+
+      // Footer Note
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#475569';
+      ctx.font = `16px ${font}`;
+      ctx.fillText('अगले पृष्ठों पर माहवार दैनिक तुलनात्मक रिपोर्ट (2025-26 लॉक बनाम KMS 2026-27) संलग्न है।', W / 2, H - 40);
+      return canvas;
+    }
+
+    function renderMonthCompPageToCanvas(st, mKey, monthTitle, startCum25, startCum26) {
+      const rows25 = LOCKED_25_26[mKey] || [];
+      const W = 1240, H = 1754;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      const font = '"Nirmala UI","Noto Sans Devanagari","Segoe UI",Arial,sans-serif';
+      const padX = 28;
+      let y = 46;
+
+      ctx.fillStyle = '#1e3a5f';
+      ctx.font = `bold 24px ${font}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(`धान खरीदी व टोकन तुलनात्मक — ${monthTitle}`, padX, y);
+      ctx.textAlign = 'right';
+      ctx.font = `16px ${font}`;
+      ctx.fillStyle = '#334155';
+      ctx.fillText('जिला - मुंगेली (छ.ग.) | बाएँ: 2025-26 (लॉक) | दाएँ: KMS 2026-27', W - padX, y);
+      y += 18;
+
+      // 15 columns total = 1184px
+      const cw = [38, 46, 90, 58, 92, 62, 86, 98, 10, 48, 90, 104, 68, 94, 100];
+      const totalW = cw.reduce((a, b) => a + b, 0);
+      const hH = 34;
+
+      // Group header row
+      let x = padX;
+      const leftW = cw[0]+cw[1]+cw[2]+cw[3]+cw[4]+cw[5]+cw[6]+cw[7];
+      const rightW = cw[9]+cw[10]+cw[11]+cw[12]+cw[13]+cw[14];
+      ctx.fillStyle = '#dbeafe';
+      ctx.fillRect(x, y, leftW, hH);
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 1.2;
+      ctx.strokeRect(x, y, leftW, hH);
+      ctx.fillStyle = '#1e3a8a'; ctx.font = `bold 15px ${font}`; ctx.textAlign = 'center';
+      ctx.fillText('धान खरीदी 2025-26 (स्थायी लॉक)', x + leftW / 2, y + 22);
+      x += leftW + cw[8];
+      ctx.fillStyle = '#dcfce7';
+      ctx.fillRect(x, y, rightW, hH);
+      ctx.strokeRect(x, y, rightW, hH);
+      ctx.fillStyle = '#14532d';
+      ctx.fillText('KMS - 2026-27 (मुंगेली)', x + rightW / 2, y + 22);
+      y += hH;
+
+      // Sub header row
+      const subH = ['क्र.','केन्द्र','दिनांक','Limit','जारी टोकन','किसान','खरीदी','महा योग','','केन्द्र','दिनांक','जारी टोकन','किसान','खरीदी (क्विं.)','महा योग'];
+      x = padX;
+      subH.forEach((lbl, i) => {
+        if (i === 8) { x += cw[i]; return; }
+        ctx.fillStyle = i < 8 ? '#eff6ff' : '#f0fdf4';
+        ctx.fillRect(x, y, cw[i], hH);
+        ctx.strokeStyle = '#000'; ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, cw[i], hH);
+        ctx.fillStyle = '#000'; ctx.font = `bold 13px ${font}`; ctx.textAlign = 'center';
+        ctx.fillText(lbl, x + cw[i] / 2, y + 22);
+        x += cw[i];
+      });
+      y += hH;
+
+      let cum25 = startCum25, cum26 = startCum26;
+      let sumT25 = 0, sumF25 = 0, sumP25 = 0;
+      let sumT26 = 0, sumF26 = 0, sumP26 = 0;
+      const rH = Math.min(44, Math.floor((H - y - 100) / (rows25.length + 1)));
+
+      rows25.forEach((r25, idx) => {
+        const [d25, t25, f25, p25] = r25;
+        cum25 += p25;
+        sumT25 += t25; sumF25 += f25; sumP25 += p25;
+
+        const parts = d25.split('/');
+        const dk26 = parts.length === 3 ? `${parts[0]}/${parts[1]}/${mKey === 'JAN' ? '2027' : '2026'}` : d25;
+        const tok26 = getTokenFor2627(st, mKey, dk26);
+        const buy26 = st.BUY26?.[dk26];
+        const far26 = (buy26 && buy26.f > 0) ? buy26.f : '';
+        const pad26 = (buy26 && buy26.p > 0) ? buy26.p : '';
+
+        if (tok26 !== '') sumT26 += Number(tok26);
+        if (far26 !== '') sumF26 += Number(far26);
+        if (pad26 !== '') { sumP26 += Number(pad26); cum26 = Number((cum26 + Number(pad26)).toFixed(2)); }
+
+        const vals = [
+          String(idx + 1),
+          (idx === 0 && mKey === 'NOV') ? '105' : '',
+          d25,
+          (idx === 0 && mKey === 'NOV') ? '6,745' : '',
+          fmt(t25, 1), fmt(f25, 0), fmt(p25, 0), fmt(cum25, 0),
+          '',
+          (idx === 0 && mKey === 'NOV') ? '113' : '',
+          dk26,
+          tok26 === '' ? '' : fmt(tok26, 1),
+          far26 === '' ? '' : fmt(far26, 0),
+          pad26 === '' ? '' : fmt(pad26, 2),
+          (pad26 === '' && cum26 === 0) ? '' : fmt(cum26, 2)
+        ];
+
+        x = padX;
+        vals.forEach((v, i) => {
+          if (i === 8) { x += cw[i]; return; }
+          ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+          ctx.fillRect(x, y, cw[i], rH);
+          ctx.strokeStyle = '#000'; ctx.lineWidth = 0.8;
+          ctx.strokeRect(x, y, cw[i], rH);
+          ctx.fillStyle = '#000';
+          ctx.font = (i === 7 || i === 14) ? `bold 12px ${font}` : `12px ${font}`;
+          if ([4,5,6,7,11,12,13,14].includes(i)) {
+            ctx.textAlign = 'right';
+            ctx.fillText(v, x + cw[i] - 4, y + rH * 0.68);
+          } else {
+            ctx.textAlign = 'center';
+            ctx.fillText(v, x + cw[i] / 2, y + rH * 0.68);
+          }
+          x += cw[i];
+        });
+        y += rH;
+      });
+
+      // Total row
+      x = padX;
+      ctx.fillStyle = '#e2e8f0';
+      const mergeL = cw[0]+cw[1]+cw[2]+cw[3];
+      ctx.fillRect(x, y, mergeL, rH + 4);
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 1.4;
+      ctx.strokeRect(x, y, mergeL, rH + 4);
+      ctx.fillStyle = '#000'; ctx.font = `bold 13px ${font}`; ctx.textAlign = 'center';
+      ctx.fillText('कुल योग (2025-26)', x + mergeL / 2, y + (rH + 4) * 0.68);
+      x += mergeL;
+      [fmt(sumT25, 1), fmt(sumF25, 0), fmt(sumP25, 0), fmt(cum25, 0)].forEach((v, k) => {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(x, y, cw[4 + k], rH + 4);
+        ctx.strokeRect(x, y, cw[4 + k], rH + 4);
+        ctx.fillStyle = '#000'; ctx.textAlign = 'right';
+        ctx.fillText(v, x + cw[4 + k] - 4, y + (rH + 4) * 0.68);
+        x += cw[4 + k];
+      });
+      x += cw[8];
+      const mergeR = cw[9]+cw[10];
+      ctx.fillStyle = '#dcfce7';
+      ctx.fillRect(x, y, mergeR, rH + 4);
+      ctx.strokeRect(x, y, mergeR, rH + 4);
+      ctx.fillStyle = '#000'; ctx.textAlign = 'center';
+      ctx.fillText('कुल योग (2026-27)', x + mergeR / 2, y + (rH + 4) * 0.68);
+      x += mergeR;
+      [
+        sumT26 > 0 ? fmt(sumT26, 1) : '',
+        sumF26 > 0 ? fmt(sumF26, 0) : '',
+        sumP26 > 0 ? fmt(sumP26, 2) : '',
+        cum26 > 0 ? fmt(cum26, 2) : ''
+      ].forEach((v, k) => {
+        ctx.fillStyle = '#dcfce7';
+        ctx.fillRect(x, y, cw[11 + k], rH + 4);
+        ctx.strokeRect(x, y, cw[11 + k], rH + 4);
+        ctx.fillStyle = '#000'; ctx.textAlign = 'right';
+        ctx.fillText(v, x + cw[11 + k] - 4, y + (rH + 4) * 0.68);
+        x += cw[11 + k];
+      });
+
+      return { canvas, cum25, cum26 };
+    }
+
+    async function createUnifiedPDFFile() {
+      const fileName = HINDI_PDF_NAME;
+      const st = loadState();
+      const unitLabel = document.getElementById('tonMulToggle')?.checked ? 'क्विंटल (×10)' : 'टन (×1)';
+
+      try {
+        if (window.jspdf && typeof window.jspdf.jsPDF === 'function') {
+          const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+          try {
+            pdf.setProperties({
+              title: (typeof DISPLAY_HINDI_TITLE !== 'undefined' ? DISPLAY_HINDI_TITLE : fileName.replace(/\.pdf$/i, '')),
+              subject: 'KMS 2026-27 Mahwar Summarize Report & Comparison - Mungeli',
+              creator: 'Mungeli KMS v67 PWA'
+            });
+          } catch (propErr) {}
+          const pageW = pdf.internal.pageSize.getWidth();
+          const pageH = pdf.internal.pageSize.getHeight();
+
+          // Page 1: Monthly Summary Report
+          const sumCanvas = renderSummaryPageToCanvas(st, unitLabel);
+          pdf.addImage(sumCanvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pageW, pageH, undefined, 'FAST');
+
+          // Pages 2..5: Month-wise Daily Comparison Reports
+          const monthNames = { NOV: 'नवंबर माह', DEC: 'दिसंबर माह', JAN: 'जनवरी माह', FEB: 'फरवरी माह' };
+          let cum25 = 0, cum26 = 0;
+          ['NOV', 'DEC', 'JAN', 'FEB'].forEach(mKey => {
+            pdf.addPage();
+            const res = renderMonthCompPageToCanvas(st, mKey, monthNames[mKey], cum25, cum26);
+            cum25 = res.cum25;
+            cum26 = res.cum26;
+            pdf.addImage(res.canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pageW, pageH, undefined, 'FAST');
+          });
+
+          const rawBlob = pdf.output('blob');
+          return new File([rawBlob], fileName, { type: 'application/pdf' });
+        }
+      } catch (e) {
+        console.warn('Direct Canvas PDF fallback triggered:', e);
+      }
+
+      const nativeBytes = buildNativeSummaryPDFBytes(fileName);
+      return new File([new Blob([nativeBytes], { type: 'application/pdf' })], fileName, { type: 'application/pdf' });
+    }
+
+    function openReportInTab() {
+      try {
+        const html = '<!DOCTYPE html>' + document.documentElement.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const win = window.open(url, '_blank', 'noopener');
+        if (!win) {
+          window.location.href = url;
+        }
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 20000);
+        const st = document.getElementById('statusMsg');
+        if (st) st.textContent = '✅ v58 नया टैब / प्रीव्यू खोल दिया गया है।';
+      } catch (e) {
+        const st = document.getElementById('statusMsg');
+        if (st) st.textContent = '⚠️ नया टैब खोलने में त्रुटि आई; सीधे HTML फ़ाइल उपयोग करें।';
+      }
+    }
+
+    async function downloadUnifiedReportPDF() {
+      const stEl = document.getElementById('statusMsg');
+      const fileName = HINDI_PDF_NAME;
+      try {
+        if (stEl) stEl.textContent = `⏳ "${fileName}" तैयार हो रहा है...`;
+        const file = await createUnifiedPDFFile();
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+        if (stEl) stEl.textContent = `✅ "${fileName}" डाउनलोड हो गया।`;
+      } catch (e) {
+        const nativeBytes = buildNativeSummaryPDFBytes(fileName);
+        const blob = new Blob([nativeBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e2) {} }, 5000);
+        if (stEl) stEl.textContent = `✅ "${fileName}" (फ़ॉलबैक) डाउनलोड हो गया।`;
+      }
+    }
+
+    let __pendingShareFile = null;
+    let __pendingShareBlob = null;
+    let __pendingShareName = '';
+    let __cacheBuildingPromise = null;
+
+    function isEmbeddedOrLocalContext() {
+      try {
+        const isFramed = window.self !== window.top;
+        const isFile = location.protocol === 'file:';
+        return isFramed || isFile;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    
+    let __shareZoom = 1.0;
+    function adjustShareZoom(delta) {
+      __shareZoom = Math.max(0.6, Math.min(2.0, Number((__shareZoom + delta).toFixed(2))));
+      const lbl = document.getElementById('shareZoomLabel');
+      const box = document.getElementById('sharePreviewContent');
+      if (lbl) lbl.textContent = Math.round(__shareZoom * 100) + '%';
+      if (box) box.style.transform = `scale(${__shareZoom})`;
+    }
+
+    function closeSharePdfModal() {
+      const m = document.getElementById('sharePdfModal');
+      if (m) m.style.display = 'none';
+    }
+
+    async function copyShareFileName() {
+      const name = __pendingShareName || ensurePureHindiFileName(HINDI_PDF_NAME);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(name);
+        } else {
+          throw new Error('no clipboard');
+        }
+      } catch (e) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = name;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        } catch (e2) {}
+      }
+      const stEl = document.getElementById('statusMsg');
+      if (stEl) stEl.textContent = `📋 फ़ाइल नाम कॉपी हो गया: ${name}`;
+    }
+
+    function triggerBlobDownload(blob, fileName) {
+      const safeBlob = blob || new Blob([buildNativeSummaryPDFBytes(fileName)], { type: 'application/pdf' });
+      const url = URL.createObjectURL(safeBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 12000);
+    }
+
+    function invalidateShareCache() {
+      __pendingShareFile = null;
+      __pendingShareBlob = null;
+      __pendingShareName = '';
+      __cacheBuildingPromise = null;
+    }
+
+    async function warmSharePDFCache() {
+      const fileName = HINDI_PDF_NAME;
+      if (__pendingShareFile && __pendingShareBlob && __pendingShareName === fileName) {
+        return { file: __pendingShareFile, blob: __pendingShareBlob, fileName };
+      }
+      if (__cacheBuildingPromise) return __cacheBuildingPromise;
+
+      __cacheBuildingPromise = (async () => {
+        try {
+          const rawFile = await createUnifiedPDFFile();
+          const bytes = new Uint8Array(await rawFile.arrayBuffer());
+          const exactBlob = new Blob([bytes], { type: 'application/pdf' });
+          const file = new File([exactBlob], fileName, { type: 'application/pdf' });
+          __pendingShareFile = file;
+          __pendingShareBlob = exactBlob;
+          __pendingShareName = fileName;
+          return { file, blob: exactBlob, fileName };
+        } catch (e) {
+          const nativeBytes = buildNativeSummaryPDFBytes(fileName);
+          const fallbackBlob = new Blob([nativeBytes], { type: 'application/pdf' });
+          const file = new File([fallbackBlob], fileName, { type: 'application/pdf' });
+          __pendingShareFile = file;
+          __pendingShareBlob = fallbackBlob;
+          __pendingShareName = fileName;
+          return { file, blob: fallbackBlob, fileName };
+        } finally {
+          __cacheBuildingPromise = null;
+        }
+      })();
+
+      return __cacheBuildingPromise;
+    }
+
+    async function tryNativeFileShare(file, blob, fileName) {
+      if (!navigator.share) return false;
+      const candidates = [file];
+      // Only if OS/bridge rejects Devanagari File object, try ASCII-named copy of same PDF bytes
+      const asciiFallbackName = 'KMS_2026_27_Mungeli_Report.pdf';
+      if (blob && fileName !== asciiFallbackName) {
+        candidates.push(new File([blob], asciiFallbackName, { type: 'application/pdf' }));
+      }
+      for (const f of candidates) {
+        try {
+          if (typeof navigator.canShare === 'function' && !navigator.canShare({ files: [f] })) {
+            continue;
+          }
+          await navigator.share({ files: [f] });
+          return true;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return 'aborted';
+        }
+      }
+      return false;
+    }
+
+    async function runSystemShare() {
+      const stEl = document.getElementById('statusMsg');
+      const { file, blob, fileName } = await warmSharePDFCache();
+      const res = await tryNativeFileShare(file, blob, fileName);
+      if (res === true) {
+        if (stEl) stEl.textContent = `✅ "${fileName}" शेयर शीट से भेजा गया।`;
+        return;
+      }
+      if (res === 'aborted') {
+        if (stEl) stEl.textContent = 'ℹ️ शेयर रद्द किया गया।';
+        return;
+      }
+      triggerBlobDownload(blob, fileName);
+      if (stEl) {
+        stEl.textContent = isEmbeddedOrLocalContext()
+          ? `⬇️ एम्बेड/फ़ाइल कॉन्टेक्स्ट में शेयर शीट ब्लॉक है — "${fileName}" डाउनलोड हुआ; "↗ नए टैब में खोलें" से सीधे शेयर करें।`
+          : `⬇️ "${fileName}" डाउनलोड हो गया — WhatsApp में अटैच करें।`;
+      }
+    }
+
+    async function shareUnifiedReportPDFWhatsApp() {
+      const stEl = document.getElementById('statusMsg');
+      const fileName = HINDI_PDF_NAME;
+
+      // Immediate gesture-preserving attempt if already cached
+      if (__pendingShareFile && __pendingShareBlob && __pendingShareName === fileName) {
+        const res = await tryNativeFileShare(__pendingShareFile, __pendingShareBlob, fileName);
+        if (res === true) {
+          if (stEl) stEl.textContent = `✅ "${fileName}" शेयर शीट से भेजा गया।`;
+          return;
+        }
+        if (res === 'aborted') {
+          if (stEl) stEl.textContent = 'ℹ️ शेयर रद्द किया गया।';
+          return;
+        }
+      }
+
+      if (stEl) stEl.textContent = `⏳ "${fileName}" तैयार हो रहा है...`;
+      const { file, blob } = await warmSharePDFCache();
+
+      const modal = document.getElementById('sharePdfModal');
+      const lbl = document.getElementById('shareModalFileName');
+      const dlBtn = document.getElementById('shareModalDownloadBtn');
+      const natBtn = document.getElementById('shareModalNativeBtn');
+      const sizeKB = Math.max(1, Math.round((blob.size || 0) / 1024));
+      if (lbl) lbl.textContent = `${fileName} • ${sizeKB} KB • 5 पृष्ठ`;
+      const pv = document.getElementById('sharePreviewContent');
+      if (pv) pv.innerHTML = '<div style="text-align:center;font-weight:700;margin-bottom:6px;border-bottom:1.5px solid #000;padding-bottom:4px;">धान खरीदी व टोकन तुलनात्मक एवं माहवार समराइज रिपोर्ट (जिला - मुंगेली)</div>' + (document.getElementById('monthlySummaryTableWrap')?.outerHTML || '') + '<div style="margin-top:10px;"></div>' + (document.getElementById('reportContainer')?.innerHTML || '');
+      if (dlBtn) dlBtn.onclick = () => {
+        triggerBlobDownload(blob, fileName);
+        if (stEl) stEl.textContent = `✅ "${fileName}" डाउनलोड हो गया।`;
+      };
+      if (natBtn) natBtn.onclick = () => runSystemShare();
+      if (modal) modal.style.display = 'flex';
+
+      const res = await tryNativeFileShare(file, blob, fileName);
+      if (res === true) {
+        if (stEl) stEl.textContent = `✅ "${fileName}" शेयर शीट से भेजा गया।`;
+        return;
+      }
+      if (res === 'aborted') {
+        if (stEl) stEl.textContent = 'ℹ️ शेयर रद्द किया गया।';
+        return;
+      }
+
+      triggerBlobDownload(blob, fileName);
+      if (stEl) {
+        stEl.textContent = isEmbeddedOrLocalContext()
+          ? `⬇️ "${fileName}" डाउनलोड हो गया (iframe/file:// में शेयर सीमित); "↗ नए टैब में खोलें" से शेयर करें।`
+          : `⬇️ "${fileName}" डाउनलोड हो गया — मोडल से "सिस्टम शेयर" या WhatsApp में अटैच करें।`;
+      }
+    }
+function backupJSON() {
+      const blob = new Blob([JSON.stringify({ locked_25_26: LOCKED_25_26, state_26_27: loadState() }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mungeli_v33_backup.json';
+      a.click();
+    }
+
+    document.getElementById('jsonRestore').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        saveState(parsed.state_26_27 || parsed);
+        renderReport();
+        document.getElementById('statusMsg').textContent = '✅ JSON बैकअप रिस्टोर हो गया (2025-26 लॉक सुरक्षित)।';
+      } catch { alert('अमान्य JSON फ़ाइल'); }
+    });
+
+    function exportExcel() {
+      const st = loadState();
+      const rows = [['माह', 'दिनांक 26-27', 'टोकन जारी (क्विंटल)', 'किसान', 'धान खरीदी (क्विंटल)']];
+      ['NOV', 'DEC', 'JAN', 'FEB'].forEach(mKey => {
+        LOCKED_25_26[mKey].forEach(r25 => {
+          const parts = r25[0].split('/');
+          const dk26 = parts.length === 3 ? `${parts[0]}/${parts[1]}/${mKey === 'JAN' ? '2027' : '2026'}` : r25[0];
+          const tok = getTokenFor2627(st, mKey, dk26);
+          const buy = st.BUY26?.[dk26];
+          rows.push([mKey, dk26, tok, buy?.f || '', buy?.p || '']);
+        });
+      });
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'KMS_26_27');
+      XLSX.writeFile(wb, 'टोकन_तुलनात्मक_26-27_मुंगेली_v33.xlsx');
+    }
+
+    try {
+      const stInit = loadState();
+      if (!stInit.NOV26) stInit.NOV26 = {};
+      if (!stInit.DEC26) stInit.DEC26 = {};
+      if (!stInit.JAN27) stInit.JAN27 = {};
+      if (!stInit._quintalConverted_v44) {
+        ['NOV26', 'DEC26', 'JAN27'].forEach(k => {
+          const obj = stInit[k] || {};
+          Object.keys(obj).forEach(dk => {
+            const v = Number(obj[dk] || 0);
+            if (v > 0) obj[dk] = Number((v * 10).toFixed(2));
+          });
+        });
+        stInit._quintalConverted_v44 = true;
+        saveState(stInit);
+      }
+      CARDS.forEach(renderCardUI);
+      renderReport();
+    } catch (e) {
+      const el = document.getElementById('statusMsg');
+      if (el) el.textContent = '⚠️ प्रारंभिक रेंडर सुरक्षित मोड में चला।';
+    }
+    const mulEl = document.getElementById('tonMulToggle');
+    if (mulEl) {
+      mulEl.addEventListener('change', () => {
+        renderReport();
+      });
+    }
+  </script>
+<script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      });
+    }
+</script>
+</body>
+</html>
