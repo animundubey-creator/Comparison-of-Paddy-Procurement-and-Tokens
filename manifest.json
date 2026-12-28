@@ -1,14 +1,10 @@
 {
-  "name": "मुंगेली धान उपार्जन मास्टर रिपोर्ट (v69)",
-  "short_name": "मुंगेली KMS v69",
+  "name": "धान खरीदी व टोकन तुलनात्मक रिपोर्ट (2025-26 बनाम 2026-27)",
+  "short_name": "मुंगेली KMS v72",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f0fdf4",
   "theme_color": "#064e3b",
-  "lang": "hi",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ]
+  "lang": "hi"
 }
