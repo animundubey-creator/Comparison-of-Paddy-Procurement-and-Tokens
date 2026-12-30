@@ -1,10 +1,7 @@
 {
-  "name": "धान खरीदी व टोकन तुलनात्मक रिपोर्ट (2025-26 बनाम 2026-27)",
-  "short_name": "मुंगेली KMS v75",
+  "name": "मुंगेली KMS 2026-27",
+  "short_name": "मुंगेली KMS",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#f0fdf4",
-  "theme_color": "#064e3b",
-  "lang": "hi"
+  "theme_color": "#064e3b"
 }

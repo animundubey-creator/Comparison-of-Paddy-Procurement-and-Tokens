@@ -1,4 +1,8 @@
-<!DOCTYPE html><html lang="hi"><head><script data-bard-client-injected="true">
+<!DOCTYPE html><html lang="hi"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwMjk5MDQ1OTYzNTM4MzY1MTY0NyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzg4MGFmNmFjM2FlZjQyNTNfbXVuZ2VsaV9rbXNfMjAyNl8yN19saXZlX3ByZXZpZXdfdjkxLmh0bWwtNzg4In0sImV4cCI6MTc5ODYxMDg3NSwiaWF0IjoxNzk4NjA3Mjc1LCJhbGciOiJSUzI1NiJ9.FEAck0f77TgsvIP7fV-Dp4LHZnqvaPoitO2REmSWmJFklyQb_SW__XO4HM8NiIPXKcS4_VPTidYnr6cEehbqnP0jNxTAl2rHzsgdolKYY8BsujECe0ZOV5hzTFqhIybQtPX1V1WXWyri2nQ2dssZIv1pUI8wo9CRIUByo9zxURMJhvgARSCvjtanuGQGWrWf5uSZGXQuLz3OS2SqQuT_FFKHO3WC4eYe076UF4fSAQZlvozIRp0dTlBHEUUQodCRG-bjRQGbDbGY2v_w-kwESxKwYBmQiG-C03UennjN9QXK10I46pam45wdVPTgEQ_L1E6G2Qxnn5VxkxXuMLkwPw","c_880af6ac3aef4253_mungeli_kms_2026_27_live_preview_v91.html-788")</script><script data-bard-client-injected="true">
   document.addEventListener('input', (event) => {
     if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
       const clonedDoc = document.cloneNode(true);
@@ -77,6 +81,53 @@
 
     event.preventDefault();
   }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
 })();</script><script data-bard-client-injected="true">
 let realOriginalGetUserMedia = null;
 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -765,284 +816,198 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 })();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#e8eef6">
-  <title>धान खरीदी व टोकन तुलनात्मक रिपोर्ट (2025-26 बनाम 2026-27) | v75 Live Preview</title>
+  <meta name="theme-color" content="#064e3b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>धान खरीदी व टोकन तुलनात्मक रिपोर्ट (2025-26 बनाम 2026-27) | जिला - मुंगेली (v91 Live Preview)</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PDF.js, SheetJS, jsPDF, JSZip & Tesseract.js OCR -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" crossorigin="anonymous"></script>
   <style>
     * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', Arial, sans-serif; }
-    body { margin: 0; background: #f8fafc; color: #0f172a; overflow-x: hidden; }
-
-    .topbar {
-      background: #e8eef6; color: #0f172a; padding: 12px 16px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      border-bottom: 1px solid #cbd5e1;
-    }
+    body { margin: 0; background: #f8fafc; color: #0f172a; overflow-x: hidden; line-height: 1.4; }
+    .topbar { background: #e8eef6; color: #0f172a; padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #cbd5e1; }
     .topbar h1 { margin: 0; font-size: 17px; font-weight: 700; color: #0f172a; }
     .topbar small { display: block; font-size: 11px; color: #334155; margin-top: 2px; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    button {
-      background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; padding: 7px 12px;
-      border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 12px;
-    }
-    button:hover { opacity: 0.92; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; padding: 7px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 12px; transition: opacity 0.15s ease; }
+    button:hover { opacity: 0.9; }
     button.green { background: #dcfce7; color: #14532d; border-color: #86efac; }
     button.wa { background: #e6f4ea; color: #137333; border-color: #81c995; }
     button.slate { background: #f1f5f9; color: #1e293b; border-color: #cbd5e1; }
-    button.amber { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
     button.red { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-
-    .status {
-      margin: 10px; padding: 9px 12px; background: #dcfce7;
-      color: #14532d; border-radius: 8px; font-size: 12px; font-weight: 600;
-      border: 1px solid #86efac;
-    }
+    button.blue { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
+    .status { margin: 10px; padding: 10px 14px; background: #dcfce7; color: #14532d; border-radius: 8px; font-size: 12.5px; font-weight: 600; border: 1px solid #86efac; }
     .status.warn { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
-
-    .panel {
-      background: #ffffff; margin: 10px; padding: 12px; border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.06); border: 1px solid #e2e8f0;
-    }
-    .panel-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;
-    }
-    .panel-head h3 { margin: 0; font-size: 14px; color: #0f172a; font-weight: 700; }
-    .toggle-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #fef9c3; border: 1px solid #eab308; color: #713f12;
-      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .upload-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .upload-card {
-      border: 1.5px solid #cbd5e1; background: #ffffff; padding: 12px; border-radius: 10px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
+    .panel { background: #ffffff; margin: 10px; padding: 12px; border-radius: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .panel-head h3 { margin: 0; font-size: 14px; font-weight: 700; color: #0f172a; }
+    .toggle-pill { display: inline-flex; align-items: center; gap: 6px; background: #fef9c3; border: 1px solid #eab308; color: #713f12; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .month-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px 0; padding: 8px 10px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; font-size: 12px; font-weight: 700; color: #14532d; }
+    .month-chk-label { display: inline-flex; align-items: center; gap: 5px; background: #ffffff; border: 1px solid #86efac; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-weight: 700; color: #0f172a; user-select: none; }
+    .month-chk-label input[type="checkbox"] { cursor: pointer; accent-color: #16a34a; }
+    .month-filter-btn { padding: 4px 10px; font-size: 11px; border-radius: 6px; background: #dcfce7; color: #14532d; border: 1px solid #86efac; cursor: pointer; font-weight: 700; }
+    .upload-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 12px; }
+    .upload-card { border: 1.5px solid #cbd5e1; background: #ffffff; padding: 12px; border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
     .upload-card.primary { border-color: #86efac; background: #f4fbf6; }
     .upload-card.nov { border-color: #93c5fd; background: #f0f9ff; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-title { font-size: 13px; font-weight: 700; color: #0f172a; }
     .card-sub { font-size: 11px; color: #475569; margin-top: 2px; }
-    .badge {
-      background: #e2e8f0; color: #0f172a; font-size: 11px; font-weight: 700;
-      padding: 4px 8px; border-radius: 999px; white-space: nowrap;
-    }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-    .pill-all { background: #dcfce7; color: #14532d; border-color: #86efac; padding: 5px 10px; font-size: 11.5px; }
-    .pill-uncheck { background: #fef3c7; color: #92400e; border-color: #f59e0b; padding: 5px 10px; font-size: 11.5px; }
-    .pill-clear { background: #fee2e2; color: #991b1b; border-color: #f87171; padding: 5px 10px; font-size: 11.5px; }
-    .pill-reset { background: #ede9fe; color: #5b21b6; border-color: #a78bfa; padding: 5px 10px; font-size: 11.5px; }
-    .pill-preview { background: #dbeafe; color: #1e40af; border-color: #93c5fd; padding: 5px 10px; font-size: 11.5px; }
-    .file-list { font-size: 11px; color: #334155; display: flex; flex-direction: column; gap: 3px; max-height: 76px; overflow-y: auto; }
+    .badge { background: #e2e8f0; color: #0f172a; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill-all { background: #dcfce7; color: #14532d; border-color: #86efac; padding: 4px 8px; font-size: 11px; }
+    .pill-uncheck { background: #fef3c7; color: #92400e; border-color: #f59e0b; padding: 4px 8px; font-size: 11px; }
+    .pill-clear { background: #fee2e2; color: #991b1b; border-color: #f87171; padding: 4px 8px; font-size: 11px; }
+    .pill-reset { background: #ede9fe; color: #5b21b6; border-color: #a78bfa; padding: 4px 8px; font-size: 11px; }
+    .pill-preview { background: #dbeafe; color: #1e40af; border-color: #93c5fd; padding: 4px 8px; font-size: 11px; }
+    .file-list { font-size: 11px; color: #334155; display: flex; flex-direction: column; gap: 3px; max-height: 70px; overflow-y: auto; }
     .file-item { display: flex; align-items: center; gap: 5px; background: #f8fafc; padding: 3px 6px; border-radius: 6px; border: 1px solid #e2e8f0; }
-
-    .summary-panel {
-      background: #ffffff; margin: 10px; padding: 14px; border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.06); border-left: 5px solid #16a34a;
-      border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
-    }
+    .summary-panel { background: #ffffff; margin: 10px; padding: 14px; border-radius: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.06); border-left: 5px solid #16a34a; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
     .summary-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .summary-head h2 { margin: 0; font-size: 15px; color: #14532d; font-weight: 700; }
-    table.sum-table { width: 100%; border-collapse: collapse; font-size: 11.5px; color: #0f172a; }
-    table.sum-table th, table.sum-table td { border: 1px solid #334155; padding: 5px 7px; text-align: center; }
-    table.sum-table th { background: #e6f4ea; color: #14532d; }
+    table.sum-table { width: 100%; border-collapse: collapse; font-size: 12px; color: #0f172a; }
+    table.sum-table th, table.sum-table td { border: 1px solid #334155; padding: 6px 8px; text-align: center; }
+    table.sum-table th { background: #e6f4ea; color: #14532d; font-weight: 700; }
     table.sum-table td.num { text-align: right; }
     table.sum-table tr.grand-row td { background: #dcfce7; font-weight: 700; }
-
-    .sheet-container {
-      margin: 10px; background: #ffffff; padding: 10px; border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; overflow-x: auto;
-    }
-    .month-block { margin-bottom: 18px; page-break-inside: avoid; }
-    .block-title {
-      display: flex; justify-content: space-between; align-items: center;
-      font-weight: 700; font-size: 15px; color: #0f172a; margin-bottom: 4px; padding: 0 4px;
-    }
-    table.comp-table { width: 100%; border-collapse: collapse; font-size: 10.2px; color: #0f172a; }
-    table.comp-table th, table.comp-table td { border: 1px solid #334155; padding: 3px 4px; text-align: center; }
-    th.hdr-blue { background: #dbeafe; color: #1e3a8a; }
-    th.hdr-green { background: #dcfce7; color: #14532d; }
-    th.sub-blue { background: #eff6ff; color: #0f172a; }
-    th.sub-green { background: #f0fdf4; color: #0f172a; }
+    .sheet-container { margin: 10px; background: #ffffff; padding: 12px; border-radius: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; overflow-x: auto; }
+    .month-block { margin-bottom: 20px; page-break-inside: avoid; }
+    .block-title { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; margin-bottom: 6px; padding: 0 4px; color: #0f172a; }
+    table.comp-table { width: 100%; border-collapse: collapse; font-size: 10.5px; min-width: 820px; color: #0f172a; }
+    table.comp-table th, table.comp-table td { border: 1px solid #334155; padding: 4px 5px; text-align: center; }
+    th.hdr-blue { background: #dbeafe; color: #1e3a8a; font-weight: 700; }
+    th.hdr-green { background: #dcfce7; color: #14532d; font-weight: 700; }
+    th.sub-blue { background: #eff6ff; font-weight: 600; color: #0f172a; }
+    th.sub-green { background: #f0fdf4; font-weight: 600; color: #0f172a; }
     td.num { text-align: right; }
-    td.sep-col, th.sep-col { width: 6px; background: #f8fafc; border-top: none; border-bottom: none; }
+    td.sep-col, th.sep-col { width: 6px; background: #f8fafc; border-top: none; border-bottom: none; padding: 0; }
     tr.total-row td { background: #e2e8f0; font-weight: 700; }
-
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.45); display: none;
-      align-items: center; justify-content: center; z-index: 999; padding: 12px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.5); display: none; align-items: center; justify-content: center; z-index: 999; padding: 12px; }
     .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: #ffffff; color: #0f172a; width: 100%; max-width: 920px; border-radius: 10px;
-      padding: 14px; box-shadow: 0 12px 32px rgba(15,23,42,0.18); border: 1px solid #cbd5e1;
-      max-height: 92vh; overflow: auto;
-    }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      margin-bottom: 8px; background: #f1f5f9; color: #0f172a; padding: 8px 10px;
-      border-radius: 8px; border: 1px solid #cbd5e1;
-    }
+    .modal-box { background: #ffffff; color: #0f172a; width: 100%; max-width: 920px; border-radius: 12px; padding: 14px; box-shadow: 0 12px 32px rgba(15,23,42,0.2); border: 1px solid #cbd5e1; max-height: 92vh; overflow: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; background: #f1f5f9; padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; }
     .modal-box iframe { width: 100%; height: 68vh; border: 1px solid #94a3b8; border-radius: 8px; background: #fff; }
-
-    #loginGateOverlay {
-      position: fixed; inset: 0; z-index: 9999;
-      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 52%, #064e3b 52%, #064e3b 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 16px; gap: 12px; overflow-y: auto;
-    }
-    #loginGateOverlay.hidden-gate { display: none; }
-    .login-card {
-      width: 100%; max-width: 460px; background: #ffffff;
-      border-radius: 18px; padding: 24px 22px;
-      box-shadow: 0 18px 42px rgba(6, 78, 59, 0.22);
-      border: 1px solid #bbf7d0; text-align: left;
-    }
-    .login-card h2 { margin: 0 0 6px; font-size: 19px; color: #0f172a; text-align: center; font-weight: 800; line-height: 1.35; }
-    .login-sub { text-align: center; font-size: 13px; color: #475569; margin-bottom: 18px; }
-    .login-field { margin-bottom: 14px; }
-    .login-field label { display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
-    .login-input-wrap { position: relative; display: flex; align-items: center; }
-    .login-input-wrap input {
-      width: 100%; padding: 12px 44px 12px 14px; font-size: 15px;
-      border: 1.5px solid #cbd5e1; border-radius: 12px; outline: none; color: #0f172a; background: #fff;
-    }
-    .eye-btn {
-      position: absolute; right: 8px; background: transparent; border: none;
-      color: #64748b; font-size: 18px; cursor: pointer; padding: 4px 6px;
-    }
-    .login-remember {
-      display: flex; align-items: center; gap: 8px; font-size: 13px; color: #334155;
-      margin: 10px 0 16px; font-weight: 600;
-    }
-    .login-submit {
-      width: 100%; padding: 13px 16px; border-radius: 12px; border: none;
-      background: #0f766e; color: #ffffff; font-size: 15px; font-weight: 800; cursor: pointer;
-    }
-    .login-reset {
-      display: block; width: 100%; margin-top: 12px; background: transparent; border: none;
-      color: #0f766e; font-size: 12.5px; font-weight: 700; text-decoration: underline; cursor: pointer;
-    }
-    .login-footer { margin-top: 12px; text-align: center; font-size: 12px; color: #64748b; }
-    .login-error {
-      margin-top: 10px; padding: 8px 12px; border-radius: 8px;
-      background: #fee2e2; color: #991b1b; font-size: 12.5px; font-weight: 700; display: none;
-    }
-    .pwa-banner-card {
-      width: 100%; max-width: 460px; background: #065f46; color: #ffffff;
-      border-radius: 16px; padding: 14px 16px; border: 1px solid #10b981;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
-    }
-    .pwa-banner-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .pwa-install-btn {
-      background: #f59e0b; color: #0f172a; border: none; border-radius: 10px;
-      padding: 10px 14px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
-    .pwa-hint {
-      margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.2);
-      font-size: 12px; color: #d1fae5; line-height: 1.45;
-    }
-
+    .auth-gate { position: fixed; inset: 0; background: rgba(15,23,42,0.75); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .auth-gate.open { display: flex; }
+    .auth-card { width: 100%; max-width: 400px; background: #ffffff; border-radius: 14px; border: 1px solid #cbd5e1; overflow: hidden; box-shadow: 0 20px 50px rgba(15,23,42,0.35); }
+    .auth-head { background: #064e3b; color: #ffffff; padding: 14px 18px; }
+    .auth-head h2 { margin: 0; font-size: 17px; font-weight: 700; }
+    .auth-head small { display: block; color: #d1fae5; font-size: 12px; margin-top: 2px; }
+    .auth-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .auth-body label { font-size: 12px; font-weight: 700; color: #1e293b; }
+    .auth-body input { width: 100%; padding: 9px 11px; border: 1px solid #94a3b8; border-radius: 8px; font-size: 13px; }
+    .auth-err { font-size: 12px; color: #b91c1c; font-weight: 600; min-height: 18px; }
     @media print {
       @page { size: A4 portrait; margin: 5mm; }
       body { background: #fff; }
-      .topbar, .panel, .status, .modal-backdrop, #loginGateOverlay { display: none !important; }
+      .topbar, .panel, .status, .modal-backdrop, .auth-gate, .month-filter-bar { display: none !important; }
       .summary-panel { box-shadow: none; border-left: none; page-break-after: always; }
       .sheet-container { margin: 0; padding: 0; box-shadow: none; border: none; }
-      table.comp-table { font-size: 8.2px; }
+      table.comp-table { font-size: 8.5px; min-width: 0; }
     }
   </style>
 <style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}</style></head>
 <body>
-  <!-- Front Login Gate Overlay -->
-  <div id="loginGateOverlay" class="hidden-gate">
-    <div class="login-card">
-      <h2>धान खरीदी व टोकन तुलनात्मक रिपोर्ट (2025-26 बनाम 2026-27)</h2>
-      <div class="login-sub">सुरक्षित प्रवेश — कृपया अपनी लॉगिन आईडी और पासवर्ड दर्ज करें</div>
-      <div class="login-field">
-        <label for="loginUserId">लॉगिन आईडी (User ID)</label>
-        <div class="login-input-wrap">
-          <input type="text" id="loginUserId" value="admin" autocomplete="username">
-        </div>
-      </div>
-      <div class="login-field">
-        <label for="loginPassword">पासवर्ड (Password)</label>
-        <div class="login-input-wrap">
-          <input type="password" id="loginPassword" value="admin123" placeholder="पासवर्ड लिखें" autocomplete="current-password">
-          <button type="button" class="eye-btn" onclick="toggleLoginPasswordVisibility()" aria-label="पासवर्ड दिखाएँ">👁</button>
-        </div>
-      </div>
-      <label class="login-remember">
-        <input type="checkbox" id="loginRemember" checked="">
-        <span>इस मोबाइल / कंप्यूटर पर लॉगिन याद रखें</span>
-      </label>
-      <button type="button" class="login-submit" onclick="attemptMasterLogin()">🔒 सुरक्षित लॉगिन करें</button>
-      <div id="loginErrorMsg" class="login-error" style="display: none;"></div>
-      <button type="button" class="login-reset" onclick="resetMasterCredentials()">पासवर्ड रीसेट करें (डिफ़ॉल्ट: admin / admin123)</button>
-      <div class="login-footer">जिला मुंगेली (छ.ग.) • केवल अधिकृत उपयोग हेतु</div>
-    </div>
 
-    <div class="pwa-banner-card">
-      <div class="pwa-banner-top">
-        <div>
-          <div style="font-size:15px;font-weight:800;">📲 मोबाइल में ऐप इंस्टॉल करें (PWA)</div>
-          <div style="font-size:12px;color:#d1fae5;margin-top:2px;">होम स्क्रीन पर आइकन बनाएँ — बिना APK के सीधे ऐप की तरह चलाएँ</div>
-        </div>
-        <button type="button" class="pwa-install-btn" onclick="triggerPwaInstall()">इंस्टॉल करें</button>
+  <!-- 1. Admin Login Gate (hidden by default so dashboard opens directly; opens on Logout) -->
+  <div class="auth-gate" id="authGateModal" role="dialog" aria-modal="true">
+    <div class="auth-card">
+      <div class="auth-head">
+        <h2>🔐 मुंगेली KMS लॉगिन (v91)</h2>
+        <small>डिफ़ॉल्ट: admin / admin@123 • पासवर्ड रिसेट व लॉगआउट सक्रिय</small>
       </div>
-      <div class="pwa-hint">
-        👉 यदि पॉपअप न खुले, तो Chrome में दाईं ओर <b>⋮ (3 डॉट्स)</b> दबाएँ → <b>"Install app"</b> या <b>"Add to Home screen"</b> चुनें।
-      </div>
-    </div>
-
-    <div class="pwa-banner-card" style="background:#0f172a;border-color:#38bdf8;">
-      <div class="pwa-banner-top">
+      <div class="auth-body">
         <div>
-          <div style="font-size:14.5px;font-weight:800;color:#e0f2fe;">📦 GitHub PWA फ़ाइलें व ZIP डाउनलोड (v75)</div>
-          <div style="font-size:12px;color:#bae6fd;margin-top:2px;">अनज़िप करके <code>index.html</code>, <code>sw.js</code>, <code>manifest.json</code> GitHub पर अपलोड करें</div>
+          <label for="loginUserInput">यूज़र ID</label>
+          <input type="text" id="loginUserInput" value="admin" autocomplete="username">
         </div>
-        <button type="button" onclick="downloadGithubPackageZip()" style="background:#0284c7;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ ZIP डाउनलोड</button>
+        <div>
+          <label for="loginPassInput">पासवर्ड</label>
+          <input type="password" id="loginPassInput" value="admin@123" autocomplete="current-password">
+        </div>
+        <div class="auth-err" id="authErrorMsg"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="green" style="flex:1" onclick="submitLogin()">🔓 लॉगिन करें</button>
+          <button type="button" class="slate" onclick="openPasswordResetModal()">🔑 पासवर्ड रिसेट</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Topbar -->
+  <!-- Password Reset Modal -->
+  <div class="modal-backdrop" id="pwdResetModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <b>🔑 पासवर्ड रिसेट करें</b>
+        <button type="button" class="red" onclick="closePasswordResetModal()">✖</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label style="font-size:12px;font-weight:700;">नया पासवर्ड</label>
+        <input type="password" id="newPassInput" placeholder="नया पासवर्ड दर्ज करें" style="padding:8px 10px;border:1px solid #94a3b8;border-radius:8px;">
+        <label style="font-size:12px;font-weight:700;">पासवर्ड की पुष्टि करें</label>
+        <input type="password" id="confirmPassInput" placeholder="दोबारा दर्ज करें" style="padding:8px 10px;border:1px solid #94a3b8;border-radius:8px;">
+        <div id="pwdResetMsg" style="font-size:12px;font-weight:600;color:#14532d;"></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" class="slate" onclick="restoreDefaultPassword()">डिफ़ॉल्ट (admin@123)</button>
+          <button type="button" class="green" onclick="saveNewPassword()">💾 सेव करें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Front Quick Control Bar -->
+  <div class="panel" style="border-left:5px solid #064e3b;">
+    <div class="panel-head" style="margin-bottom:4px;">
+      <h3>📱 फ्रंट कंट्रोल: मोबाइल PWA इंस्टॉल • GitHub ZIP अपलोड/डाउनलोड • खाता</h3>
+      <div class="btn-group">
+        <button type="button" class="green" onclick="triggerPWAInstall()" fdprocessedid="joh06f">📲 मोबाइल ऐप इंस्टॉल (PWA)</button>
+        <button type="button" class="slate" onclick="document.getElementById('githubZipInput').click()" fdprocessedid="9akye5">⬆ GitHub ZIP अपलोड</button>
+        <input type="file" id="githubZipInput" accept=".zip" style="display:none" onchange="onGitHubZipUpload(this)">
+        <button type="button" class="blue" onclick="downloadGitHubRepoZip()" fdprocessedid="avgxcc">📦 GitHub ZIP डाउनलोड</button>
+        <button type="button" class="slate" onclick="openPasswordResetModal()" fdprocessedid="pcaqp4">🔑 पासवर्ड रिसेट</button>
+        <button type="button" class="red" onclick="logoutAdmin()" fdprocessedid="22pkz">🚪 लॉगआउट</button>
+      </div>
+    </div>
+    <div id="frontZipStatus" style="font-size:11.5px;color:#334155;font-weight:600;">
+      👤 सक्रिय यूज़र: <span id="activeUserLabel">admin (सक्रिय)</span> • डिफ़ॉल्ट लॉगिन-रेडी मोड (admin / admin@123)
+    </div>
+  </div>
+
+  <!-- 3. Light Pastel Topbar -->
   <div class="topbar">
     <div>
       <h1>धान खरीदी व टोकन तुलनात्मक रिपोर्ट (2025-26 बनाम 2026-27)</h1>
-      <small>जिला - मुंगेली (छ.ग.) | v75 लाइव प्रीव्यू • टोकन मैट्रिक्स एक्सट्रैक्टर • लॉग आउट व पासवर्ड रीसेट • Direct Canvas 2D PDF</small>
+      <small>जिला - मुंगेली (छ.ग.) | v91 Live Preview | बाएँ: 25-26 स्थायी लॉक | दाएँ: KMS 26-27 | <span style="background:#dcfce7;color:#14532d;border:1px solid #86efac;padding:1px 7px;border-radius:999px;font-weight:700;">🔒 केवल मुंगेली (Row 12)</span></small>
     </div>
     <div class="btn-group">
-      <button type="button" class="slate" onclick="openReportInTab()">↗ नए टैब में खोलें</button>
-      <button type="button" class="green" onclick="downloadUnifiedReportPDF()">⬇ संयुक्त PDF डाउनलोड</button>
-      <button type="button" class="wa" onclick="shareUnifiedReportPDFWhatsApp()">📤 WhatsApp PDF शेयर</button>
-      <button type="button" class="slate" onclick="exportExcel()">📥 Excel डाउनलोड</button>
-      <button type="button" class="slate" onclick="backupJSON()">💾 JSON बैकअप</button>
-      <button type="button" class="slate" onclick="document.getElementById('jsonRestore').click()">♻️ रिस्टोर</button>
+      <button type="button" class="slate" onclick="openReportInTab()" fdprocessedid="zsp8hk">↗ नए टैब में खोलें</button>
+      <button type="button" class="green" onclick="downloadUnifiedReportPDF()" fdprocessedid="xzi7ks">⬇ संयुक्त PDF डाउनलोड</button>
+      <button type="button" class="wa" onclick="shareUnifiedReportPDFWhatsApp()" fdprocessedid="wpmsdj">📤 WhatsApp PDF शेयर</button>
+      <button type="button" class="slate" onclick="exportExcel()" fdprocessedid="4ahkr">📥 Excel डाउनलोड</button>
+      <button type="button" class="slate" onclick="backupJSON()" fdprocessedid="g5okrk">💾 JSON बैकअप</button>
+      <button type="button" class="slate" onclick="document.getElementById('jsonRestore').click()" fdprocessedid="we2buy">♻️ रिस्टोर</button>
       <input type="file" id="jsonRestore" accept=".json" style="display:none">
-      <button type="button" class="red" onclick="resetAllCards()">🔄 सभी रीसेट</button>
-      <button type="button" class="amber" onclick="openResetPasswordModal()">🔑 पासवर्ड रीसेट</button>
-      <button type="button" class="red" onclick="logoutMasterSession()">🚪 लॉग आउट</button>
+      <button type="button" class="red" onclick="resetAllCards()" fdprocessedid="jybdfs">🔄 सभी रीसेट</button>
     </div>
   </div>
 
-  <!-- Status Banner -->
-  <div id="statusMsg" class="status">✅ [BUY26] से 28 वास्तविक प्रविष्टियाँ अपडेट हुईं।</div>
+  <!-- 4. Status Banner -->
+  <div id="statusMsg" class="status">✅ चयनित माह (नवंबर) की समराइज एवं तुलनात्मक रिपोर्ट प्रदर्शित है।</div>
 
-  <!-- Upload Panel -->
+  <!-- 5. Upload Cards Panel -->
   <div class="panel">
     <div class="panel-head">
-      <h3>📂 PDF / Excel अपलोड कार्ड (मुंगेली फ़िल्टर • नवंबर: सिंगल-फ़ाइल रिप्लेस • ऑटो प्रीव्यू लॉक)</h3>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-        <label class="toggle-pill">
-          <input type="checkbox" id="tonMulToggle" checked=""> क्विंटल में (×10) — अनचेक करने पर टन (×1)
-        </label>
-        <span style="padding:4px 9px;border-radius:6px;border:1px solid #86efac;background:#dcfce7;color:#14532d;font-size:12px;font-weight:700;">
-          KMS_2026-27_Mahwar_Summarize_Report_Mungeli_28-12-2026.pdf
-        </span>
-      </div>
+      <h3>📂 PDF / Excel अपलोड कार्ड (मुंगेली फ़िल्टर • रिपोर्ट क्र. 51 &amp; 11)</h3>
+      <label class="toggle-pill">
+        <input type="checkbox" id="tonMulToggle" checked="" onchange="renderReport()"> क्विंटल में (×10) — अनचेक करने पर टन (×1)
+      </label>
     </div>
 
     <div class="upload-grid">
@@ -1055,13 +1020,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <span class="badge" id="badge-BUY26">1/12</span>
         </div>
         <input type="file" multiple="" accept=".pdf,.xlsx,.xls,.csv" onchange="onCardUpload(this, 'BUY26')">
-        <div class="file-list" id="files-BUY26"><div class="file-item"><input type="checkbox" checked="" onchange="cardFiles['BUY26'][0].checked=this.checked"> <span>Daily Paddy Purchasing information.pdf</span></div></div>
+        <div class="file-list" id="files-BUY26"><div class="file-item"><input type="checkbox" checked=""> <span>Daily Paddy Purchasing information.pdf</span></div></div>
         <div class="card-actions">
-          <button type="button" class="pill-all" onclick="toggleCardChecks('BUY26', true)">सब</button>
-          <button type="button" class="pill-uncheck" onclick="toggleCardChecks('BUY26', false)">टिक हटाएँ</button>
-          <button type="button" class="pill-clear" onclick="clearCardFiles('BUY26')">सभी हटाएँ</button>
-          <button type="button" class="pill-reset" onclick="resetCardData('BUY26')">डेटा रिसेट</button>
-          <button type="button" class="pill-preview" onclick="openCardPreview('BUY26')">👁️ प्रीव्यू</button>
+          <button type="button" class="pill-all" onclick="toggleCardChecks('BUY26', true)" fdprocessedid="k47lt">सब</button>
+          <button type="button" class="pill-uncheck" onclick="toggleCardChecks('BUY26', false)" fdprocessedid="ww16">टिक हटाएँ</button>
+          <button type="button" class="pill-clear" onclick="clearCardFiles('BUY26')" fdprocessedid="oyyg2">सभी हटाएँ</button>
+          <button type="button" class="pill-reset" onclick="resetCardData('BUY26')" fdprocessedid="vzisy8">डेटा रिसेट</button>
+          <button type="button" class="pill-preview" onclick="openCardPreview('BUY26')" fdprocessedid="gt6s65">👁️ प्रीव्यू</button>
         </div>
       </div>
 
@@ -1069,18 +1034,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="card-top">
           <div>
             <div class="card-title">2. नवंबर टोकन 2026-27 (सिर्फ 1 फ़ाइल)</div>
-            <div class="card-sub">नवंबर PDF से मुंगेली टोकन • डिफ़ॉल्ट ब्लैंक • 0 नहीं</div>
+            <div class="card-sub">सिंगल-फ़ाइल रिप्लेस • केवल मुंगेली (Row 12)</div>
           </div>
           <span class="badge" id="badge-NOV26">1/12</span>
         </div>
         <input type="file" accept=".pdf,.xlsx,.xls,.csv" onchange="onCardUpload(this, 'NOV26')">
-        <div class="file-list" id="files-NOV26"><div class="file-item"><input type="checkbox" checked="" onchange="cardFiles['NOV26'][0].checked=this.checked"> <span>जिलेवार दैनिक प्रतिदिन खरीदी लिमिट के विरुध्द धान टोकन की मात्रा की जानकारी.pdfnov.pdf</span></div></div>
+        <div class="file-list" id="files-NOV26"><div class="file-item"><input type="checkbox" checked=""> <span>जिलेवार दैनिक प्रतिदिन खरीदी लिमिट के विरुध्द धान टोकन की मात्रा की जानकारी.pdfnov.pdf</span></div></div>
         <div class="card-actions">
-          <button type="button" class="pill-all" onclick="toggleCardChecks('NOV26', true)">सब</button>
-          <button type="button" class="pill-uncheck" onclick="toggleCardChecks('NOV26', false)">टिक हटाएँ</button>
-          <button type="button" class="pill-clear" onclick="clearCardFiles('NOV26')">सभी हटाएँ</button>
-          <button type="button" class="pill-reset" onclick="resetCardData('NOV26')">डेटा रिसेट</button>
-          <button type="button" class="pill-preview" onclick="openCardPreview('NOV26')">👁️ प्रीव्यू</button>
+          <button type="button" class="pill-all" onclick="toggleCardChecks('NOV26', true)" fdprocessedid="29jgep">सब</button>
+          <button type="button" class="pill-uncheck" onclick="toggleCardChecks('NOV26', false)" fdprocessedid="n7yvxo">टिक हटाएँ</button>
+          <button type="button" class="pill-clear" onclick="clearCardFiles('NOV26')" fdprocessedid="iri4z">सभी हटाएँ</button>
+          <button type="button" class="pill-reset" onclick="resetCardData('NOV26')" fdprocessedid="31a8gb">डेटा रिसेट</button>
+          <button type="button" class="pill-preview" onclick="openCardPreview('NOV26')" fdprocessedid="ql4mi">👁️ प्रीव्यू</button>
         </div>
       </div>
 
@@ -1088,18 +1053,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="card-top">
           <div>
             <div class="card-title">3. दिसंबर टोकन 2026-27 (मुंगेली)</div>
-            <div class="card-sub">दिसंबर PDF से मुंगेली टोकन • 0 नहीं, ब्लैंक</div>
+            <div class="card-sub">कोरबा व लिमिट एक्सक्लूडेड • 12/12 ब्लैंक फिक्स</div>
           </div>
           <span class="badge" id="badge-DEC26">1/12</span>
         </div>
         <input type="file" multiple="" accept=".pdf,.xlsx,.xls,.csv" onchange="onCardUpload(this, 'DEC26')">
-        <div class="file-list" id="files-DEC26"><div class="file-item"><input type="checkbox" checked="" onchange="cardFiles['DEC26'][0].checked=this.checked"> <span>जिलेवार दैनिक प्रतिदिन खरीदी लिमिट के विरुध्द धान टोकन की मात्रा की जानकारी.pdfdec.pdf</span></div></div>
+        <div class="file-list" id="files-DEC26"><div class="file-item"><input type="checkbox" checked=""> <span>जिलेवार दैनिक प्रतिदिन खरीदी लिमिट के विरुध्द धान टोकन की मात्रा की जानकारी.pdfdec1.pdf</span></div></div>
         <div class="card-actions">
-          <button type="button" class="pill-all" onclick="toggleCardChecks('DEC26', true)">सब</button>
-          <button type="button" class="pill-uncheck" onclick="toggleCardChecks('DEC26', false)">टिक हटाएँ</button>
-          <button type="button" class="pill-clear" onclick="clearCardFiles('DEC26')">सभी हटाएँ</button>
-          <button type="button" class="pill-reset" onclick="resetCardData('DEC26')">डेटा रिसेट</button>
-          <button type="button" class="pill-preview" onclick="openCardPreview('DEC26')">👁️ प्रीव्यू</button>
+          <button type="button" class="pill-all" onclick="toggleCardChecks('DEC26', true)" fdprocessedid="dhtq6n">सब</button>
+          <button type="button" class="pill-uncheck" onclick="toggleCardChecks('DEC26', false)" fdprocessedid="xwe4np">टिक हटाएँ</button>
+          <button type="button" class="pill-clear" onclick="clearCardFiles('DEC26')" fdprocessedid="jegqoc">सभी हटाएँ</button>
+          <button type="button" class="pill-reset" onclick="resetCardData('DEC26')" fdprocessedid="5x6z7t">डेटा रिसेट</button>
+          <button type="button" class="pill-preview" onclick="openCardPreview('DEC26')" fdprocessedid="pvhys">👁️ प्रीव्यू</button>
         </div>
       </div>
 
@@ -1107,112 +1072,66 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="card-top">
           <div>
             <div class="card-title">4. जनवरी टोकन 2027 (मुंगेली)</div>
-            <div class="card-sub">जनवरी PDF से मुंगेली टोकन • 0 नहीं, ब्लैंक</div>
+            <div class="card-sub">1 जनवरी लिमिट (19761) एक्सक्लूडेड</div>
           </div>
           <span class="badge" id="badge-JAN27">1/12</span>
         </div>
         <input type="file" multiple="" accept=".pdf,.xlsx,.xls,.csv" onchange="onCardUpload(this, 'JAN27')">
-        <div class="file-list" id="files-JAN27"><div class="file-item"><input type="checkbox" checked="" onchange="cardFiles['JAN27'][0].checked=this.checked"> <span>जिलेवार दैनिक प्रतिदिन खरीदी लिमिट के विरुध्द धान टोकन की मात्रा की जानकारी.pdfjan.pdf</span></div></div>
+        <div class="file-list" id="files-JAN27"><div class="file-item"><input type="checkbox" checked=""> <span>जिलेवार दैनिक प्रतिदिन खरीदी लिमिट के विरुध्द धान टोकन की मात्रा की जानकारी.pdfjan.pdf</span></div></div>
         <div class="card-actions">
-          <button type="button" class="pill-all" onclick="toggleCardChecks('JAN27', true)">सब</button>
-          <button type="button" class="pill-uncheck" onclick="toggleCardChecks('JAN27', false)">टिक हटाएँ</button>
-          <button type="button" class="pill-clear" onclick="clearCardFiles('JAN27')">सभी हटाएँ</button>
-          <button type="button" class="pill-reset" onclick="resetCardData('JAN27')">डेटा रिसेट</button>
-          <button type="button" class="pill-preview" onclick="openCardPreview('JAN27')">👁️ प्रीव्यू</button>
+          <button type="button" class="pill-all" onclick="toggleCardChecks('JAN27', true)" fdprocessedid="gr1o2">सब</button>
+          <button type="button" class="pill-uncheck" onclick="toggleCardChecks('JAN27', false)" fdprocessedid="j8bas">टिक हटाएँ</button>
+          <button type="button" class="pill-clear" onclick="clearCardFiles('JAN27')" fdprocessedid="l6mk4">सभी हटाएँ</button>
+          <button type="button" class="pill-reset" onclick="resetCardData('JAN27')" fdprocessedid="mcg7hp">डेटा रिसेट</button>
+          <button type="button" class="pill-preview" onclick="openCardPreview('JAN27')" fdprocessedid="d49a76">👁️ प्रीव्यू</button>
+        </div>
+      </div>
+
+      <div class="upload-card" id="card-FEB27">
+        <div class="card-top">
+          <div>
+            <div class="card-title">5. फरवरी टोकन 2027 (मुंगेली)</div>
+            <div class="card-sub">फरवरी रिपोर्ट से मुंगेली टोकन</div>
+          </div>
+          <span class="badge" id="badge-FEB27">0/12</span>
+        </div>
+        <input type="file" multiple="" accept=".pdf,.xlsx,.xls,.csv" onchange="onCardUpload(this, 'FEB27')">
+        <div class="file-list" id="files-FEB27"></div>
+        <div class="card-actions">
+          <button type="button" class="pill-all" onclick="toggleCardChecks('FEB27', true)" fdprocessedid="4otgo">सब</button>
+          <button type="button" class="pill-uncheck" onclick="toggleCardChecks('FEB27', false)" fdprocessedid="bdnrb9">टिक हटाएँ</button>
+          <button type="button" class="pill-clear" onclick="clearCardFiles('FEB27')" fdprocessedid="1spdj6">सभी हटाएँ</button>
+          <button type="button" class="pill-reset" onclick="resetCardData('FEB27')" fdprocessedid="qfgv7">डेटा रिसेट</button>
+          <button type="button" class="pill-preview" onclick="openCardPreview('FEB27')" fdprocessedid="q03j0j">👁️ प्रीव्यू</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Monthly Summary Panel -->
+  <!-- 6. Monthly Summary Panel with Dynamic Month Filter Checkbox Bar -->
   <div class="summary-panel" id="monthlySummaryPanel">
     <div class="summary-head">
       <h2>📊 KMS 2026-27 माहवार समराइज रिपोर्ट (जिला - मुंगेली)</h2>
       <div class="btn-group">
-        <button type="button" class="green" onclick="downloadUnifiedReportPDF()">⬇️ संयुक्त PDF डाउनलोड</button>
-        <button type="button" class="wa" onclick="shareUnifiedReportPDFWhatsApp()">📤 WhatsApp PDF शेयर</button>
+        <button type="button" class="green" onclick="downloadUnifiedReportPDF()" fdprocessedid="d8vew">⬇️ संयुक्त PDF डाउनलोड</button>
+        <button type="button" class="wa" onclick="shareUnifiedReportPDFWhatsApp()" fdprocessedid="qbm13p">📤 WhatsApp शेयर</button>
       </div>
     </div>
-    <div id="monthlySummaryTableWrap" style="overflow-x:auto;"><table class="sum-table"><thead><tr><th>क्र.</th><th>माह</th><th>टोकन जारी (क्विंटल)</th><th>किसान संख्या</th><th>धान खरीदी (क्विंटल)</th><th>महा योग</th></tr></thead><tbody><tr><td>1</td><td><b>नवंबर (2026-27)</b></td><td class="num">2,04,947.1</td><td class="num">5,483</td><td class="num">1,99,737.60</td><td class="num"><b>1,99,737.60</b></td></tr><tr><td>2</td><td><b>दिसंबर (2026-27)</b></td><td class="num">23,25,688.7</td><td class="num">37,669</td><td class="num">15,32,818.00</td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>3</td><td><b>जनवरी (2026-27)</b></td><td class="num">18,90,356.2</td><td class="num"></td><td class="num"></td><td class="num"><b></b></td></tr><tr><td>4</td><td><b>फरवरी (2026-27)</b></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b></b></td></tr><tr class="grand-row"><td colspan="2">कुल योग / महा योग (KMS 2026-27)</td><td class="num">44,20,992.0</td><td class="num">43,152</td><td class="num">17,32,555.60</td><td class="num">17,32,555.60</td></tr></tbody></table></div>
-  </div>
-
-  <!-- Comparison Tables -->
-  <div class="sheet-container" id="reportContainer"><div class="month-block"><div class="block-title"><span>धान खरीदी व टोकन तुलनात्मक</span><span>(नवंबर माह)</span></div><table class="comp-table"><thead><tr><th class="hdr-blue" rowspan="2">क्र.</th><th class="hdr-blue" rowspan="2">केन्द्र</th><th class="hdr-blue" rowspan="2">दिनांक</th><th class="hdr-blue" colspan="5">धान खरीदी 2025-26 (लॉक)</th><th class="sep-col"></th><th class="hdr-green" colspan="6">KMS - 2026-27 (मुंगेली)</th></tr><tr><th class="sub-blue">दैनिक Limit</th><th class="sub-blue">जारी टोकन</th><th class="sub-blue">किसान</th><th class="sub-blue">धान खरीदी</th><th class="sub-blue">महा योग</th><th class="sep-col"></th><th class="sub-green">केन्द्र</th><th class="sub-green">दिनांक</th><th class="sub-green">टोकन जारी (क्विंटल)</th><th class="sub-green">किसान</th><th class="sub-green">धान खरीदी (क्विंटल)</th><th class="sub-green">महा योग</th></tr></thead><tbody><tr><td>1</td><td>105</td><td>15/11/2025</td><td>6,745</td><td class="num">5,796.0</td><td class="num">8</td><td class="num">453</td><td class="num"><b>453</b></td><td class="sep-col"></td><td>113</td><td>15/11/2026</td><td class="num">2,202.8</td><td class="num">65</td><td class="num">2,151.60</td><td class="num"><b>2,151.60</b></td></tr><tr><td>2</td><td></td><td>16/11/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>453</b></td><td class="sep-col"></td><td></td><td>16/11/2026</td><td class="num">6,879.6</td><td class="num">196</td><td class="num">6,786.80</td><td class="num"><b>8,938.40</b></td></tr><tr><td>3</td><td></td><td>17/11/2025</td><td></td><td class="num">2,321.6</td><td class="num">40</td><td class="num">2,055</td><td class="num"><b>2,508</b></td><td class="sep-col"></td><td></td><td>17/11/2026</td><td class="num">8,925.6</td><td class="num">266</td><td class="num">8,769.20</td><td class="num"><b>17,707.60</b></td></tr><tr><td>4</td><td></td><td>18/11/2025</td><td></td><td class="num">7,163.2</td><td class="num">135</td><td class="num">6,738</td><td class="num"><b>9,246</b></td><td class="sep-col"></td><td></td><td>18/11/2026</td><td class="num">13,985.8</td><td class="num">408</td><td class="num">13,592.00</td><td class="num"><b>31,299.60</b></td></tr><tr><td>5</td><td></td><td>19/11/2025</td><td></td><td class="num">16,377.4</td><td class="num">319</td><td class="num">15,575</td><td class="num"><b>24,821</b></td><td class="sep-col"></td><td></td><td>19/11/2026</td><td class="num">15,718.0</td><td class="num">470</td><td class="num">15,344.00</td><td class="num"><b>46,643.60</b></td></tr><tr><td>6</td><td></td><td>20/11/2025</td><td></td><td class="num">26,214.7</td><td class="num">550</td><td class="num">25,114</td><td class="num"><b>49,935</b></td><td class="sep-col"></td><td></td><td>20/11/2026</td><td class="num">8,443.2</td><td class="num">261</td><td class="num">8,324.40</td><td class="num"><b>54,968.00</b></td></tr><tr><td>7</td><td></td><td>21/11/2025</td><td></td><td class="num">37,863.7</td><td class="num">822</td><td class="num">36,304</td><td class="num"><b>86,239</b></td><td class="sep-col"></td><td></td><td>21/11/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>54,968.00</b></td></tr><tr><td>8</td><td></td><td>22/11/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>86,239</b></td><td class="sep-col"></td><td></td><td>22/11/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>54,968.00</b></td></tr><tr><td>9</td><td></td><td>23/11/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>86,239</b></td><td class="sep-col"></td><td></td><td>23/11/2026</td><td class="num">14,284.6</td><td class="num">385</td><td class="num">13,826.00</td><td class="num"><b>68,794.00</b></td></tr><tr><td>10</td><td></td><td>24/11/2025</td><td></td><td class="num">74,161.8</td><td class="num">1,596</td><td class="num">71,617</td><td class="num"><b>1,57,856</b></td><td class="sep-col"></td><td></td><td>24/11/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>68,794.00</b></td></tr><tr><td>11</td><td></td><td>25/11/2025</td><td></td><td class="num">75,414.8</td><td class="num">1,740</td><td class="num">73,183</td><td class="num"><b>2,31,039</b></td><td class="sep-col"></td><td></td><td>25/11/2026</td><td class="num">27,901.0</td><td class="num">757</td><td class="num">27,381.60</td><td class="num"><b>96,175.60</b></td></tr><tr><td>12</td><td></td><td>26/11/2025</td><td></td><td class="num">77,230.8</td><td class="num">1,763</td><td class="num">74,895</td><td class="num"><b>3,05,934</b></td><td class="sep-col"></td><td></td><td>26/11/2026</td><td class="num">29,014.2</td><td class="num">723</td><td class="num">28,221.20</td><td class="num"><b>1,24,396.80</b></td></tr><tr><td>13</td><td></td><td>27/11/2025</td><td></td><td class="num">78,163.4</td><td class="num">1,804</td><td class="num">76,054</td><td class="num"><b>3,81,988</b></td><td class="sep-col"></td><td></td><td>27/11/2026</td><td class="num">32,737.3</td><td class="num">814</td><td class="num">31,864.00</td><td class="num"><b>1,56,260.80</b></td></tr><tr><td>14</td><td></td><td>28/11/2025</td><td></td><td class="num">84,166.7</td><td class="num">1,837</td><td class="num">82,274</td><td class="num"><b>4,64,262</b></td><td class="sep-col"></td><td></td><td>28/11/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>1,56,260.80</b></td></tr><tr><td>15</td><td></td><td>29/11/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>4,64,262</b></td><td class="sep-col"></td><td></td><td>29/11/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>1,56,260.80</b></td></tr><tr><td>16</td><td></td><td>30/11/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>4,64,262</b></td><td class="sep-col"></td><td></td><td>30/11/2026</td><td class="num">44,855.0</td><td class="num">1,138</td><td class="num">43,476.80</td><td class="num"><b>1,99,737.60</b></td></tr><tr class="total-row"><td colspan="4">कुल योग (2025-26)</td><td class="num">4,84,874.1</td><td class="num">10,614</td><td class="num">4,64,262</td><td class="num">4,64,262</td><td class="sep-col"></td><td colspan="2">कुल योग (2026-27)</td><td class="num">2,04,947.1</td><td class="num">5,483</td><td class="num">1,99,737.60</td><td class="num">1,99,737.60</td></tr></tbody></table></div><div class="month-block"><div class="block-title"><span>धान खरीदी व टोकन तुलनात्मक</span><span>(दिसंबर माह)</span></div><table class="comp-table"><thead><tr><th class="hdr-blue" rowspan="2">क्र.</th><th class="hdr-blue" rowspan="2">केन्द्र</th><th class="hdr-blue" rowspan="2">दिनांक</th><th class="hdr-blue" colspan="5">धान खरीदी 2025-26 (लॉक)</th><th class="sep-col"></th><th class="hdr-green" colspan="6">KMS - 2026-27 (मुंगेली)</th></tr><tr><th class="sub-blue">दैनिक Limit</th><th class="sub-blue">जारी टोकन</th><th class="sub-blue">किसान</th><th class="sub-blue">धान खरीदी</th><th class="sub-blue">महा योग</th><th class="sep-col"></th><th class="sub-green">केन्द्र</th><th class="sub-green">दिनांक</th><th class="sub-green">टोकन जारी (क्विंटल)</th><th class="sub-green">किसान</th><th class="sub-green">धान खरीदी (क्विंटल)</th><th class="sub-green">महा योग</th></tr></thead><tbody><tr><td>1</td><td></td><td>01/12/2025</td><td></td><td class="num">87,119.0</td><td class="num">1,934</td><td class="num">85,258</td><td class="num"><b>5,49,520</b></td><td class="sep-col"></td><td></td><td>01/12/2026</td><td class="num">50,131.4</td><td class="num">1,312</td><td class="num">48,726.00</td><td class="num"><b>2,48,463.60</b></td></tr><tr><td>2</td><td></td><td>02/12/2025</td><td></td><td class="num">86,838.0</td><td class="num">1,919</td><td class="num">85,162</td><td class="num"><b>6,34,682</b></td><td class="sep-col"></td><td></td><td>02/12/2026</td><td class="num">49,135.2</td><td class="num">1,289</td><td class="num">48,294.80</td><td class="num"><b>2,96,758.40</b></td></tr><tr><td>3</td><td></td><td>03/12/2025</td><td></td><td class="num">86,918.0</td><td class="num">1,940</td><td class="num">84,552</td><td class="num"><b>7,19,234</b></td><td class="sep-col"></td><td></td><td>03/12/2026</td><td class="num">51,847.2</td><td class="num">1,330</td><td class="num">50,321.60</td><td class="num"><b>3,47,080.00</b></td></tr><tr><td>4</td><td></td><td>04/12/2025</td><td></td><td class="num">87,311.0</td><td class="num">1,964</td><td class="num">86,045</td><td class="num"><b>8,05,279</b></td><td class="sep-col"></td><td></td><td>04/12/2026</td><td class="num">60,431.0</td><td class="num">1,540</td><td class="num">58,765.20</td><td class="num"><b>4,05,845.20</b></td></tr><tr><td>5</td><td></td><td>05/12/2025</td><td></td><td class="num">87,939.0</td><td class="num">1,960</td><td class="num">86,109</td><td class="num"><b>8,91,388</b></td><td class="sep-col"></td><td></td><td>05/12/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>4,05,845.20</b></td></tr><tr><td>6</td><td></td><td>06/12/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>8,91,388</b></td><td class="sep-col"></td><td></td><td>06/12/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>4,05,845.20</b></td></tr><tr><td>7</td><td></td><td>07/12/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>8,91,388</b></td><td class="sep-col"></td><td></td><td>07/12/2026</td><td class="num">67,059.2</td><td class="num">1,723</td><td class="num">65,495.60</td><td class="num"><b>4,71,340.80</b></td></tr><tr><td>8</td><td></td><td>08/12/2025</td><td></td><td class="num">1,21,787.0</td><td class="num">2,934</td><td class="num">1,19,615</td><td class="num"><b>10,11,003</b></td><td class="sep-col"></td><td></td><td>08/12/2026</td><td class="num">70,029.3</td><td class="num">1,772</td><td class="num">68,644.80</td><td class="num"><b>5,39,985.60</b></td></tr><tr><td>9</td><td></td><td>09/12/2025</td><td></td><td class="num">1,21,132.0</td><td class="num">2,868</td><td class="num">1,19,594</td><td class="num"><b>11,30,597</b></td><td class="sep-col"></td><td></td><td>09/12/2026</td><td class="num">69,981.8</td><td class="num">1,783</td><td class="num">68,398.40</td><td class="num"><b>6,08,384.00</b></td></tr><tr><td>10</td><td></td><td>10/12/2025</td><td></td><td class="num">1,22,455.0</td><td class="num">2,953</td><td class="num">1,20,802</td><td class="num"><b>12,51,399</b></td><td class="sep-col"></td><td></td><td>10/12/2026</td><td class="num">71,752.2</td><td class="num">1,887</td><td class="num">70,117.20</td><td class="num"><b>6,78,501.20</b></td></tr><tr><td>11</td><td></td><td>11/12/2025</td><td></td><td class="num">1,21,912.0</td><td class="num">2,884</td><td class="num">1,20,178</td><td class="num"><b>13,71,577</b></td><td class="sep-col"></td><td></td><td>11/12/2026</td><td class="num">1,09,012.9</td><td class="num">2,696</td><td class="num">1,06,666.80</td><td class="num"><b>7,85,168.00</b></td></tr><tr><td>12</td><td></td><td>12/12/2025</td><td></td><td class="num">1,17,107.0</td><td class="num">2,733</td><td class="num">1,15,242</td><td class="num"><b>14,86,819</b></td><td class="sep-col"></td><td></td><td>12/12/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>7,85,168.00</b></td></tr><tr><td>13</td><td></td><td>13/12/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>14,86,819</b></td><td class="sep-col"></td><td></td><td>13/12/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>7,85,168.00</b></td></tr><tr><td>14</td><td></td><td>14/12/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>14,86,819</b></td><td class="sep-col"></td><td></td><td>14/12/2026</td><td class="num">1,16,328.9</td><td class="num">2,812</td><td class="num">1,13,185.60</td><td class="num"><b>8,98,353.60</b></td></tr><tr><td>15</td><td></td><td>15/12/2025</td><td></td><td class="num">1,26,899.0</td><td class="num">2,898</td><td class="num">1,25,152</td><td class="num"><b>16,11,971</b></td><td class="sep-col"></td><td></td><td>15/12/2026</td><td class="num">1,15,829.3</td><td class="num">2,924</td><td class="num">1,13,317.60</td><td class="num"><b>10,11,671.20</b></td></tr><tr><td>16</td><td></td><td>16/12/2025</td><td></td><td class="num">1,22,077.0</td><td class="num">2,693</td><td class="num">1,20,109</td><td class="num"><b>17,32,080</b></td><td class="sep-col"></td><td></td><td>16/12/2026</td><td class="num">1,17,855.3</td><td class="num">2,801</td><td class="num">1,15,284.80</td><td class="num"><b>11,26,956.00</b></td></tr><tr><td>17</td><td></td><td>17/12/2025</td><td></td><td class="num">1,22,946.0</td><td class="num">2,705</td><td class="num">1,20,720</td><td class="num"><b>18,52,800</b></td><td class="sep-col"></td><td></td><td>17/12/2026</td><td class="num">1,19,952.9</td><td class="num">2,705</td><td class="num">1,16,998.40</td><td class="num"><b>12,43,954.40</b></td></tr><tr><td>18</td><td></td><td>18/12/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>18,52,800</b></td><td class="sep-col"></td><td></td><td>18/12/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>12,43,954.40</b></td></tr><tr><td>19</td><td></td><td>19/12/2025</td><td></td><td class="num">1,24,070.0</td><td class="num">2,725</td><td class="num">1,22,015</td><td class="num"><b>19,74,815</b></td><td class="sep-col"></td><td></td><td>19/12/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>12,43,954.40</b></td></tr><tr><td>20</td><td></td><td>20/12/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>19,74,815</b></td><td class="sep-col"></td><td></td><td>20/12/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>12,43,954.40</b></td></tr><tr><td>21</td><td></td><td>21/12/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>19,74,815</b></td><td class="sep-col"></td><td></td><td>21/12/2026</td><td class="num">1,20,099.6</td><td class="num">2,713</td><td class="num">1,17,191.20</td><td class="num"><b>13,61,145.60</b></td></tr><tr><td>22</td><td></td><td>22/12/2025</td><td></td><td class="num">1,23,978.0</td><td class="num">2,607</td><td class="num">1,22,254</td><td class="num"><b>20,97,069</b></td><td class="sep-col"></td><td></td><td>22/12/2026</td><td class="num">1,21,683.1</td><td class="num">2,665</td><td class="num">1,19,128.80</td><td class="num"><b>14,80,274.40</b></td></tr><tr><td>23</td><td></td><td>23/12/2025</td><td></td><td class="num">1,21,654.0</td><td class="num">2,735</td><td class="num">1,19,755</td><td class="num"><b>22,16,824</b></td><td class="sep-col"></td><td></td><td>23/12/2026</td><td class="num">1,21,858.2</td><td class="num">2,646</td><td class="num">1,19,126.00</td><td class="num"><b>15,99,400.40</b></td></tr><tr><td>24</td><td></td><td>24/12/2025</td><td></td><td class="num">1,22,660.0</td><td class="num">2,783</td><td class="num">1,20,859</td><td class="num"><b>23,37,683</b></td><td class="sep-col"></td><td></td><td>24/12/2026</td><td class="num">1,36,697.3</td><td class="num">3,071</td><td class="num">1,33,155.20</td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>25</td><td></td><td>25/12/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>23,37,683</b></td><td class="sep-col"></td><td></td><td>25/12/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>26</td><td></td><td>26/12/2025</td><td></td><td class="num">1,24,010.0</td><td class="num">2,653</td><td class="num">1,21,591</td><td class="num"><b>24,59,274</b></td><td class="sep-col"></td><td></td><td>26/12/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>27</td><td></td><td>27/12/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>24,59,274</b></td><td class="sep-col"></td><td></td><td>27/12/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>28</td><td></td><td>28/12/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>24,59,274</b></td><td class="sep-col"></td><td></td><td>28/12/2026</td><td class="num">1,94,523.9</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>29</td><td></td><td>29/12/2025</td><td></td><td class="num">1,22,795.0</td><td class="num">2,656</td><td class="num">1,20,490</td><td class="num"><b>25,79,764</b></td><td class="sep-col"></td><td></td><td>29/12/2026</td><td class="num">1,89,477.2</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>30</td><td></td><td>30/12/2025</td><td></td><td class="num">1,22,198.0</td><td class="num">2,598</td><td class="num">1,19,913</td><td class="num"><b>26,99,677</b></td><td class="sep-col"></td><td></td><td>30/12/2026</td><td class="num">1,86,661.2</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>31</td><td></td><td>31/12/2025</td><td></td><td class="num">1,23,133.0</td><td class="num">2,508</td><td class="num">1,20,548</td><td class="num"><b>28,20,225</b></td><td class="sep-col"></td><td></td><td>31/12/2026</td><td class="num">1,85,341.6</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr class="total-row"><td colspan="4">कुल योग (2025-26)</td><td class="num">23,96,938.0</td><td class="num">53,650</td><td class="num">23,55,963</td><td class="num">28,20,225</td><td class="sep-col"></td><td colspan="2">कुल योग (2026-27)</td><td class="num">23,25,688.7</td><td class="num">37,669</td><td class="num">15,32,818.00</td><td class="num">17,32,555.60</td></tr></tbody></table></div><div class="month-block"><div class="block-title"><span>धान खरीदी व टोकन तुलनात्मक</span><span>(जनवरी माह)</span></div><table class="comp-table"><thead><tr><th class="hdr-blue" rowspan="2">क्र.</th><th class="hdr-blue" rowspan="2">केन्द्र</th><th class="hdr-blue" rowspan="2">दिनांक</th><th class="hdr-blue" colspan="5">धान खरीदी 2025-26 (लॉक)</th><th class="sep-col"></th><th class="hdr-green" colspan="6">KMS - 2026-27 (मुंगेली)</th></tr><tr><th class="sub-blue">दैनिक Limit</th><th class="sub-blue">जारी टोकन</th><th class="sub-blue">किसान</th><th class="sub-blue">धान खरीदी</th><th class="sub-blue">महा योग</th><th class="sep-col"></th><th class="sub-green">केन्द्र</th><th class="sub-green">दिनांक</th><th class="sub-green">टोकन जारी (क्विंटल)</th><th class="sub-green">किसान</th><th class="sub-green">धान खरीदी (क्विंटल)</th><th class="sub-green">महा योग</th></tr></thead><tbody><tr><td>1</td><td></td><td>01/01/2026</td><td></td><td class="num">1,25,752.4</td><td class="num">2,620</td><td class="num">1,22,863</td><td class="num"><b>29,43,088</b></td><td class="sep-col"></td><td></td><td>01/01/2027</td><td class="num">1,83,233.9</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>2</td><td></td><td>02/01/2026</td><td></td><td class="num">1,29,226.0</td><td class="num">2,755</td><td class="num">1,26,497</td><td class="num"><b>30,69,585</b></td><td class="sep-col"></td><td></td><td>02/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>3</td><td></td><td>03/01/2026</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>30,69,585</b></td><td class="sep-col"></td><td></td><td>03/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>4</td><td></td><td>04/01/2026</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>30,69,585</b></td><td class="sep-col"></td><td></td><td>04/01/2027</td><td class="num">1,83,086.8</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>5</td><td></td><td>05/01/2026</td><td></td><td class="num">1,31,303.2</td><td class="num">2,802</td><td class="num">1,28,466</td><td class="num"><b>31,98,051</b></td><td class="sep-col"></td><td></td><td>05/01/2027</td><td class="num">1,79,842.5</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>6</td><td></td><td>06/01/2026</td><td></td><td class="num">1,30,806.3</td><td class="num">2,767</td><td class="num">1,27,491</td><td class="num"><b>33,25,542</b></td><td class="sep-col"></td><td></td><td>06/01/2027</td><td class="num">1,78,620.7</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>7</td><td></td><td>07/01/2026</td><td></td><td class="num">1,30,890.4</td><td class="num">2,742</td><td class="num">1,27,649</td><td class="num"><b>34,53,191</b></td><td class="sep-col"></td><td></td><td>07/01/2027</td><td class="num">1,76,376.8</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>8</td><td></td><td>08/01/2026</td><td></td><td class="num">1,30,822.0</td><td class="num">2,746</td><td class="num">1,27,526</td><td class="num"><b>35,80,717</b></td><td class="sep-col"></td><td></td><td>08/01/2027</td><td class="num">1,74,906.0</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>9</td><td></td><td>09/01/2026</td><td></td><td class="num">1,31,354.5</td><td class="num">2,759</td><td class="num">1,26,758</td><td class="num"><b>37,07,475</b></td><td class="sep-col"></td><td></td><td>09/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>10</td><td></td><td>10/01/2026</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>37,07,475</b></td><td class="sep-col"></td><td></td><td>10/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>11</td><td></td><td>11/01/2026</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>37,07,475</b></td><td class="sep-col"></td><td></td><td>11/01/2027</td><td class="num">1,72,960.5</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>12</td><td></td><td>12/01/2026</td><td></td><td class="num">1,29,931.3</td><td class="num">2,721</td><td class="num">1,24,585</td><td class="num"><b>38,32,060</b></td><td class="sep-col"></td><td></td><td>12/01/2027</td><td class="num">1,67,835.6</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>13</td><td></td><td>13/01/2026</td><td></td><td class="num">1,28,682.7</td><td class="num">2,603</td><td class="num">1,23,289</td><td class="num"><b>39,55,349</b></td><td class="sep-col"></td><td></td><td>13/01/2027</td><td class="num">1,64,757.2</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>14</td><td></td><td>14/01/2026</td><td></td><td class="num">1,28,137.5</td><td class="num">3,496</td><td class="num">1,22,607</td><td class="num"><b>40,77,956</b></td><td class="sep-col"></td><td></td><td>14/01/2027</td><td class="num">1,57,204.0</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>15</td><td></td><td>15/01/2026</td><td></td><td class="num">1,28,499.9</td><td class="num">3,596</td><td class="num">1,22,742</td><td class="num"><b>42,00,698</b></td><td class="sep-col"></td><td></td><td>15/01/2027</td><td class="num">1,51,532.2</td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>16</td><td></td><td>16/01/2026</td><td></td><td class="num">1,29,703.8</td><td class="num">3,342</td><td class="num">1,23,127</td><td class="num"><b>43,23,825</b></td><td class="sep-col"></td><td></td><td>16/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>17</td><td></td><td>17/01/2026</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>43,23,825</b></td><td class="sep-col"></td><td></td><td>17/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>18</td><td></td><td>18/01/2026</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>43,23,825</b></td><td class="sep-col"></td><td></td><td>18/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>19</td><td></td><td>19/01/2026</td><td></td><td class="num">1,30,716.1</td><td class="num">3,122</td><td class="num">1,22,743</td><td class="num"><b>44,46,568</b></td><td class="sep-col"></td><td></td><td>19/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>20</td><td></td><td>20/01/2026</td><td></td><td class="num">1,30,993.0</td><td class="num">3,096</td><td class="num">1,21,312</td><td class="num"><b>45,67,880</b></td><td class="sep-col"></td><td></td><td>20/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>21</td><td></td><td>21/01/2026</td><td></td><td class="num">1,29,263.9</td><td class="num">2,560</td><td class="num">1,18,202</td><td class="num"><b>46,86,082</b></td><td class="sep-col"></td><td></td><td>21/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>22</td><td></td><td>22/01/2026</td><td></td><td class="num">1,30,897.1</td><td class="num">2,587</td><td class="num">1,19,858</td><td class="num"><b>48,05,940</b></td><td class="sep-col"></td><td></td><td>22/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>23</td><td></td><td>23/01/2026</td><td></td><td class="num">1,29,501.6</td><td class="num">2,454</td><td class="num">1,16,446</td><td class="num"><b>49,22,386</b></td><td class="sep-col"></td><td></td><td>23/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>24</td><td></td><td>24/01/2026</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>49,22,386</b></td><td class="sep-col"></td><td></td><td>24/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>25</td><td></td><td>25/01/2026</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>49,22,386</b></td><td class="sep-col"></td><td></td><td>25/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>26</td><td></td><td>26/01/2026</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>49,22,386</b></td><td class="sep-col"></td><td></td><td>26/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>27</td><td></td><td>27/01/2026</td><td></td><td class="num">1,19,868.0</td><td class="num">1,985</td><td class="num">1,05,338</td><td class="num"><b>50,27,724</b></td><td class="sep-col"></td><td></td><td>27/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>28</td><td></td><td>28/01/2026</td><td></td><td class="num">1,06,307.1</td><td class="num">1,431</td><td class="num">91,944</td><td class="num"><b>51,19,668</b></td><td class="sep-col"></td><td></td><td>28/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>29</td><td></td><td>29/01/2026</td><td></td><td class="num">1,01,064.1</td><td class="num">1,358</td><td class="num">88,015</td><td class="num"><b>52,07,683</b></td><td class="sep-col"></td><td></td><td>29/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>30</td><td></td><td>30/01/2026</td><td></td><td class="num">1,07,080.1</td><td class="num">1,585</td><td class="num">92,898</td><td class="num"><b>53,00,581</b></td><td class="sep-col"></td><td></td><td>30/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>31</td><td></td><td>31/01/2026</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>53,00,581</b></td><td class="sep-col"></td><td></td><td>31/01/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr class="total-row"><td colspan="4">कुल योग (2025-26)</td><td class="num">26,40,801.0</td><td class="num">55,127</td><td class="num">24,80,356</td><td class="num">53,00,581</td><td class="sep-col"></td><td colspan="2">कुल योग (2026-27)</td><td class="num">18,90,356.2</td><td class="num"></td><td class="num"></td><td class="num">17,32,555.60</td></tr></tbody></table></div><div class="month-block"><div class="block-title"><span>धान खरीदी व टोकन तुलनात्मक</span><span>(फरवरी माह)</span></div><table class="comp-table"><thead><tr><th class="hdr-blue" rowspan="2">क्र.</th><th class="hdr-blue" rowspan="2">केन्द्र</th><th class="hdr-blue" rowspan="2">दिनांक</th><th class="hdr-blue" colspan="5">धान खरीदी 2025-26 (लॉक)</th><th class="sep-col"></th><th class="hdr-green" colspan="6">KMS - 2026-27 (मुंगेली)</th></tr><tr><th class="sub-blue">दैनिक Limit</th><th class="sub-blue">जारी टोकन</th><th class="sub-blue">किसान</th><th class="sub-blue">धान खरीदी</th><th class="sub-blue">महा योग</th><th class="sep-col"></th><th class="sub-green">केन्द्र</th><th class="sub-green">दिनांक</th><th class="sub-green">टोकन जारी (क्विंटल)</th><th class="sub-green">किसान</th><th class="sub-green">धान खरीदी (क्विंटल)</th><th class="sub-green">महा योग</th></tr></thead><tbody><tr><td>1</td><td></td><td>05/02/2026</td><td></td><td class="num">629.2</td><td class="num">11</td><td class="num">442</td><td class="num"><b>53,01,023</b></td><td class="sep-col"></td><td></td><td>05/02/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr><td>2</td><td></td><td>06/02/2026</td><td></td><td class="num">23,938.6</td><td class="num">32</td><td class="num">924</td><td class="num"><b>53,01,947</b></td><td class="sep-col"></td><td></td><td>06/02/2027</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>17,32,555.60</b></td></tr><tr class="total-row"><td colspan="4">कुल योग (2025-26)</td><td class="num">24,567.8</td><td class="num">43</td><td class="num">1,366</td><td class="num">53,01,947</td><td class="sep-col"></td><td colspan="2">कुल योग (2026-27)</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">17,32,555.60</td></tr></tbody></table></div></div>
-
-  <!-- GitHub ZIP Download Panel -->
-  <div class="panel" id="githubZipPanel" style="border-left:5px solid #0284c7;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-    <div>
-      <div style="font-size:14px;font-weight:800;color:#0f172a;">📦 GitHub PWA ज़िप पैकेज डाउनलोड (v75)</div>
-      <div style="font-size:12px;color:#475569;">इसमें <code>index.html</code>, <code>sw.js</code> और <code>manifest.json</code> शामिल हैं।</div>
+    <div class="month-filter-bar" id="monthFilterBar">
+      <span>📅 माह चुनें:</span>
+      <label class="month-chk-label"><input type="checkbox" class="month-filter-chk" value="NOV" checked="" onchange="onMonthFilterChange()"> नवंबर माह</label>
+      <label class="month-chk-label"><input type="checkbox" class="month-filter-chk" value="DEC" checked="" onchange="onMonthFilterChange()"> दिसंबर माह</label>
+      <label class="month-chk-label"><input type="checkbox" class="month-filter-chk" value="JAN" checked="" onchange="onMonthFilterChange()"> जनवरी माह</label>
+      <label class="month-chk-label"><input type="checkbox" class="month-filter-chk" value="FEB" checked="" onchange="onMonthFilterChange()"> फरवरी माह</label>
+      <button type="button" class="month-filter-btn" onclick="selectAllMonths(true)" fdprocessedid="kilbjr">सभी माह</button>
     </div>
-    <button type="button" onclick="downloadGithubPackageZip()" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;">⬇ GitHub ZIP डाउनलोड</button>
+    <div id="monthlySummaryTableWrap" style="overflow-x:auto;"><table class="sum-table"><thead><tr><th>क्र.</th><th>माह</th><th>टोकन जारी (क्विंटल)</th><th>किसान संख्या</th><th>धान खरीदी (क्विंटल)</th><th>महा योग</th></tr></thead><tbody><tr><td>1</td><td><b>नवंबर (2026-27)</b></td><td class="num">2,04,947.1</td><td class="num">5,483</td><td class="num">1,99,737.60</td><td class="num"><b>1,99,737.60</b></td></tr><tr class="grand-row"><td colspan="2">कुल योग / महा योग (KMS 2026-27)</td><td class="num">2,04,947.1</td><td class="num">5,483</td><td class="num">1,99,737.60</td><td class="num">1,99,737.60</td></tr></tbody></table></div>
   </div>
 
-  <!-- Password Reset Modal -->
-  <div class="modal-backdrop" id="resetPasswordModal" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:440px;">
-      <div class="modal-head">
-        <b>🔑 पासवर्ड रीसेट / बदलें</b>
-        <button type="button" class="slate" onclick="closeResetPasswordModal()">✖</button>
-      </div>
-      <div class="login-field">
-        <label for="newAdminPassword">नया पासवर्ड (New Password)</label>
-        <input type="text" id="newAdminPassword" value="admin123" style="width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;">
-      </div>
-      <div id="resetPwdFeedback" style="font-size:12px;font-weight:700;color:#14532d;margin-bottom:10px;"></div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
-        <button type="button" class="slate" onclick="restoreDefaultPasswordInModal()">डिफ़ॉल्ट (admin123)</button>
-        <button type="button" class="green" onclick="saveCustomPasswordInModal()">💾 सेव करें</button>
-      </div>
-    </div>
-  </div>
+  <!-- 7. Comparison Tables Container -->
+  <div class="sheet-container" id="reportContainer"><div class="month-block"><div class="block-title"><span>धान खरीदी व टोकन तुलनात्मक</span><span>(नवंबर माह)</span></div><table class="comp-table"><thead><tr><th class="hdr-blue" rowspan="2">क्र.</th><th class="hdr-blue" rowspan="2">केन्द्र</th><th class="hdr-blue" rowspan="2">दिनांक</th><th class="hdr-blue" colspan="5">धान खरीदी 2025-26 (लॉक)</th><th class="sep-col"></th><th class="hdr-green" colspan="6">KMS - 2026-27 (मुंगेली)</th></tr><tr><th class="sub-blue">दैनिक Limit</th><th class="sub-blue">जारी टोकन</th><th class="sub-blue">किसान</th><th class="sub-blue">धान खरीदी</th><th class="sub-blue">महा योग</th><th class="sep-col"></th><th class="sub-green">केन्द्र</th><th class="sub-green">दिनांक</th><th class="sub-green">टोकन जारी (क्विंटल)</th><th class="sub-green">किसान</th><th class="sub-green">धान खरीदी (क्विंटल)</th><th class="sub-green">महा योग</th></tr></thead><tbody><tr><td>1</td><td>105</td><td>15/11/2025</td><td>6,745</td><td class="num">5,796.0</td><td class="num">8</td><td class="num">453</td><td class="num"><b>453</b></td><td class="sep-col"></td><td>113</td><td>15/11/2026</td><td class="num">2,202.8</td><td class="num">65</td><td class="num">2,151.60</td><td class="num"><b>2,151.60</b></td></tr><tr><td>2</td><td></td><td>16/11/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>453</b></td><td class="sep-col"></td><td></td><td>16/11/2026</td><td class="num">6,879.6</td><td class="num">196</td><td class="num">6,786.80</td><td class="num"><b>8,938.40</b></td></tr><tr><td>3</td><td></td><td>17/11/2025</td><td></td><td class="num">2,321.6</td><td class="num">40</td><td class="num">2,055</td><td class="num"><b>2,508</b></td><td class="sep-col"></td><td></td><td>17/11/2026</td><td class="num">8,925.6</td><td class="num">266</td><td class="num">8,769.20</td><td class="num"><b>17,707.60</b></td></tr><tr><td>4</td><td></td><td>18/11/2025</td><td></td><td class="num">7,163.2</td><td class="num">135</td><td class="num">6,738</td><td class="num"><b>9,246</b></td><td class="sep-col"></td><td></td><td>18/11/2026</td><td class="num">13,985.8</td><td class="num">408</td><td class="num">13,592.00</td><td class="num"><b>31,299.60</b></td></tr><tr><td>5</td><td></td><td>19/11/2025</td><td></td><td class="num">16,377.4</td><td class="num">319</td><td class="num">15,575</td><td class="num"><b>24,821</b></td><td class="sep-col"></td><td></td><td>19/11/2026</td><td class="num">15,718.0</td><td class="num">470</td><td class="num">15,344.00</td><td class="num"><b>46,643.60</b></td></tr><tr><td>6</td><td></td><td>20/11/2025</td><td></td><td class="num">26,214.7</td><td class="num">550</td><td class="num">25,114</td><td class="num"><b>49,935</b></td><td class="sep-col"></td><td></td><td>20/11/2026</td><td class="num">8,443.2</td><td class="num">261</td><td class="num">8,324.40</td><td class="num"><b>54,968.00</b></td></tr><tr><td>7</td><td></td><td>21/11/2025</td><td></td><td class="num">37,863.7</td><td class="num">822</td><td class="num">36,304</td><td class="num"><b>86,239</b></td><td class="sep-col"></td><td></td><td>21/11/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>54,968.00</b></td></tr><tr><td>8</td><td></td><td>22/11/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>86,239</b></td><td class="sep-col"></td><td></td><td>22/11/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>54,968.00</b></td></tr><tr><td>9</td><td></td><td>23/11/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>86,239</b></td><td class="sep-col"></td><td></td><td>23/11/2026</td><td class="num">14,284.6</td><td class="num">385</td><td class="num">13,826.00</td><td class="num"><b>68,794.00</b></td></tr><tr><td>10</td><td></td><td>24/11/2025</td><td></td><td class="num">74,161.8</td><td class="num">1,596</td><td class="num">71,617</td><td class="num"><b>1,57,856</b></td><td class="sep-col"></td><td></td><td>24/11/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>68,794.00</b></td></tr><tr><td>11</td><td></td><td>25/11/2025</td><td></td><td class="num">75,414.8</td><td class="num">1,740</td><td class="num">73,183</td><td class="num"><b>2,31,039</b></td><td class="sep-col"></td><td></td><td>25/11/2026</td><td class="num">27,901.0</td><td class="num">757</td><td class="num">27,381.60</td><td class="num"><b>96,175.60</b></td></tr><tr><td>12</td><td></td><td>26/11/2025</td><td></td><td class="num">77,230.8</td><td class="num">1,763</td><td class="num">74,895</td><td class="num"><b>3,05,934</b></td><td class="sep-col"></td><td></td><td>26/11/2026</td><td class="num">29,014.2</td><td class="num">723</td><td class="num">28,221.20</td><td class="num"><b>1,24,396.80</b></td></tr><tr><td>13</td><td></td><td>27/11/2025</td><td></td><td class="num">78,163.4</td><td class="num">1,804</td><td class="num">76,054</td><td class="num"><b>3,81,988</b></td><td class="sep-col"></td><td></td><td>27/11/2026</td><td class="num">32,737.3</td><td class="num">814</td><td class="num">31,864.00</td><td class="num"><b>1,56,260.80</b></td></tr><tr><td>14</td><td></td><td>28/11/2025</td><td></td><td class="num">84,166.7</td><td class="num">1,837</td><td class="num">82,274</td><td class="num"><b>4,64,262</b></td><td class="sep-col"></td><td></td><td>28/11/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>1,56,260.80</b></td></tr><tr><td>15</td><td></td><td>29/11/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>4,64,262</b></td><td class="sep-col"></td><td></td><td>29/11/2026</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>1,56,260.80</b></td></tr><tr><td>16</td><td></td><td>30/11/2025</td><td></td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>4,64,262</b></td><td class="sep-col"></td><td></td><td>30/11/2026</td><td class="num">44,855.0</td><td class="num">1,138</td><td class="num">43,476.80</td><td class="num"><b>1,99,737.60</b></td></tr><tr class="total-row"><td colspan="4">कुल योग (2025-26)</td><td class="num">4,84,874.1</td><td class="num">10,614</td><td class="num">4,64,262</td><td class="num">4,64,262</td><td class="sep-col"></td><td colspan="2">कुल योग (2026-27)</td><td class="num">2,04,947.1</td><td class="num">5,483</td><td class="num">1,99,737.60</td><td class="num">1,99,737.60</td></tr></tbody></table></div></div>
 
-  <!-- Dark Green CSP-Safe PDF Preview & WhatsApp Share Modal -->
-  <div class="modal-backdrop" id="sharePdfModal" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:760px;padding:0;overflow:hidden;border-radius:14px;border:1px solid #065f46;">
-      <div style="background:#064e3b;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div style="width:36px;height:36px;border-radius:10px;background:#047857;display:flex;align-items:center;justify-content:center;font-size:18px;">📄</div>
-          <div>
-            <div style="font-size:15px;font-weight:700;line-height:1.2;">PDF प्रीव्यू एवं WhatsApp शेयर</div>
-            <div id="shareModalFileName" style="font-size:11.5px;color:#d1fae5;margin-top:2px;word-break:break-all;">KMS_2026-27_Mahwar_Summarize_Report_Mungeli_28-12-2026.pdf • 5 पृष्ठ</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <button type="button" onclick="adjustShareZoom(-0.15)" style="background:#047857;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:700;cursor:pointer;">−</button>
-          <span id="shareZoomLabel" style="font-size:12px;font-weight:700;min-width:42px;text-align:center;">100%</span>
-          <button type="button" onclick="adjustShareZoom(0.15)" style="background:#047857;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:700;cursor:pointer;">+</button>
-          <button type="button" onclick="closeSharePdfModal()" style="background:#047857;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:700;cursor:pointer;">✕</button>
-        </div>
-      </div>
-      <div style="background:#f8fafc;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <button type="button" onclick="window.print()" style="background:#f59e0b;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;">🖨️ प्रिंट / Save PDF</button>
-        <button type="button" id="shareModalDownloadBtn" style="flex:1.1;min-width:150px;background:#4f46e5;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;">⬇ PDF डाउनलोड करें</button>
-        <button type="button" id="shareModalNativeBtn" style="flex:1.4;min-width:190px;background:#059669;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;">🔗 WhatsApp पर PDF फ़ाइल शेयर करें</button>
-        <button type="button" onclick="openReportInTab()" title="नए टैब में खोलें" style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;font-size:13px;font-weight:700;cursor:pointer;">↗</button>
-      </div>
-      <div id="sharePreviewWrap" style="background:#e2e8f0;max-height:360px;overflow:auto;padding:10px;text-align:center;">
-        <div id="sharePreviewContent" style="display:inline-block;background:#fff;padding:10px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.12);transform-origin:top center;text-align:left;width:100%;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Replace Modal -->
-  <div class="modal-backdrop" id="replaceModal" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:440px;">
-      <div class="modal-head">
-        <b>⚠️ फ़ाइल ओवरराइट / रिप्लेस पुष्टि</b>
-        <button type="button" class="slate" onclick="closeReplaceModal(false)">✖</button>
-      </div>
-      <p id="replaceMsg" style="font-size:13px;margin:8px 0 14px;"></p>
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button type="button" class="slate" onclick="closeReplaceModal(false)">रद्द करें</button>
-        <button type="button" class="red" onclick="closeReplaceModal(true)">ओवरराइट / रिप्लेस करें</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- PDF Preview Modal -->
+  <!-- PDF Preview Modal (PDF.js Canvas + iframe fallback) -->
   <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
@@ -1223,6 +1142,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <button type="button" class="slate" onclick="nextPreviewPage()">अगला ▶</button>
           <button type="button" class="slate" onclick="setPreviewScale(1.0)">100%</button>
           <button type="button" class="slate" onclick="setPreviewScale(1.35)">Fit</button>
+          <button type="button" class="slate" onclick="setPreviewScale(1.75)">175%</button>
           <a id="previewOpenTab" href="#" target="_blank" rel="noopener" style="background:#dcfce7;color:#14532d;border:1px solid #86efac;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;">↗ नए टैब में खोलें</a>
           <button type="button" class="red" onclick="closePreviewModal()">✖ बंद करें</button>
         </div>
@@ -1235,26 +1155,50 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
   </div>
 
+  <!-- 9. Dark-Green Header WhatsApp PDF Share Preview Modal -->
+  <div class="modal-backdrop" id="sharePdfModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:780px;padding:0;overflow:hidden;border-radius:14px;border:1px solid #065f46;">
+      <div style="background:#064e3b;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;border-radius:10px;background:#047857;display:flex;align-items:center;justify-content:center;font-size:18px;">📄</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;">PDF प्रीव्यू एवं WhatsApp शेयर (Canvas 2D)</div>
+            <div id="shareModalFileName" style="font-size:11.5px;color:#d1fae5;margin-top:2px;">KMS_2026-27_Mahwar_Summarize_Report_Mungeli_v91.pdf</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" onclick="adjustShareZoom(-0.15)" style="background:#047857;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:700;">−</button>
+          <span id="shareZoomLabel" style="font-size:12px;font-weight:700;min-width:42px;text-align:center;">100%</span>
+          <button type="button" onclick="adjustShareZoom(0.15)" style="background:#047857;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:700;">+</button>
+          <button type="button" onclick="closeSharePdfModal()" style="background:#047857;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:700;">✕</button>
+        </div>
+      </div>
+      <div style="background:#f8fafc;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid #e2e8f0;">
+        <button type="button" onclick="window.print()" class="green">🖨️ प्रिंट / Save PDF</button>
+        <button type="button" id="shareModalDownloadBtn" class="blue">⬇ PDF डाउनलोड करें</button>
+        <button type="button" id="shareModalNativeBtn" class="wa">🔗 WhatsApp पर PDF शेयर करें</button>
+      </div>
+      <div style="background:#e2e8f0;max-height:430px;overflow:auto;padding:10px;text-align:center;">
+        <div id="sharePreviewContent" style="display:inline-block;background:#fff;padding:10px;border-radius:6px;transform-origin:top center;width:100%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- All JavaScript strictly inside a single properly closed script block -->
   <script>
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'mungeli_26_27_v75';
-      var AUTH_KEY = 'mungeli_auth_v75';
-      var CARDS = ['BUY26', 'NOV26', 'DEC26', 'JAN27'];
-      var SAFE_PDF_NAME = 'KMS_2026-27_Mahwar_Summarize_Report_Mungeli_28-12-2026.pdf';
-      var DISPLAY_HINDI_TITLE = 'धान खरीदी व टोकन तुलनात्मक रिपोर्ट (2025-26 बनाम 2026-27) - जिला मुंगेली';
+      var STORAGE_KEY = 'mungeli_26_27_v91';
+      var AUTH_KEY = 'mungeli_auth_v91';
+      var DEFAULT_USER = 'admin';
+      var DEFAULT_PASS = 'admin@123';
+      var SAFE_PDF_NAME = 'KMS_2026-27_Mahwar_Summarize_Report_Mungeli_v91.pdf';
+      var CARDS = ['BUY26', 'NOV26', 'DEC26', 'JAN27', 'FEB27'];
       var PDF_FONT = '"Nirmala UI", "Noto Sans Devanagari", "Segoe UI", Arial, sans-serif';
 
-      function deepFreeze(obj) {
-        if (!obj || typeof obj !== 'object') return obj;
-        Object.freeze(obj);
-        Object.keys(obj).forEach(function (k) { deepFreeze(obj[k]); });
-        return obj;
-      }
-
-      // Permanently locked 2025-26 comparison data
-      var LOCKED_25_26 = deepFreeze({
+      // Permanently locked 2025-26 data
+      var LOCKED_25_26 = {
         NOV: [
           ['15/11/2025', 5796, 8, 453], ['16/11/2025', 0, 0, 0], ['17/11/2025', 2321.6, 40, 2055],
           ['18/11/2025', 7163.2, 135, 6738], ['19/11/2025', 16377.4, 319, 15575], ['20/11/2025', 26214.7, 550, 25114],
@@ -1289,39 +1233,43 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           ['28/01/2026', 106307.1, 1431, 91944], ['29/01/2026', 101064.1, 1358, 88015], ['30/01/2026', 107080.1, 1585, 92898],
           ['31/01/2026', 0, 0, 0]
         ],
-        FEB: [
-          ['05/02/2026', 629.2, 11, 442], ['06/02/2026', 23938.6, 32, 924]
-        ]
-      });
+        FEB: [['05/02/2026', 629.2, 11, 442], ['06/02/2026', 23938.6, 32, 924]]
+      };
 
-      var cardFiles = { BUY26: [], NOV26: [], DEC26: [], JAN27: [] };
-      var pendingReplace = null;
-      var previewDoc = null, previewPageNum = 1, previewTotalPages = 1, previewScale = 1.35;
-      var __pendingShareBlob = null, __cachePromise = null, __shareZoom = 1.0, deferredPwaPrompt = null;
+      var cardFiles = { BUY26: [], NOV26: [], DEC26: [], JAN27: [], FEB27: [] };
+      var previewDoc = null;
+      var previewPageNum = 1;
+      var previewTotalPages = 1;
+      var previewScale = 1.35;
+      var previewRendering = false;
+      var __shareZoom = 1.0;
 
       function byId(id) { return document.getElementById(id) || null; }
+
       function setStatus(msg, isWarn) {
         var el = byId('statusMsg');
-        if (el) { el.textContent = msg; el.className = isWarn ? 'status warn' : 'status'; }
+        if (!el) return;
+        el.textContent = msg;
+        el.className = isWarn ? 'status warn' : 'status';
       }
-      function fmt(n, dec) {
-        return Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
-      }
+
       function toNum(v) {
         var n = Number(String(v === undefined || v === null ? '' : v).replace(/,/g, '').trim());
         return Number.isFinite(n) ? n : 0;
       }
 
-      function defaultState() { return { BUY26: {}, NOV26: {}, DEC26: {}, JAN27: {} }; }
-      function purgeNovDecKeys(novObj) {
-        if (!novObj || typeof novObj !== 'object') return;
-        Object.keys(novObj).forEach(function (k) {
-          if (k.indexOf('/12/') !== -1 || k.indexOf('03/12') === 0) delete novObj[k];
-        });
+      function fmt(n, dec) {
+        var d = dec === undefined ? 2 : dec;
+        return Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
       }
+
+      function defaultState() {
+        return { BUY26: {}, NOV26: {}, DEC26: {}, JAN27: {}, FEB27: {}, updatedAt: 0 };
+      }
+
       function loadState() {
         try {
-          var raw = localStorage.getItem(STORAGE_KEY);
+          var raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
           if (raw) {
             var p = JSON.parse(raw);
             if (p && typeof p === 'object') {
@@ -1329,211 +1277,169 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               p.NOV26 = p.NOV26 || {};
               p.DEC26 = p.DEC26 || {};
               p.JAN27 = p.JAN27 || {};
-              purgeNovDecKeys(p.NOV26);
+              p.FEB27 = p.FEB27 || {};
               return p;
             }
           }
         } catch (e) {}
         return defaultState();
       }
+
       function saveState(st) {
-        try { purgeNovDecKeys(st.NOV26); localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+        try {
+          st.updatedAt = Date.now();
+          if (window.localStorage) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {}
       }
 
-      /* Auth, Password Reset & Logout */
-      function toggleLoginPasswordVisibility() {
-        var inp = byId('loginPassword');
-        if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+      /* Dynamic Month Filter Helpers (v90/v91) */
+      function getSelectedMonths() {
+        var chks = document.querySelectorAll('.month-filter-chk');
+        if (!chks || !chks.length) return ['NOV', 'DEC', 'JAN', 'FEB'];
+        var selected = [];
+        chks.forEach(function (c) { if (c.checked) selected.push(c.value); });
+        return selected;
       }
-      function getSavedCredentials() {
+
+      function onMonthFilterChange() {
+        var sel = getSelectedMonths();
+        if (sel.length === 0) {
+          setStatus('ℹ️ कृपया कम से कम एक माह चुनें ताकि रिपोर्ट दिखाई जा सके।', true);
+        } else {
+          var names = { NOV: 'नवंबर', DEC: 'दिसंबर', JAN: 'जनवरी', FEB: 'फरवरी' };
+          setStatus('✅ चयनित माह (' + sel.map(function (m) { return names[m] || m; }).join(', ') + ') की समराइज एवं तुलनात्मक रिपोर्ट प्रदर्शित है।', false);
+        }
+        renderReport();
+      }
+
+      function selectAllMonths(checked) {
+        document.querySelectorAll('.month-filter-chk').forEach(function (c) { c.checked = Boolean(checked); });
+        onMonthFilterChange();
+      }
+
+      /* Auth & Password Reset */
+      function getAuth() {
         try {
-          var raw = localStorage.getItem(AUTH_KEY);
+          var raw = window.localStorage ? window.localStorage.getItem(AUTH_KEY) : null;
           if (raw) return JSON.parse(raw);
         } catch (e) {}
-        return { user: 'admin', pass: 'admin123', loggedIn: false };
-      }
-      function attemptMasterLogin() {
-        var uid = (byId('loginUserId').value || '').trim();
-        var pwd = (byId('loginPassword').value || '').trim();
-        var rem = Boolean(byId('loginRemember').checked);
-        var errEl = byId('loginErrorMsg');
-        var saved = getSavedCredentials();
-        if (uid === (saved.user || 'admin') && pwd === (saved.pass || 'admin123')) {
-          if (errEl) errEl.style.display = 'none';
-          try { localStorage.setItem(AUTH_KEY, JSON.stringify({ user: 'admin', pass: saved.pass || 'admin123', loggedIn: rem })); } catch (e) {}
-          byId('loginGateOverlay').classList.add('hidden-gate');
-          setStatus('✅ लॉगिन सफल (admin)।', false);
-        } else if (errEl) {
-          errEl.textContent = '❌ गलत लॉगिन आईडी या पासवर्ड।';
-          errEl.style.display = 'block';
-        }
-      }
-      function resetMasterCredentials() {
-        try { localStorage.setItem(AUTH_KEY, JSON.stringify({ user: 'admin', pass: 'admin123', loggedIn: false })); } catch (e) {}
-        byId('loginUserId').value = 'admin';
-        byId('loginPassword').value = 'admin123';
-        var errEl = byId('loginErrorMsg');
-        if (errEl) {
-          errEl.style.background = '#dcfce7';
-          errEl.style.color = '#14532d';
-          errEl.textContent = '✅ पासवर्ड डिफ़ॉल्ट (admin123) पर रीसेट हो गया।';
-          errEl.style.display = 'block';
-        }
-      }
-      function openResetPasswordModal() {
-        var saved = getSavedCredentials();
-        byId('newAdminPassword').value = saved.pass || 'admin123';
-        byId('resetPwdFeedback').textContent = '';
-        byId('resetPasswordModal').classList.add('open');
-      }
-      function closeResetPasswordModal() { byId('resetPasswordModal').classList.remove('open'); }
-      function saveCustomPasswordInModal() {
-        var nextPass = (byId('newAdminPassword').value || '').trim();
-        if (nextPass.length < 4) { byId('resetPwdFeedback').textContent = '⚠️ कम से कम 4 अक्षर का पासवर्ड लिखें।'; return; }
-        var saved = getSavedCredentials();
-        try { localStorage.setItem(AUTH_KEY, JSON.stringify({ user: 'admin', pass: nextPass, loggedIn: Boolean(saved.loggedIn) })); } catch (e) {}
-        byId('loginPassword').value = nextPass;
-        byId('resetPwdFeedback').textContent = '✅ नया पासवर्ड सेव हो गया।';
-        setStatus('🔑 एडमिन पासवर्ड अपडेट हो गया।', false);
-      }
-      function restoreDefaultPasswordInModal() {
-        byId('newAdminPassword').value = 'admin123';
-        saveCustomPasswordInModal();
-      }
-      function logoutMasterSession() {
-        var saved = getSavedCredentials();
-        try { localStorage.setItem(AUTH_KEY, JSON.stringify({ user: 'admin', pass: saved.pass || 'admin123', loggedIn: false })); } catch (e) {}
-        byId('loginUserId').value = 'admin';
-        byId('loginPassword').value = saved.pass || 'admin123';
-        byId('loginGateOverlay').classList.remove('hidden-gate');
-        setStatus('🚪 आप लॉग आउट हो गए हैं।', false);
+        return { user: DEFAULT_USER, pass: DEFAULT_PASS, loggedIn: true };
       }
 
-      /* Client-side STORE ZIP builder for GitHub PWA */
-      var CRC_TABLE = (function () {
-        var t = new Uint32Array(256);
-        for (var n = 0; n < 256; n++) {
-          var c = n;
-          for (var k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-          t[n] = c >>> 0;
-        }
-        return t;
-      })();
-      function crc32Bytes(bytes) {
-        var c = 0xffffffff;
-        for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
-        return (c ^ 0xffffffff) >>> 0;
-      }
-      function buildStoreZipBlob(filesMap) {
-        var enc = new TextEncoder(), localParts = [], centralParts = [], offset = 0;
-        Object.keys(filesMap).forEach(function (name) {
-          var nameBytes = enc.encode(name);
-          var dataBytes = typeof filesMap[name] === 'string' ? enc.encode(filesMap[name]) : filesMap[name];
-          var crc = crc32Bytes(dataBytes);
-          var lh = new Uint8Array(30 + nameBytes.length), lv = new DataView(lh.buffer);
-          lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(8, 0, true);
-          lv.setUint32(14, crc, true); lv.setUint32(18, dataBytes.length, true); lv.setUint32(22, dataBytes.length, true);
-          lv.setUint16(26, nameBytes.length, true); lh.set(nameBytes, 30);
-          localParts.push(lh, dataBytes);
-
-          var ch = new Uint8Array(46 + nameBytes.length), cv = new DataView(ch.buffer);
-          cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
-          cv.setUint32(16, crc, true); cv.setUint32(20, dataBytes.length, true); cv.setUint32(24, dataBytes.length, true);
-          cv.setUint16(28, nameBytes.length, true); cv.setUint32(42, offset, true); ch.set(nameBytes, 46);
-          centralParts.push(ch);
-          offset += lh.length + dataBytes.length;
-        });
-        var centralSize = centralParts.reduce(function (s, p) { return s + p.length; }, 0);
-        var eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
-        ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, centralParts.length, true);
-        ev.setUint16(10, centralParts.length, true); ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true);
-        return new Blob(localParts.concat(centralParts, [eocd]), { type: 'application/zip' });
-      }
-      function triggerBlobDownload(blob, fileName) {
-        var url = URL.createObjectURL(blob), a = document.createElement('a');
-        a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 10000);
-      }
-      function downloadGithubPackageZip() {
-        var swCode = "const CACHE_NAME = 'mungeli-kms-2026-27-v75';\nself.addEventListener('install', function (e) { self.skipWaiting(); });\nself.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });\nself.addEventListener('fetch', function (e) { e.respondWith(fetch(e.request).catch(function () { return caches.match('./index.html'); })); });\n";
-        var manifestCode = JSON.stringify({
-          name: 'धान खरीदी व टोकन तुलनात्मक रिपोर्ट (2025-26 बनाम 2026-27)',
-          short_name: 'मुंगेली KMS v75',
-          start_url: './index.html',
-          scope: './',
-          display: 'standalone',
-          background_color: '#f0fdf4',
-          theme_color: '#064e3b',
-          lang: 'hi'
-        }, null, 2);
-        var zipBlob = buildStoreZipBlob({
-          'index.html': '<!DOCTYPE html>' + document.documentElement.outerHTML,
-          'sw.js': swCode,
-          'manifest.json': manifestCode
-        });
-        triggerBlobDownload(zipBlob, 'mungeli_kms_2026_27_v75_github_pwa.zip');
-        setStatus('📦 v75 GitHub ZIP डाउनलोड शुरू हो गया।', false);
-      }
-      async function triggerPwaInstall() {
-        if (deferredPwaPrompt) {
-          deferredPwaPrompt.prompt();
-          await deferredPwaPrompt.userChoice.catch(function () {});
-          deferredPwaPrompt = null;
-          return;
-        }
-        setStatus('ℹ️ Chrome में दाईं ओर ⋮ (3 डॉट्स) दबाएँ → "Install app" या "Add to Home screen" चुनें।', false);
+      function saveAuth(a) {
+        try { if (window.localStorage) window.localStorage.setItem(AUTH_KEY, JSON.stringify(a)); } catch (e) {}
       }
 
-      /* Card upload & resilient NOV26/DEC26/JAN27 matrix token extractor */
-      function renderCardUI(cardKey) {
-        var list = cardFiles[cardKey] || [];
-        byId('badge-' + cardKey).textContent = Math.min(list.length, 12) + '/12';
-        byId('files-' + cardKey).innerHTML = list.map(function (f, i) {
-          return '<div class="file-item"><input type="checkbox" ' + (f.checked ? 'checked' : '') +
-            ' onchange="cardFiles[\'' + cardKey + '\'][' + i + '].checked=this.checked" /> <span>' + f.name + '</span></div>';
-        }).join('');
+      function syncAuthGateUI() {
+        try {
+          var a = getAuth();
+          var lbl = byId('activeUserLabel');
+          var gate = byId('authGateModal');
+          if (lbl) lbl.textContent = a.user + (a.loggedIn ? ' (सक्रिय)' : ' (लॉगआउट)');
+          if (gate) gate.classList.toggle('open', !a.loggedIn);
+        } catch (e) {}
       }
-      function revokeCardUrls(cardKey) {
-        (cardFiles[cardKey] || []).forEach(function (x) { if (x && x.url) { try { URL.revokeObjectURL(x.url); } catch (e) {} } });
+
+      function submitLogin() {
+        var u = (byId('loginUserInput') && byId('loginUserInput').value || '').trim();
+        var p = (byId('loginPassInput') && byId('loginPassInput').value) || '';
+        var a = getAuth();
+        if (u === a.user && p === a.pass) {
+          a.loggedIn = true;
+          saveAuth(a);
+          if (byId('authErrorMsg')) byId('authErrorMsg').textContent = '';
+          syncAuthGateUI();
+          setStatus('✅ लॉगिन सफल।', false);
+        } else {
+          if (byId('authErrorMsg')) byId('authErrorMsg').textContent = '❌ गलत यूज़र ID या पासवर्ड। डिफ़ॉल्ट: admin / admin@123';
+        }
       }
+
+      function logoutAdmin() {
+        var a = getAuth();
+        a.loggedIn = false;
+        saveAuth(a);
+        if (byId('loginPassInput')) byId('loginPassInput').value = '';
+        syncAuthGateUI();
+        setStatus('🔒 आप लॉगआउट हो गए हैं। पुनः कार्य के लिए लॉगिन करें।', true);
+      }
+
+      function openPasswordResetModal() {
+        if (byId('newPassInput')) byId('newPassInput').value = '';
+        if (byId('confirmPassInput')) byId('confirmPassInput').value = '';
+        if (byId('pwdResetMsg')) byId('pwdResetMsg').textContent = '';
+        if (byId('pwdResetModal')) byId('pwdResetModal').classList.add('open');
+      }
+
+      function closePasswordResetModal() {
+        if (byId('pwdResetModal')) byId('pwdResetModal').classList.remove('open');
+      }
+
+      function saveNewPassword() {
+        var n1 = (byId('newPassInput') && byId('newPassInput').value) || '';
+        var n2 = (byId('confirmPassInput') && byId('confirmPassInput').value) || '';
+        if (n1.length < 4) { if (byId('pwdResetMsg')) byId('pwdResetMsg').textContent = '⚠️ कम से कम 4 अक्षर दें।'; return; }
+        if (n1 !== n2) { if (byId('pwdResetMsg')) byId('pwdResetMsg').textContent = '⚠️ पासवर्ड मेल नहीं खा रहे।'; return; }
+        var a = getAuth();
+        a.pass = n1;
+        a.loggedIn = true;
+        saveAuth(a);
+        if (byId('pwdResetMsg')) byId('pwdResetMsg').textContent = '✅ नया पासवर्ड सेव हो गया।';
+        syncAuthGateUI();
+        setTimeout(closePasswordResetModal, 700);
+      }
+
+      function restoreDefaultPassword() {
+        var a = getAuth();
+        a.user = DEFAULT_USER;
+        a.pass = DEFAULT_PASS;
+        a.loggedIn = true;
+        saveAuth(a);
+        if (byId('pwdResetMsg')) byId('pwdResetMsg').textContent = '✅ डिफ़ॉल्ट (admin / admin@123) रिस्टोर हो गया।';
+        syncAuthGateUI();
+      }
+
+      /* Strict v91 Parsing Engine (Korba & Limit Exclusion + Strict In-Band Match) */
       function parseDateKey(raw) {
-        var m = String(raw || '').match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](20\d{2})/);
+        var m = String(raw || '').match(/(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.]((?:20)?\d{2})/);
         if (!m) return null;
-        return m[1].padStart(2, '0') + '/' + m[2].padStart(2, '0') + '/' + m[3];
+        var y = m[3].length === 2 ? '20' + m[3] : m[3];
+        return m[1].padStart(2, '0') + '/' + m[2].padStart(2, '0') + '/' + y;
       }
+
       function mapDateTo2627(dk, cardKey) {
-        var p = dk.split('/');
-        if (p.length !== 3) return dk;
-        if (cardKey === 'NOV26' && p[1] === '11') return p[0] + '/11/2026';
-        if (cardKey === 'DEC26' && p[1] === '12') return p[0] + '/12/2026';
-        if (cardKey === 'JAN27' && p[1] === '01') return p[0] + '/01/2027';
-        return dk;
+        var parts = String(dk || '').split('/');
+        if (parts.length !== 3) return dk;
+        var dd = parts[0].padStart(2, '0');
+        if (cardKey === 'NOV26') return dd + '/11/2026';
+        if (cardKey === 'DEC26') return dd + '/12/2026';
+        if (cardKey === 'JAN27') return dd + '/01/2027';
+        if (cardKey === 'FEB27') return dd + '/02/2027';
+        return dd + '/' + parts[1].padStart(2, '0') + '/' + parts[2];
       }
+
       function isMungeliMatch(line) {
-        var t = String(line || '').toLowerCase().replace(/\s+/g, ' ').trim();
-        return /(?:मुंगेली|mungeli|eqaxsyh|eqaxsy|eqa\s*xsy|12\s+eqaxsy)/i.test(t);
+        return /(?:मुंगेली|मुन्गेली|mungeli|mugeli|mungely|eqaxsyh|eqaxsy|eqa\s*xsy|eq\s*axsy|12\s+eqaxsy|eqax|मुं\.\s*गे)/i.test(String(line || '').toLowerCase());
       }
+
       function isOtherDistrictMatch(line) {
-        var t = String(line || '').toLowerCase().replace(/\s+/g, ' ').trim();
-        return /(रायपुर|बिलासपुर|दुर्ग|राजनांदगांव|कोरबा|जांजगीर|रायगढ़|सक्ती|सारंगढ़|कबीरधाम|बेमेतरा|महासमुंद|धमतरी|बालोद|कांकेर|कोंडागांव|बस्तर|दंतेवाड़ा|सुकमा|बीजापुर|नारायणपुर|गरियाबंद|बलौदाबाजार|सूरजपुर|सरगुजा|कोरिया|जशपुर|बलरामपुर|गौरेला|पेण्ड्रा|मरवाही|खैरागढ़|छुईखदान|मोहला|मानपुर|raipur|bilaspur|durg|korba|raigarh)/i.test(t);
+        return /(कोरबा|korba|रायपुर|बिलासपुर|दुर्ग|राजनांदगांव|जांजगीर|रायगढ़|सक्ती|सारंगढ़|कबीरधाम|बेमेतरा|महासमुंद|धमतरी|बालोद|कांकेर|कोंडागांव|बस्तर|दंतेवाड़ा|सुकमा|बीजापुर|नारायणपुर|गरियाबंद|बलौदाबाजार|सूरजपुर|सरगुजा|कोरिया|जशपुर|बलरामपुर|गौरेला|पेण्ड्रा|मरवाही|खैरागढ़|छुईखदान|मोहला|मानपुर|raipur|bilaspur|durg|raigarh)/i.test(String(line || '').toLowerCase());
       }
-      function isBeforeNov15(dk) {
-        var m = dk.match(/^(\d{2})\/(\d{2})\/(20\d{2})$/);
-        return m ? (Number(m[3]) === 2026 && Number(m[2]) === 11 && Number(m[1]) < 15) : false;
-      }
-      function clusterLinesByY(items) {
+
+      // Tight Y-axis clustering (<= 4.5px) so Row 11 (Korba) never merges with Row 12 (Mungeli)
+      function clusterLinesByY(items, yTol) {
+        var tol = (typeof yTol === 'number') ? yTol : 4.5;
         var raw = [];
         (items || []).forEach(function (it) {
           var s = String(it.str || '').trim();
-          if (!s || !it.transform) return;
-          raw.push({ x: Number(it.transform[4] || 0), y: Number(it.transform[5] || 0), s: s });
+          if (s && it.transform) raw.push({ x: Number(it.transform[4] || 0), y: Number(it.transform[5] || 0), s: s });
         });
         raw.sort(function (a, b) { return (b.y - a.y) || (a.x - b.x); });
         var lines = [];
         raw.forEach(function (pt) {
           var target = null;
           for (var i = lines.length - 1; i >= 0; i--) {
-            if (Math.abs(lines[i].y - pt.y) <= 6.5) { target = lines[i]; break; }
+            if (Math.abs(lines[i].y - pt.y) <= tol) { target = lines[i]; break; }
           }
           if (!target) { target = { y: pt.y, objs: [] }; lines.push(target); }
           target.objs.push({ x: pt.x, s: pt.s });
@@ -1544,58 +1450,81 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         });
         return lines;
       }
-      function extractMatrixTokensResilient(items, cardKey, mul) {
-        var monthNum = cardKey === 'NOV26' ? '11' : cardKey === 'DEC26' ? '12' : cardKey === 'JAN27' ? '01' : '';
-        var yearStr = cardKey === 'JAN27' ? '2027' : '2026';
-        if (!monthNum) return null;
-        var lines = clusterLinesByY(items);
-        if (!lines.length) return null;
-        var monthRegex = cardKey === 'NOV26' ? /(november|नवंबर|nov)/i : cardKey === 'DEC26' ? /(december|दिसंबर|dec)/i : /(january|जनवरी|jan)/i;
-        var dayCols = [];
-        lines.forEach(function (ln) {
-          var dayObjs = ln.objs.filter(function (o) { return /^([1-9]|[12][0-9]|3[01])$/.test(o.s); });
-          if (dayObjs.length >= 4 && (lines.some(function (other) { return Math.abs(other.y - ln.y) <= 45 && monthRegex.test(other.text); }) || dayObjs.length >= 10)) {
-            dayObjs.forEach(function (o) { dayCols.push({ day: Number(o.s), x: o.x }); });
-          }
-        });
-        if (dayCols.length < 4) return null;
+
+      function buildColumnBoundaries(dayCols) {
         var sorted = dayCols.slice().sort(function (a, b) { return a.x - b.x; });
         var dedup = [];
         sorted.forEach(function (c) {
           var prev = dedup[dedup.length - 1];
           if (!prev || Math.abs(prev.x - c.x) > 10) dedup.push(c);
         });
-        var boundaries = dedup.map(function (col, idx) {
+        return dedup.map(function (col, idx) {
           return {
-            day: col.day, x: col.x,
+            day: col.day,
+            x: col.x,
             left: idx === 0 ? col.x - 28 : (dedup[idx - 1].x + col.x) / 2,
             right: idx === dedup.length - 1 ? col.x + 28 : (col.x + dedup[idx + 1].x) / 2
           };
         });
-        var mungeliLines = lines.filter(function (ln) { return isMungeliMatch(ln.text); });
+      }
+
+      function extractMatrixTokensResilient(items, cardKey, mul) {
+        var monthNum = cardKey === 'NOV26' ? '11' : cardKey === 'DEC26' ? '12' : cardKey === 'JAN27' ? '01' : cardKey === 'FEB27' ? '02' : '';
+        var yearStr = (cardKey === 'JAN27' || cardKey === 'FEB27') ? '2027' : '2026';
+        if (!monthNum) return null;
+        var headerLines = clusterLinesByY(items, 9.5);
+        var dataLines = clusterLinesByY(items, 4.5);
+        if (!headerLines.length || !dataLines.length) return null;
+        var dayCols = [];
+        headerLines.forEach(function (ln) {
+          var dayObjs = [];
+          ln.objs.forEach(function (o) {
+            var s = String(o.s || '').trim();
+            var mDate = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.]((?:20)?\d{2})$/);
+            if (mDate) {
+              var dNum = Number(mDate[1]);
+              if (dNum >= 1 && dNum <= 31) dayObjs.push({ day: dNum, x: o.x });
+              return;
+            }
+            var mDay = s.match(/^0?([1-9]|[12][0-9]|3[01])(?:\s*(?:november|nov|december|dec|january|jan|february|feb|नवंबर|दिसंबर|जनवरी|फरवरी))?$/i);
+            if (mDay) dayObjs.push({ day: Number(mDay[1]), x: o.x });
+          });
+          if (dayObjs.length >= 2) dayObjs.forEach(function (d) { dayCols.push(d); });
+        });
+        var boundaries = buildColumnBoundaries(dayCols);
+        if (boundaries.length < 2) return null;
+        var mungeliLines = dataLines.filter(function (ln) {
+          return isMungeliMatch(ln.text) && !isOtherDistrictMatch(ln.text);
+        });
         if (!mungeliLines.length) {
-          var numberedRows = lines.filter(function (ln) {
-            return /^([1-9]|[12][0-9]|3[0-5])$/.test((ln.objs[0] && ln.objs[0].s) || '') &&
+          var numberedRows = dataLines.filter(function (ln) {
+            return /^0?([1-9]|[12][0-9]|3[0-5])$/.test((ln.objs[0] && ln.objs[0].s) || '') &&
+              !isOtherDistrictMatch(ln.text) &&
               ln.objs.filter(function (o) { return /^[\d,]+(?:\.\d+)?$/.test(o.s.replace(/,/g, '')); }).length >= 8;
           });
           if (numberedRows.length >= 25) {
-            var row12 = numberedRows.find(function (ln) { return ((ln.objs[0] && ln.objs[0].s) || '') === '12'; });
+            var row12 = numberedRows.find(function (ln) { return Number((ln.objs[0] && ln.objs[0].s) || 0) === 12; });
             if (row12) mungeliLines = [row12];
           }
         }
         if (!mungeliLines.length) return null;
         var extracted = {};
+        var day1LeftX = boundaries[0].left;
         mungeliLines.forEach(function (ln) {
-          var numObjs = ln.objs.filter(function (o) { return /^[\d,]+(?:\.\d+)?$/.test(o.s.replace(/,/g, '')); });
+          var numObjs = ln.objs.filter(function (o) {
+            var clean = o.s.replace(/,/g, '');
+            if (!/^[\d]+(?:\.\d+)?$/.test(clean)) return false;
+            var nVal = toNum(clean);
+            // Strictly exclude "प्रतिदिन खरीदी लिमिट" column left of Day 1 and limit constants 19761 / 12383
+            if (o.x < day1LeftX) return false;
+            if (Math.abs(nVal - 19761) < 0.01 || Math.abs(nVal - 12383) < 0.01) return false;
+            return true;
+          });
           boundaries.forEach(function (b) {
             if (cardKey === 'NOV26' && b.day < 15) return;
+            // Strict in-band matching ONLY (no 26px adjacent-column fallback so blank dates stay blank)
             var inBand = numObjs.filter(function (no) { return no.x >= b.left && no.x < b.right; });
             var best = inBand[0];
-            if (!best) {
-              var bestDist = 9999;
-              numObjs.forEach(function (no) { var d = Math.abs(no.x - b.x); if (d < bestDist) { bestDist = d; best = no; } });
-              if (bestDist > 26) best = null;
-            }
             if (!best) return;
             var val = toNum(best.s) * mul;
             if (val > 0) extracted[String(b.day).padStart(2, '0') + '/' + monthNum + '/' + yearStr] = val;
@@ -1603,372 +1532,643 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         });
         return Object.keys(extracted).length ? extracted : null;
       }
-      async function applyCardFiles(cardKey, files, replaceExisting) {
-        if (replaceExisting) { revokeCardUrls(cardKey); cardFiles[cardKey] = []; }
-        var st = loadState();
-        if (replaceExisting) st[cardKey] = {};
-        var mul = (byId('tonMulToggle') && byId('tonMulToggle').checked) ? 10 : 1;
-        for (var i = 0; i < files.length; i++) {
-          var f = files[i], lower = f.name.toLowerCase(), buf = null, url = '';
-          if (lower.endsWith('.pdf')) {
-            buf = await f.arrayBuffer();
-            url = URL.createObjectURL(new Blob([buf.slice(0)], { type: 'application/pdf' }));
+
+      async function ocrPdfPageFallback(page, cardKey, mul, st) {
+        if (!window.Tesseract || typeof window.Tesseract.recognize !== 'function') return 0;
+        try {
+          var vp = page.getViewport({ scale: 1.6 });
+          var canvas = document.createElement('canvas');
+          canvas.width = vp.width;
+          canvas.height = vp.height;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+          var res = await window.Tesseract.recognize(canvas, 'hin+eng');
+          var text = (res && res.data && res.data.text) || '';
+          var added = 0;
+          var curDist = '';
+          text.split(/\r?\n/).forEach(function (line) {
+            if (isMungeliMatch(line)) curDist = 'MUNGELI';
+            else if (isOtherDistrictMatch(line)) curDist = 'OTHER';
+            var dm = line.match(/(\d{1,2}[\/\-\.]\d{1,2}[\/\-\.](?:20)?\d{2})/);
+            if (!dm) return;
+            var dk = parseDateKey(dm[1]);
+            if (!dk) return;
+            var nums = [];
+            var mAll = line.slice(dm.index + dm[0].length).matchAll(/[\d,]+(?:\.\d+)?/g);
+            for (var m of mAll) nums.push(toNum(m[0]));
+            if (!nums.length) return;
+            if (cardKey === 'BUY26') {
+              if (nums.length >= 5) { st.BUY26[dk] = { f: Math.round(nums[0]), p: nums[4] }; added++; }
+              else if (nums.length >= 2) { st.BUY26[dk] = { f: Math.round(nums[0]), p: nums[nums.length - 1] }; added++; }
+            } else if ((isMungeliMatch(line) || curDist === 'MUNGELI') && !isOtherDistrictMatch(line)) {
+              var val = nums[nums.length - 1] * mul;
+              if (val > 0) { st[cardKey][mapDateTo2627(dk, cardKey)] = val; added++; }
+            }
+          });
+          return added;
+        } catch (e) { return 0; }
+      }
+
+      /* Card UI & Upload */
+      function renderCardUI(cardKey) {
+        try {
+          var badge = byId('badge-' + cardKey);
+          var box = byId('files-' + cardKey);
+          var list = cardFiles[cardKey] || [];
+          if (badge) badge.textContent = Math.min(list.length, 12) + '/12';
+          if (box) {
+            box.innerHTML = list.map(function (f) {
+              return '<div class="file-item"><input type="checkbox" ' + (f.checked ? 'checked' : '') + ' /> <span>' + f.name + '</span></div>';
+            }).join('');
           }
-          cardFiles[cardKey].push({ name: f.name, checked: true, url: url, buf: buf });
-          if (lower.endsWith('.pdf') && window.pdfjsLib && buf) {
-            try {
-              var pdf = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
-              var currentDistrict = '';
-              for (var p = 1; p <= pdf.numPages; p++) {
-                var page = await pdf.getPage(p), tc = await page.getTextContent();
-                if (cardKey !== 'BUY26') {
-                  var matrixMap = extractMatrixTokensResilient(tc.items, cardKey, mul);
-                  if (matrixMap) { Object.assign(st[cardKey], matrixMap); continue; }
-                }
-                clusterLinesByY(tc.items).forEach(function (ln) {
-                  var line = ln.text;
-                  if (isMungeliMatch(line)) currentDistrict = 'MUNGELI';
-                  else if (isOtherDistrictMatch(line)) currentDistrict = 'OTHER';
-                  var dm = line.match(/(\d{1,2}[\/\-]\d{1,2}[\/\-](?:20)?\d{2})/);
-                  if (!dm) return;
-                  var dk = parseDateKey(dm[1].replace(/(\d{1,2}[\/\-]\d{1,2}[\/\-])(\d{2})$/, '$120$2'));
-                  if (!dk) return;
-                  if (cardKey === 'NOV26' && (dk.indexOf('/12/') !== -1 || dk.indexOf('03/12') === 0 || isBeforeNov15(dk))) return;
-                  if (cardKey !== 'BUY26' && !isMungeliMatch(line) && currentDistrict !== 'MUNGELI') return;
-                  var tail = line.slice(dm.index + dm[0].length);
-                  var nums = [];
-                  for (var m of tail.matchAll(/[\d,]+(?:\.\d+)?/g)) nums.push(toNum(m[0]));
-                  if (!nums.length) return;
-                  if (cardKey === 'BUY26') {
-                    var cleanNums = Array.from(tail.matchAll(/\d[\d,]*(?:\.\d+)?/g))
-                      .map(function (m) { return m[0]; })
-                      .filter(function (tok) { return !/[\/-]/.test(tok); })
-                      .map(toNum);
-                    if (cleanNums.length >= 5) {
-                      if (cleanNums[0] > 0 && cleanNums[4] > 0) st.BUY26[dk] = { f: Math.round(cleanNums[0]), p: cleanNums[4] };
-                    } else if (nums.length >= 2 && nums[0] > 0 && nums[nums.length - 1] > 0) {
-                      st.BUY26[dk] = { f: Math.round(nums[0]), p: nums[nums.length - 1] };
+        } catch (e) {}
+      }
+
+      async function onCardUpload(input, cardKey) {
+        try {
+          var files = Array.from((input && input.files) || []);
+          if (!files.length) return;
+          var st = loadState();
+          var mul = (byId('tonMulToggle') && byId('tonMulToggle').checked) ? 10 : 1;
+          if (cardKey !== 'BUY26') { cardFiles[cardKey] = []; st[cardKey] = {}; }
+
+          for (var i = 0; i < files.length; i++) {
+            var f = files[i];
+            var lower = f.name.toLowerCase();
+            var buf = null;
+            var url = '';
+            if (lower.endsWith('.pdf')) {
+              try {
+                buf = await f.arrayBuffer();
+                url = URL.createObjectURL(new Blob([buf.slice(0)], { type: 'application/pdf' }));
+              } catch (e) {}
+            }
+            cardFiles[cardKey].push({ name: f.name, checked: true, url: url, buf: buf });
+
+            if (lower.endsWith('.pdf') && window.pdfjsLib && buf) {
+              try {
+                var pdf = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+                var curDist = '';
+                var totalChars = 0;
+                for (var p = 1; p <= pdf.numPages; p++) {
+                  var page = await pdf.getPage(p);
+                  var tc = await page.getTextContent();
+                  totalChars += (tc.items || []).reduce(function (acc, it) { return acc + String(it.str || '').trim().length; }, 0);
+                  if (cardKey !== 'BUY26') {
+                    var mMap = extractMatrixTokensResilient(tc.items, cardKey, mul);
+                    if (mMap) { Object.assign(st[cardKey], mMap); continue; }
+                  }
+                  clusterLinesByY(tc.items, 4.5).forEach(function (ln) {
+                    var line = ln.text;
+                    if (isMungeliMatch(line)) curDist = 'MUNGELI';
+                    else if (isOtherDistrictMatch(line)) curDist = 'OTHER';
+                    var dm = line.match(/(\d{1,2}[\/\-\.]\d{1,2}[\/\-\.](?:20)?\d{2})/);
+                    if (!dm) return;
+                    var dk = parseDateKey(dm[1]);
+                    if (!dk) return;
+                    var nums = [];
+                    var mAll = line.slice(dm.index + dm[0].length).matchAll(/[\d,]+(?:\.\d+)?/g);
+                    for (var m of mAll) nums.push(toNum(m[0]));
+                    if (!nums.length) return;
+                    if (cardKey === 'BUY26') {
+                      if (nums.length >= 5) st.BUY26[dk] = { f: Math.round(nums[0]), p: nums[4] };
+                      else if (nums.length >= 2) st.BUY26[dk] = { f: Math.round(nums[0]), p: nums[nums.length - 1] };
+                    } else if ((isMungeliMatch(line) || curDist === 'MUNGELI') && !isOtherDistrictMatch(line)) {
+                      var targetDk = mapDateTo2627(dk, cardKey);
+                      var val = nums[nums.length - 1] * mul;
+                      if (val > 0) st[cardKey][targetDk] = val;
                     }
+                  });
+                }
+                if (totalChars < 25) {
+                  var firstPage = await pdf.getPage(1);
+                  await ocrPdfPageFallback(firstPage, cardKey, mul, st);
+                }
+              } catch (e) {}
+            } else if ((lower.endsWith('.xlsx') || lower.endsWith('.xls') || lower.endsWith('.csv')) && window.XLSX) {
+              try {
+                var wb = window.XLSX.read(await f.arrayBuffer(), { type: 'array' });
+                var rows = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+                rows.forEach(function (r) {
+                  if (!Array.isArray(r) || !r.length) return;
+                  var line = r.join(' ');
+                  var dm = line.match(/(\d{1,2}[\/\-\.]\d{1,2}[\/\-\.](?:20)?\d{2})/);
+                  if (!dm) return;
+                  var dk = parseDateKey(dm[1]);
+                  if (!dk) return;
+                  if (cardKey === 'BUY26' && r.length >= 3) {
+                    var ns = r.map(toNum).filter(function (n) { return n > 0; });
+                    if (ns.length >= 2) st.BUY26[dk] = { f: Math.round(ns[0]), p: ns[ns.length - 1] };
                   } else {
-                    var val = nums[nums.length - 1] * mul;
-                    var targetDk = mapDateTo2627(dk, cardKey);
-                    if (cardKey === 'NOV26' && isBeforeNov15(targetDk)) return;
-                    if (val > 0) st[cardKey][targetDk] = val;
-                    else delete st[cardKey][targetDk];
+                    if (isOtherDistrictMatch(line) && !isMungeliMatch(line)) return;
+                    var nums = r.map(toNum).filter(function (n) { return n > 0; });
+                    if (nums.length) st[cardKey][mapDateTo2627(dk, cardKey)] = nums[nums.length - 1] * mul;
                   }
                 });
-              }
-            } catch (e) {}
-          } else if ((lower.endsWith('.xlsx') || lower.endsWith('.xls') || lower.endsWith('.csv')) && window.XLSX) {
+              } catch (e) {}
+            }
+          }
+          saveState(st);
+          renderCardUI(cardKey);
+          renderReport();
+          var cnt = Object.keys(st[cardKey] || {}).length;
+          setStatus('🔒 केवल मुंगेली (Row 12) | ✅ [' + cardKey + '] से ' + cnt + ' दिनांकवार प्रविष्टियाँ अपडेट हुईं (ब्लैंक दिनांक सुरक्षित)।', false);
+          if (input) input.value = '';
+        } catch (e) { setStatus('⚠️ फ़ाइल अपलोड त्रुटि।', true); }
+      }
+
+      function toggleCardChecks(k, c) {
+        (cardFiles[k] || []).forEach(function (f) { f.checked = c; });
+        renderCardUI(k);
+      }
+
+      function clearCardFiles(k) {
+        cardFiles[k] = [];
+        var st = loadState();
+        st[k] = {};
+        saveState(st);
+        renderCardUI(k);
+        renderReport();
+        setStatus('🗑️ [' + k + '] साफ़ हो गया।', false);
+      }
+
+      function resetCardData(k) {
+        var st = loadState();
+        st[k] = {};
+        cardFiles[k] = [];
+        saveState(st);
+        renderCardUI(k);
+        renderReport();
+        setStatus('🔄 [' + k + '] रीसेट हो गया।', false);
+      }
+
+      function resetAllCards() {
+        saveState(defaultState());
+        cardFiles = { BUY26: [], NOV26: [], DEC26: [], JAN27: [], FEB27: [] };
+        CARDS.forEach(renderCardUI);
+        renderReport();
+        setStatus('🔄 सभी कार्ड रीसेट हो गए (2025-26 स्थायी लॉक सुरक्षित)।', false);
+      }
+
+      /* PDF.js Canvas Preview Modal */
+      async function renderPreviewPage(num) {
+        if (!previewDoc || previewRendering) return;
+        previewRendering = true;
+        try {
+          previewPageNum = Math.max(1, Math.min(num, previewTotalPages));
+          var page = await previewDoc.getPage(previewPageNum);
+          var vp = page.getViewport({ scale: previewScale });
+          var canvas = byId('previewCanvas');
+          canvas.width = vp.width;
+          canvas.height = vp.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+          if (byId('previewPageInfo')) byId('previewPageInfo').textContent = previewPageNum + ' / ' + previewTotalPages;
+        } catch (e) {}
+        finally { previewRendering = false; }
+      }
+
+      function prevPreviewPage() { if (previewDoc && previewPageNum > 1) renderPreviewPage(previewPageNum - 1); }
+      function nextPreviewPage() { if (previewDoc && previewPageNum < previewTotalPages) renderPreviewPage(previewPageNum + 1); }
+      function setPreviewScale(s) { previewScale = s; if (previewDoc) renderPreviewPage(previewPageNum); }
+
+      async function openCardPreview(cardKey) {
+        try {
+          var list = cardFiles[cardKey] || [];
+          var item = null;
+          for (var i = list.length - 1; i >= 0; i--) {
+            if (list[i] && (list[i].url || list[i].buf)) { item = list[i]; break; }
+          }
+          if (!item) { setStatus('ℹ️ [' + cardKey + '] में अपलोड की गई PDF नहीं है। पहले PDF चुनें।', true); return; }
+          byId('previewTitle').textContent = '📄 PDF प्रीव्यू (' + cardKey + '): ' + item.name;
+          byId('previewOpenTab').href = item.url || '#';
+          byId('previewFrame').style.display = 'none';
+          byId('previewCanvasWrap').style.display = 'block';
+          byId('previewModal').classList.add('open');
+          previewDoc = null; previewPageNum = 1; previewTotalPages = 1;
+          if (window.pdfjsLib && item.buf) {
             try {
-              var wb = window.XLSX.read(await f.arrayBuffer(), { type: 'array' });
-              var rows = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
-              rows.forEach(function (r) {
-                if (!Array.isArray(r) || !r.length) return;
-                var line = r.join(' ');
-                if (cardKey !== 'BUY26' && isOtherDistrictMatch(line) && !isMungeliMatch(line)) return;
-                var dm = line.match(/(\d{1,2}[\/\-]\d{1,2}[\/\-](?:20)?\d{2})/);
-                if (!dm) return;
-                var dk = parseDateKey(dm[1].replace(/(\d{1,2}[\/\-]\d{1,2}[\/\-])(\d{2})$/, '$120$2'));
-                if (!dk) return;
-                if (cardKey === 'NOV26' && (dk.indexOf('/12/') !== -1 || dk.indexOf('03/12') === 0 || isBeforeNov15(dk))) return;
-                if (cardKey === 'BUY26' && r.length >= 6) {
-                  var fVal = Math.round(toNum(r[2])), pVal = toNum(r[6]);
-                  if (fVal > 0 && pVal > 0) st.BUY26[dk] = { f: fVal, p: pVal };
-                } else {
-                  var nums = r.map(toNum).filter(function (n) { return n > 0; });
-                  if (!nums.length) return;
-                  var val = nums[nums.length - 1] * mul;
-                  var targetDk = mapDateTo2627(dk, cardKey);
-                  if (val > 0) st[cardKey][targetDk] = val;
-                }
-              });
+              previewDoc = await window.pdfjsLib.getDocument({ data: item.buf.slice(0) }).promise;
+              previewTotalPages = previewDoc.numPages || 1;
+              byId('previewStatus').textContent = 'Canvas प्रीव्यू (' + previewTotalPages + ' पृष्ठ)';
+              await renderPreviewPage(1);
+              return;
             } catch (e) {}
           }
-        }
-        if (cardKey === 'NOV26') purgeNovDecKeys(st.NOV26);
-        saveState(st); renderCardUI(cardKey); renderReport();
-        setStatus('✅ [' + cardKey + '] से ' + Object.keys(st[cardKey] || {}).length + ' वास्तविक प्रविष्टियाँ अपडेट हुईं।', false);
+          if (item.url) {
+            byId('previewCanvasWrap').style.display = 'none';
+            byId('previewFrame').style.display = 'block';
+            byId('previewFrame').src = item.url;
+          }
+        } catch (e) { setStatus('⚠️ प्रीव्यू खोलने में त्रुटि।', true); }
       }
-      function onCardUpload(input, cardKey) {
-        var files = Array.from(input.files || []);
-        if (!files.length) return;
-        if (cardKey === 'NOV26') { applyCardFiles(cardKey, [files[0]], true); input.value = ''; return; }
-        if (cardFiles[cardKey].length > 0) {
-          pendingReplace = { input: input, cardKey: cardKey, files: files };
-          byId('replaceMsg').textContent = cardKey + ' में पहले से फ़ाइल मौजूद है। क्या ओवरराइट करना चाहते हैं?';
-          byId('replaceModal').classList.add('open');
-          return;
-        }
-        applyCardFiles(cardKey, files, true); input.value = '';
-      }
-      function closeReplaceModal(ok) {
-        byId('replaceModal').classList.remove('open');
-        var job = pendingReplace; pendingReplace = null;
-        if (job) { if (ok) applyCardFiles(job.cardKey, job.files, true); job.input.value = ''; }
-      }
-      function toggleCardChecks(cardKey, checked) { (cardFiles[cardKey] || []).forEach(function (x) { x.checked = checked; }); renderCardUI(cardKey); }
-      function clearCardFiles(cardKey) { revokeCardUrls(cardKey); cardFiles[cardKey] = []; var st = loadState(); st[cardKey] = {}; saveState(st); renderCardUI(cardKey); renderReport(); }
-      function resetCardData(cardKey) { clearCardFiles(cardKey); }
-      function resetAllCards() { CARDS.forEach(function (k) { revokeCardUrls(k); cardFiles[k] = []; }); saveState(defaultState()); CARDS.forEach(renderCardUI); renderReport(); }
 
-      async function renderPreviewPage(num) {
-        if (!previewDoc) return;
-        previewPageNum = Math.max(1, Math.min(num, previewTotalPages));
-        var page = await previewDoc.getPage(previewPageNum), viewport = page.getViewport({ scale: previewScale });
-        var canvas = byId('previewCanvas');
-        canvas.width = viewport.width; canvas.height = viewport.height;
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise;
-        byId('previewPageInfo').textContent = previewPageNum + ' / ' + previewTotalPages;
+      function closePreviewModal() {
+        if (byId('previewModal')) byId('previewModal').classList.remove('open');
+        if (byId('previewFrame')) byId('previewFrame').src = '';
+        previewDoc = null;
       }
-      function prevPreviewPage() { renderPreviewPage(previewPageNum - 1); }
-      function nextPreviewPage() { renderPreviewPage(previewPageNum + 1); }
-      function setPreviewScale(s) { previewScale = s; renderPreviewPage(previewPageNum); }
-      async function openCardPreview(cardKey) {
-        var list = cardFiles[cardKey] || [], item = list[list.length - 1];
-        if (!item || !item.buf || !window.pdfjsLib) { setStatus('ℹ️ [' + cardKey + '] में कोई PDF प्रीव्यू उपलब्ध नहीं है।', true); return; }
-        byId('previewTitle').textContent = 'PDF प्रीव्यू (' + cardKey + '): ' + item.name;
-        byId('previewOpenTab').href = item.url || '#';
-        byId('previewFrame').style.display = 'none';
-        byId('previewCanvasWrap').style.display = 'block';
-        byId('previewModal').classList.add('open');
-        previewDoc = await window.pdfjsLib.getDocument({ data: item.buf.slice(0) }).promise;
-        previewTotalPages = previewDoc.numPages || 1;
-        await renderPreviewPage(1);
-      }
-      function closePreviewModal() { byId('previewModal').classList.remove('open'); previewDoc = null; }
+
+      /* Report Rendering (respects Month Filter Checkboxes) */
+      function getUnitFactor() { return (byId('tonMulToggle') && byId('tonMulToggle').checked) ? 1 : 0.1; }
 
       function getTokenFor2627(st, mKey, dk26) {
-        var map = mKey === 'NOV' ? st.NOV26 : mKey === 'DEC' ? st.DEC26 : mKey === 'JAN' ? st.JAN27 : {};
+        var map = mKey === 'NOV' ? st.NOV26 : mKey === 'DEC' ? st.DEC26 : mKey === 'JAN' ? st.JAN27 : mKey === 'FEB' ? st.FEB27 : {};
         var val = map ? map[dk26] : undefined;
-        return (val && Number(val) > 0) ? Number(val) : '';
-      }
-      function computeMonthlySummary(st) {
-        var monthNames = { NOV: 'नवंबर', DEC: 'दिसंबर', JAN: 'जनवरी', FEB: 'फरवरी' };
-        var rows = [], grandTok = 0, grandFar = 0, grandPad = 0, grandMahayog = 0;
-        ['NOV', 'DEC', 'JAN', 'FEB'].forEach(function (mKey) {
-          var rows25 = LOCKED_25_26[mKey] || [], sumTok = 0, sumFar = 0, sumPad = 0, lastMahayog = 0;
-          rows25.forEach(function (r25) {
-            var d25 = r25[0], parts = d25.split('/');
-            var dk26 = parts.length === 3 ? parts[0] + '/' + parts[1] + '/' + (mKey === 'JAN' || mKey === 'FEB' ? '2027' : '2026') : d25;
-            var tok26 = getTokenFor2627(st, mKey, dk26), buy26 = st.BUY26 ? st.BUY26[dk26] : null;
-            var far26 = (buy26 && buy26.f > 0) ? Number(buy26.f) : 0, pad26 = (buy26 && buy26.p > 0) ? Number(buy26.p) : 0;
-            if (tok26 !== '') sumTok += Number(tok26); sumFar += far26;
-            if (pad26 > 0) { sumPad += pad26; grandMahayog = Number((grandMahayog + pad26).toFixed(2)); lastMahayog = grandMahayog; }
-          });
-          grandTok += sumTok; grandFar += sumFar; grandPad += sumPad;
-          rows.push({ mKey: mKey, label: monthNames[mKey], tok: sumTok, far: sumFar, pad: sumPad, mahayog: lastMahayog });
-        });
-        return { rows: rows, grandTok: grandTok, grandFar: grandFar, grandPad: grandPad, grandMahayog: grandMahayog };
-      }
-      function renderMonthlySummary(st) {
-        var s = computeMonthlySummary(st);
-        var body = s.rows.map(function (r, i) {
-          return '<tr><td>' + (i + 1) + '</td><td><b>' + r.label + ' (2026-27)</b></td>' +
-            '<td class="num">' + (r.tok > 0 ? fmt(r.tok, 1) : '') + '</td><td class="num">' + (r.far > 0 ? fmt(r.far, 0) : '') +
-            '</td><td class="num">' + (r.pad > 0 ? fmt(r.pad, 2) : '') + '</td><td class="num"><b>' + (r.mahayog > 0 ? fmt(r.mahayog, 2) : '') + '</b></td></tr>';
-        }).join('');
-        body += '<tr class="grand-row"><td colspan="2">कुल योग / महा योग (KMS 2026-27)</td>' +
-          '<td class="num">' + (s.grandTok > 0 ? fmt(s.grandTok, 1) : '') + '</td><td class="num">' + (s.grandFar > 0 ? fmt(s.grandFar, 0) : '') +
-          '</td><td class="num">' + (s.grandPad > 0 ? fmt(s.grandPad, 2) : '') + '</td><td class="num">' + (s.grandMahayog > 0 ? fmt(s.grandMahayog, 2) : '') + '</td></tr>';
-        byId('monthlySummaryTableWrap').innerHTML =
-          '<table class="sum-table"><thead><tr><th>क्र.</th><th>माह</th><th>टोकन जारी (क्विंटल)</th><th>किसान संख्या</th><th>धान खरीदी (क्विंटल)</th><th>महा योग</th></tr></thead><tbody>' + body + '</tbody></table>';
-      }
-      function renderReport() {
-        var st = loadState(), container = byId('reportContainer');
-        container.innerHTML = '';
-        var cum25 = 0, cum26 = 0, monthNames = { NOV: 'नवंबर माह', DEC: 'दिसंबर माह', JAN: 'जनवरी माह', FEB: 'फरवरी माह' };
-        ['NOV', 'DEC', 'JAN', 'FEB'].forEach(function (mKey) {
-          var rows25 = LOCKED_25_26[mKey] || [], sumT25 = 0, sumF25 = 0, sumP25 = 0, sumT26 = 0, sumF26 = 0, sumP26 = 0, tbody = '';
-          rows25.forEach(function (r25, i) {
-            var d25 = r25[0], t25 = r25[1], f25 = r25[2], p25 = r25[3];
-            cum25 += p25; sumT25 += t25; sumF25 += f25; sumP25 += p25;
-            var parts = d25.split('/'), dk26 = parts.length === 3 ? parts[0] + '/' + parts[1] + '/' + (mKey === 'JAN' || mKey === 'FEB' ? '2027' : '2026') : d25;
-            var tok26 = getTokenFor2627(st, mKey, dk26), buy26 = st.BUY26 ? st.BUY26[dk26] : null;
-            var far26 = (buy26 && buy26.f > 0) ? buy26.f : '', pad26 = (buy26 && buy26.p > 0) ? buy26.p : '';
-            if (tok26 !== '') sumT26 += Number(tok26); if (far26 !== '') sumF26 += Number(far26);
-            if (pad26 !== '') { sumP26 += Number(pad26); cum26 = Number((cum26 + Number(pad26)).toFixed(2)); }
-            tbody += '<tr><td>' + (i + 1) + '</td><td>' + (i === 0 && mKey === 'NOV' ? '105' : '') + '</td><td>' + d25 + '</td>' +
-              '<td>' + (i === 0 && mKey === 'NOV' ? '6,745' : '') + '</td><td class="num">' + fmt(t25, 1) + '</td><td class="num">' + fmt(f25, 0) + '</td>' +
-              '<td class="num">' + fmt(p25, 0) + '</td><td class="num"><b>' + fmt(cum25, 0) + '</b></td><td class="sep-col"></td>' +
-              '<td>' + (i === 0 && mKey === 'NOV' ? '113' : '') + '</td><td>' + dk26 + '</td><td class="num">' + (tok26 === '' ? '' : fmt(tok26, 1)) + '</td>' +
-              '<td class="num">' + (far26 === '' ? '' : fmt(far26, 0)) + '</td><td class="num">' + (pad26 === '' ? '' : fmt(pad26, 2)) + '</td>' +
-              '<td class="num"><b>' + (pad26 === '' && cum26 === 0 ? '' : fmt(cum26, 2)) + '</b></td></tr>';
-          });
-          tbody += '<tr class="total-row"><td colspan="4">कुल योग (2025-26)</td><td class="num">' + fmt(sumT25, 1) + '</td><td class="num">' + fmt(sumF25, 0) + '</td>' +
-            '<td class="num">' + fmt(sumP25, 0) + '</td><td class="num">' + fmt(cum25, 0) + '</td><td class="sep-col"></td><td colspan="2">कुल योग (2026-27)</td>' +
-            '<td class="num">' + (sumT26 > 0 ? fmt(sumT26, 1) : '') + '</td><td class="num">' + (sumF26 > 0 ? fmt(sumF26, 0) : '') + '</td>' +
-            '<td class="num">' + (sumP26 > 0 ? fmt(sumP26, 2) : '') + '</td><td class="num">' + (cum26 > 0 ? fmt(cum26, 2) : '') + '</td></tr>';
-          var div = document.createElement('div'); div.className = 'month-block';
-          div.innerHTML = '<div class="block-title"><span>धान खरीदी व टोकन तुलनात्मक</span><span>(' + monthNames[mKey] + ')</span></div>' +
-            '<table class="comp-table"><thead><tr><th class="hdr-blue" rowspan="2">क्र.</th><th class="hdr-blue" rowspan="2">केन्द्र</th><th class="hdr-blue" rowspan="2">दिनांक</th>' +
-            '<th class="hdr-blue" colspan="5">धान खरीदी 2025-26 (लॉक)</th><th class="sep-col"></th><th class="hdr-green" colspan="6">KMS - 2026-27 (मुंगेली)</th></tr>' +
-            '<tr><th class="sub-blue">दैनिक Limit</th><th class="sub-blue">जारी टोकन</th><th class="sub-blue">किसान</th><th class="sub-blue">धान खरीदी</th><th class="sub-blue">महा योग</th>' +
-            '<th class="sep-col"></th><th class="sub-green">केन्द्र</th><th class="sub-green">दिनांक</th><th class="sub-green">टोकन जारी (क्विंटल)</th>' +
-            '<th class="sub-green">किसान</th><th class="sub-green">धान खरीदी (क्विंटल)</th><th class="sub-green">महा योग</th></tr></thead><tbody>' + tbody + '</tbody></table>';
-          container.appendChild(div);
-        });
-        renderMonthlySummary(st);
-        __pendingShareBlob = null; __cachePromise = null;
+        return (val && Number(val) > 0) ? Number(val) * getUnitFactor() : '';
       }
 
-      function drawCell(ctx, text, x, y, w, h, align, fontStr, color) {
-        ctx.save(); ctx.font = fontStr; ctx.fillStyle = color || '#000'; ctx.textBaseline = 'middle';
-        ctx.textAlign = align;
-        ctx.fillText(String(text), align === 'right' ? x + w - 6 : x + w / 2, y + h / 2);
+      function computeMonthlySummary(st) {
+        var sNames = { NOV: 'नवंबर', DEC: 'दिसंबर', JAN: 'जनवरी', FEB: 'फरवरी' };
+        var rows = [], gTok = 0, gFar = 0, gPad = 0, cum26 = 0;
+        getSelectedMonths().forEach(function (mKey) {
+          var sT26 = 0, sF26 = 0, sP26 = 0, lastC = 0;
+          (LOCKED_25_26[mKey] || []).forEach(function (r25) {
+            var p = r25[0].split('/');
+            var dk26 = p[0] + '/' + p[1] + '/' + (mKey === 'JAN' || mKey === 'FEB' ? '2027' : '2026');
+            var tok = getTokenFor2627(st, mKey, dk26);
+            var buy = st.BUY26 ? st.BUY26[dk26] : null;
+            if (tok !== '') sT26 += Number(tok);
+            if (buy && buy.f > 0) sF26 += Number(buy.f);
+            if (buy && buy.p > 0) { sP26 += Number(buy.p); cum26 += Number(buy.p); lastC = cum26; }
+          });
+          gTok += sT26; gFar += sF26; gPad += sP26;
+          rows.push({ mKey: mKey, label: sNames[mKey], tok: sT26, far: sF26, pad: sP26, mahayog: lastC });
+        });
+        return { rows: rows, grandTok: gTok, grandFar: gFar, grandPad: gPad, grandMahayog: cum26 };
+      }
+
+      function renderReport() {
+        try {
+          var st = loadState();
+          var container = byId('reportContainer');
+          var sumWrap = byId('monthlySummaryTableWrap');
+          if (!container || !sumWrap) return;
+          var unitLbl = !(byId('tonMulToggle') && !byId('tonMulToggle').checked) ? 'क्विंटल' : 'टन';
+          var mNames = { NOV: 'नवंबर माह', DEC: 'दिसंबर माह', JAN: 'जनवरी माह', FEB: 'फरवरी माह' };
+          var activeMonths = getSelectedMonths();
+          container.innerHTML = '';
+
+          if (!activeMonths.length) {
+            container.innerHTML = '<div style="padding:18px;text-align:center;color:#78350f;font-weight:700;background:#fef3c7;border-radius:8px;border:1px solid #fcd34d;">कृपया ऊपर माह चुनें (नवंबर, दिसंबर, जनवरी या फरवरी)</div>';
+            sumWrap.innerHTML = '<div style="padding:12px;text-align:center;color:#78350f;font-weight:700;">कोई माह चयनित नहीं है।</div>';
+            return;
+          }
+
+          var cum25 = 0, cum26 = 0;
+          activeMonths.forEach(function (mKey) {
+            var rows25 = LOCKED_25_26[mKey] || [];
+            var sT25 = 0, sF25 = 0, sP25 = 0, sT26 = 0, sF26 = 0, sP26 = 0, tbody = '';
+            rows25.forEach(function (r25, i) {
+              var d25 = r25[0], t25 = r25[1], f25 = r25[2], p25 = r25[3];
+              cum25 += p25; sT25 += t25; sF25 += f25; sP25 += p25;
+              var parts = d25.split('/');
+              var dk26 = parts[0] + '/' + parts[1] + '/' + (mKey === 'JAN' || mKey === 'FEB' ? '2027' : '2026');
+              var tok26 = getTokenFor2627(st, mKey, dk26);
+              var buy26 = st.BUY26 ? st.BUY26[dk26] : null;
+              var far26 = (buy26 && buy26.f > 0) ? buy26.f : '';
+              var pad26 = (buy26 && buy26.p > 0) ? buy26.p : '';
+              if (tok26 !== '') sT26 += Number(tok26);
+              if (far26 !== '') sF26 += Number(far26);
+              if (pad26 !== '') { sP26 += Number(pad26); cum26 += Number(pad26); }
+              tbody += '<tr><td>' + (i + 1) + '</td><td>' + (i === 0 && mKey === 'NOV' ? '105' : '') + '</td><td>' + d25 + '</td><td>' + (i === 0 && mKey === 'NOV' ? '6,745' : '') + '</td>' +
+                '<td class="num">' + fmt(t25, 1) + '</td><td class="num">' + fmt(f25, 0) + '</td><td class="num">' + fmt(p25, 0) + '</td><td class="num"><b>' + fmt(cum25, 0) + '</b></td><td class="sep-col"></td>' +
+                '<td>' + (i === 0 && mKey === 'NOV' ? '113' : '') + '</td><td>' + dk26 + '</td><td class="num">' + (tok26 === '' ? '' : fmt(tok26, 1)) + '</td>' +
+                '<td class="num">' + (far26 === '' ? '' : fmt(far26, 0)) + '</td><td class="num">' + (pad26 === '' ? '' : fmt(pad26, 2)) + '</td><td class="num"><b>' + (pad26 === '' && cum26 === 0 ? '' : fmt(cum26, 2)) + '</b></td></tr>';
+            });
+            tbody += '<tr class="total-row"><td colspan="4">कुल योग (2025-26)</td><td class="num">' + fmt(sT25, 1) + '</td><td class="num">' + fmt(sF25, 0) + '</td><td class="num">' + fmt(sP25, 0) + '</td><td class="num">' + fmt(cum25, 0) + '</td><td class="sep-col"></td><td colspan="2">कुल योग (2026-27)</td><td class="num">' + (sT26 > 0 ? fmt(sT26, 1) : '') + '</td><td class="num">' + (sF26 > 0 ? fmt(sF26, 0) : '') + '</td><td class="num">' + (sP26 > 0 ? fmt(sP26, 2) : '') + '</td><td class="num">' + (cum26 > 0 ? fmt(cum26, 2) : '') + '</td></tr>';
+            var div = document.createElement('div');
+            div.className = 'month-block';
+            div.innerHTML = '<div class="block-title"><span>धान खरीदी व टोकन तुलनात्मक</span><span>(' + mNames[mKey] + ')</span></div>' +
+              '<table class="comp-table"><thead><tr><th class="hdr-blue" rowspan="2">क्र.</th><th class="hdr-blue" rowspan="2">केन्द्र</th><th class="hdr-blue" rowspan="2">दिनांक</th><th class="hdr-blue" colspan="5">धान खरीदी 2025-26 (लॉक)</th><th class="sep-col"></th><th class="hdr-green" colspan="6">KMS - 2026-27 (मुंगेली)</th></tr>' +
+              '<tr><th class="sub-blue">दैनिक Limit</th><th class="sub-blue">जारी टोकन</th><th class="sub-blue">किसान</th><th class="sub-blue">धान खरीदी</th><th class="sub-blue">महा योग</th><th class="sep-col"></th><th class="sub-green">केन्द्र</th><th class="sub-green">दिनांक</th><th class="sub-green">टोकन जारी (' + unitLbl + ')</th><th class="sub-green">किसान</th><th class="sub-green">धान खरीदी (' + unitLbl + ')</th><th class="sub-green">महा योग</th></tr></thead><tbody>' + tbody + '</tbody></table>';
+            container.appendChild(div);
+          });
+
+          var sData = computeMonthlySummary(st);
+          var sumRows = sData.rows.map(function (r, idx) {
+            return '<tr><td>' + (idx + 1) + '</td><td><b>' + r.label + ' (2026-27)</b></td><td class="num">' + (r.tok > 0 ? fmt(r.tok, 1) : '') + '</td><td class="num">' + (r.far > 0 ? fmt(r.far, 0) : '') + '</td><td class="num">' + (r.pad > 0 ? fmt(r.pad, 2) : '') + '</td><td class="num"><b>' + (r.mahayog > 0 ? fmt(r.mahayog, 2) : '') + '</b></td></tr>';
+          }).join('');
+          sumRows += '<tr class="grand-row"><td colspan="2">कुल योग / महा योग (KMS 2026-27)</td><td class="num">' + (sData.grandTok > 0 ? fmt(sData.grandTok, 1) : '') + '</td><td class="num">' + (sData.grandFar > 0 ? fmt(sData.grandFar, 0) : '') + '</td><td class="num">' + (sData.grandPad > 0 ? fmt(sData.grandPad, 2) : '') + '</td><td class="num">' + (sData.grandMahayog > 0 ? fmt(sData.grandMahayog, 2) : '') + '</td></tr>';
+          sumWrap.innerHTML = '<table class="sum-table"><thead><tr><th>क्र.</th><th>माह</th><th>टोकन जारी (' + unitLbl + ')</th><th>किसान संख्या</th><th>धान खरीदी (' + unitLbl + ')</th><th>महा योग</th></tr></thead><tbody>' + sumRows + '</tbody></table>';
+        } catch (e) { setStatus('⚠️ तालिका रेंडर त्रुटि।', true); }
+      }
+
+      /* 5-Page Direct High-DPI Canvas 2D PDF Renderer */
+      function drawCellText(ctx, text, x, y, w, h, align, fontStr, color) {
+        ctx.save(); ctx.font = fontStr; ctx.fillStyle = color || '#000000'; ctx.textBaseline = 'middle';
+        var pad = 6;
+        if (align === 'right') { ctx.textAlign = 'right'; ctx.fillText(String(text), x + w - pad, y + h / 2); }
+        else if (align === 'left') { ctx.textAlign = 'left'; ctx.fillText(String(text), x + pad, y + h / 2); }
+        else { ctx.textAlign = 'center'; ctx.fillText(String(text), x + w / 2, y + h / 2); }
         ctx.restore();
       }
-      function renderSummaryCanvas(st) {
-        var W = 1240, H = 1754, canvas = document.createElement('canvas');
-        canvas.width = W; canvas.height = H;
-        var ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center'; ctx.font = 'bold 28px ' + PDF_FONT;
-        ctx.fillText('धान खरीदी व टोकन तुलनात्मक एवं माहवार समराइज रिपोर्ट', W / 2, 74);
-        var s = computeMonthlySummary(st), cols = [80, 268, 215, 165, 200, 200], hdrs = ['क्र.', 'माह', 'टोकन जारी (क्विंटल)', 'किसान संख्या', 'धान खरीदी (क्विंटल)', 'महा योग'];
-        var x = 56, y = 180, rowH = 56;
-        cols.forEach(function (w, i) { ctx.fillStyle = '#e6f4ea'; ctx.fillRect(x, y, w, rowH); ctx.strokeRect(x, y, w, rowH); drawCell(ctx, hdrs[i], x, y, w, rowH, 'center', 'bold 18px ' + PDF_FONT, '#14532d'); x += w; });
-        y += rowH;
-        s.rows.forEach(function (r, idx) {
-          x = 56;
-          var vals = [String(idx + 1), r.label + ' (2026-27)', r.tok > 0 ? fmt(r.tok, 1) : '', r.far > 0 ? fmt(r.far, 0) : '', r.pad > 0 ? fmt(r.pad, 2) : '', r.mahayog > 0 ? fmt(r.mahayog, 2) : ''];
-          cols.forEach(function (w, ci) { ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, rowH); ctx.strokeRect(x, y, w, rowH); drawCell(ctx, vals[ci], x, y, w, rowH, ci <= 1 ? 'center' : 'right', '18px ' + PDF_FONT, '#000'); x += w; });
-          y += rowH;
+
+      function renderSummaryPageToCanvas(st, totalPages) {
+        var W = 1240, H = 1754, canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+        var unitLbl = !(byId('tonMulToggle') && !byId('tonMulToggle').checked) ? 'क्विंटल (×10)' : 'टन (×1)';
+        ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.font = 'bold 30px ' + PDF_FONT; ctx.fillText('धान खरीदी व टोकन तुलनात्मक एवं माहवार समराइज रिपोर्ट', W / 2, 54);
+        ctx.font = 'bold 21px ' + PDF_FONT; ctx.fillStyle = '#334155';
+        ctx.fillText('जिला - मुंगेली (छ.ग.)  |  KMS 2025-26 बनाम 2026-27  |  इकाई: ' + unitLbl, W / 2, 98);
+        var s = computeMonthlySummary(st);
+        var cols = [
+          { label: 'क्र.', w: 80 }, { label: 'माह', w: 268 }, { label: 'टोकन जारी', w: 215 },
+          { label: 'किसान संख्या', w: 165 }, { label: 'धान खरीदी', w: 200 }, { label: 'महा योग', w: 200 }
+        ];
+        var cx = 56, sy = 190, hh = 62, rh = 56;
+        ctx.lineWidth = 1.5; ctx.strokeStyle = '#000000';
+        cols.forEach(function (c) {
+          ctx.fillStyle = '#e6f4ea'; ctx.fillRect(cx, sy, c.w, hh); ctx.strokeRect(cx, sy, c.w, hh);
+          drawCellText(ctx, c.label, cx, sy, c.w, hh, 'center', 'bold 19px ' + PDF_FONT, '#14532d'); cx += c.w;
         });
+        var ry = sy + hh;
+        s.rows.forEach(function (r, idx) {
+          cx = 56;
+          var vals = [String(idx + 1), r.label + ' (2026-27)', r.tok > 0 ? fmt(r.tok, 1) : '', r.far > 0 ? fmt(r.far, 0) : '', r.pad > 0 ? fmt(r.pad, 2) : '', r.mahayog > 0 ? fmt(r.mahayog, 2) : ''];
+          cols.forEach(function (c, ci) {
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(cx, ry, c.w, rh); ctx.strokeRect(cx, ry, c.w, rh);
+            drawCellText(ctx, vals[ci], cx, ry, c.w, rh, ci <= 1 ? 'center' : 'right', (ci === 1 || ci === 5 ? 'bold ' : '') + '19px ' + PDF_FONT, '#000000');
+            cx += c.w;
+          });
+          ry += rh;
+        });
+        cx = 56; var mw = cols[0].w + cols[1].w;
+        ctx.fillStyle = '#dcfce7'; ctx.fillRect(cx, ry, mw, rh + 6); ctx.strokeRect(cx, ry, mw, rh + 6);
+        drawCellText(ctx, 'कुल योग / महा योग (KMS 2026-27)', cx, ry, mw, rh + 6, 'center', 'bold 19px ' + PDF_FONT, '#000000');
+        cx += mw;
+        [s.grandTok > 0 ? fmt(s.grandTok, 1) : '', s.grandFar > 0 ? fmt(s.grandFar, 0) : '', s.grandPad > 0 ? fmt(s.grandPad, 2) : '', s.grandMahayog > 0 ? fmt(s.grandMahayog, 2) : ''].forEach(function (v, idx) {
+          var w = cols[idx + 2].w;
+          ctx.fillStyle = '#dcfce7'; ctx.fillRect(cx, ry, w, rh + 6); ctx.strokeRect(cx, ry, w, rh + 6);
+          drawCellText(ctx, v, cx, ry, w, rh + 6, 'right', 'bold 19px ' + PDF_FONT, '#000000'); cx += w;
+        });
+        ctx.textAlign = 'center'; ctx.fillStyle = '#475569'; ctx.font = '15px ' + PDF_FONT;
+        ctx.fillText('पृष्ठ 1 / ' + (totalPages || 5) + '  •  KMS 2026-27 माहवार समराइज रिपोर्ट (जिला - मुंगेली)  •  v91 Direct Canvas 2D PDF', W / 2, H - 46);
         return canvas;
       }
-      function renderMonthCanvas(mKey, st, startCum25, startCum26, pageNo) {
-        var W = 1240, H = 1754, canvas = document.createElement('canvas');
-        canvas.width = W; canvas.height = H;
-        var ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#0f172a'; ctx.textAlign = 'left'; ctx.font = 'bold 24px ' + PDF_FONT;
-        ctx.fillText('धान खरीदी व टोकन तुलनात्मक — ' + mKey + ' (पृष्ठ ' + pageNo + ' / 5)', 30, 52);
-        var rows25 = LOCKED_25_26[mKey] || [], cum25 = startCum25, cum26 = startCum26, y = 110, rH = 38;
-        rows25.forEach(function (r25, i) {
-          var d25 = r25[0], t25 = r25[1], p25 = r25[3];
-          cum25 += p25;
-          var parts = d25.split('/'), dk26 = parts.length === 3 ? parts[0] + '/' + parts[1] + '/' + (mKey === 'JAN' || mKey === 'FEB' ? '2027' : '2026') : d25;
-          var tok26 = getTokenFor2627(st, mKey, dk26), buy26 = st.BUY26 ? st.BUY26[dk26] : null;
-          var pad26 = (buy26 && buy26.p > 0) ? buy26.p : '';
-          if (pad26 !== '') cum26 = Number((cum26 + Number(pad26)).toFixed(2));
-          ctx.strokeRect(30, y, 1180, rH);
-          drawCell(ctx, (i + 1) + '  |  ' + d25 + '  |  25-26: ' + fmt(t25, 1) + ' / ' + fmt(cum25, 0) + '  ||  26-27 (' + dk26 + '): ' + (tok26 === '' ? '—' : fmt(tok26, 1)) + ' / ' + (cum26 > 0 ? fmt(cum26, 2) : '—'), 30, y, 1180, rH, 'center', '14px ' + PDF_FONT, '#000');
-          y += rH;
+
+      function renderMonthCompPageToCanvas(mKey, st, startCum25, startCum26, pageNo, totalPages) {
+        var W = 1240, H = 1754, canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+        var mNames = { NOV: 'नवंबर माह', DEC: 'दिसंबर माह', JAN: 'जनवरी माह', FEB: 'फरवरी माह' };
+        var marginX = 30;
+        ctx.fillStyle = '#0f172a'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.font = 'bold 26px ' + PDF_FONT;
+        ctx.fillText('धान खरीदी व टोकन तुलनात्मक — (' + mNames[mKey] + ')', marginX, 34);
+        ctx.textAlign = 'right'; ctx.font = '17px ' + PDF_FONT; ctx.fillStyle = '#334155';
+        ctx.fillText('जिला - मुंगेली (छ.ग.) | पृष्ठ ' + pageNo + ' / ' + totalPages, W - marginX, 40);
+        var colW = [38, 44, 88, 62, 86, 58, 86, 98, 12, 44, 88, 96, 62, 102, 116];
+        var lGW = colW[3] + colW[4] + colW[5] + colW[6] + colW[7];
+        var rGW = colW[9] + colW[10] + colW[11] + colW[12] + colW[13] + colW[14];
+        var topY = 82, h1 = 36, h2 = 44, tH = h1 + h2, x = marginX;
+        ctx.strokeStyle = '#000000'; ctx.lineWidth = 1.1;
+        ['क्र.', 'केन्द्र', 'दिनांक'].forEach(function (lbl, idx) {
+          ctx.fillStyle = '#dbeafe'; ctx.fillRect(x, topY, colW[idx], tH); ctx.strokeRect(x, topY, colW[idx], tH);
+          drawCellText(ctx, lbl, x, topY, colW[idx], tH, 'center', 'bold 14px ' + PDF_FONT, '#1e3a8a'); x += colW[idx];
         });
+        ctx.fillStyle = '#dbeafe'; ctx.fillRect(x, topY, lGW, h1); ctx.strokeRect(x, topY, lGW, h1);
+        drawCellText(ctx, 'धान खरीदी 2025-26 (लॉक)', x, topY, lGW, h1, 'center', 'bold 15px ' + PDF_FONT, '#1e3a8a');
+        var sx = x;
+        ['दैनिक Limit', 'जारी टोकन', 'किसान', 'धान खरीदी', 'महा योग'].forEach(function (lbl, idx) {
+          var w = colW[3 + idx]; ctx.fillStyle = '#eff6ff'; ctx.fillRect(sx, topY + h1, w, h2); ctx.strokeRect(sx, topY + h1, w, h2);
+          drawCellText(ctx, lbl, sx, topY + h1, w, h2, 'center', 'bold 12px ' + PDF_FONT, '#0f172a'); sx += w;
+        });
+        x += lGW + colW[8];
+        ctx.fillStyle = '#dcfce7'; ctx.fillRect(x, topY, rGW, h1); ctx.strokeRect(x, topY, rGW, h1);
+        drawCellText(ctx, 'KMS - 2026-27 (मुंगेली)', x, topY, rGW, h1, 'center', 'bold 15px ' + PDF_FONT, '#14532d');
+        sx = x;
+        ['केन्द्र', 'दिनांक', 'टोकन', 'किसान', 'धान खरीदी', 'महा योग'].forEach(function (lbl, idx) {
+          var w = colW[9 + idx]; ctx.fillStyle = '#f0fdf4'; ctx.fillRect(sx, topY + h1, w, h2); ctx.strokeRect(sx, topY + h1, w, h2);
+          drawCellText(ctx, lbl, sx, topY + h1, w, h2, 'center', 'bold 12px ' + PDF_FONT, '#0f172a'); sx += w;
+        });
+        var rows25 = LOCKED_25_26[mKey] || [];
+        var rowH = Math.min(44, Math.max(30, Math.floor((H - (topY + tH) - 110) / Math.max(1, rows25.length + 1))));
+        var cum25 = startCum25, cum26 = startCum26, ry = topY + tH;
+        rows25.forEach(function (r25, i) {
+          cum25 += r25[3];
+          var parts = r25[0].split('/');
+          var dk26 = parts[0] + '/' + parts[1] + '/' + (mKey === 'JAN' || mKey === 'FEB' ? '2027' : '2026');
+          var tok26 = getTokenFor2627(st, mKey, dk26);
+          var buy26 = st.BUY26 ? st.BUY26[dk26] : null;
+          var far26 = (buy26 && buy26.f > 0) ? buy26.f : '';
+          var pad26 = (buy26 && buy26.p > 0) ? buy26.p : '';
+          if (pad26 !== '') cum26 += Number(pad26);
+          var vals = [String(i + 1), i === 0 && mKey === 'NOV' ? '105' : '', r25[0], i === 0 && mKey === 'NOV' ? '6,745' : '', fmt(r25[1], 1), fmt(r25[2], 0), fmt(r25[3], 0), fmt(cum25, 0), '', i === 0 && mKey === 'NOV' ? '113' : '', dk26, tok26 === '' ? '' : fmt(tok26, 1), far26 === '' ? '' : fmt(far26, 0), pad26 === '' ? '' : fmt(pad26, 2), pad26 === '' && cum26 === 0 ? '' : fmt(cum26, 2)];
+          x = marginX;
+          vals.forEach(function (v, ci) {
+            if (ci === 8) { x += colW[ci]; return; }
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(x, ry, colW[ci], rowH); ctx.strokeRect(x, ry, colW[ci], rowH);
+            drawCellText(ctx, v, x, ry, colW[ci], rowH, ((ci >= 4 && ci <= 7) || (ci >= 11 && ci <= 14)) ? 'right' : 'center', ((ci === 7 || ci === 14) ? 'bold ' : '') + '12.5px ' + PDF_FONT, '#000000');
+            x += colW[ci];
+          });
+          ry += rowH;
+        });
+        ctx.textAlign = 'center'; ctx.fillStyle = '#475569'; ctx.font = '14px ' + PDF_FONT;
+        ctx.fillText('पृष्ठ ' + pageNo + ' / ' + totalPages + '  •  धान खरीदी व टोकन तुलनात्मक (' + mNames[mKey] + ')  •  v91 Direct Canvas 2D PDF', W / 2, H - 36);
         return { canvas: canvas, cum25: cum25, cum26: cum26 };
       }
-      async function warmSharePDFCache() {
-        if (__pendingShareBlob) return __pendingShareBlob;
-        if (__cachePromise) return __cachePromise;
-        __cachePromise = (async function () {
+
+      async function createUnifiedPDFFile() {
+        try {
           var st = loadState();
-          var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          try { pdf.setProperties({ title: DISPLAY_HINDI_TITLE, creator: 'Mungeli KMS v75 PWA' }); } catch (e) {}
-          var pageW = pdf.internal.pageSize.getWidth(), pageH = pdf.internal.pageSize.getHeight();
-          pdf.addImage(renderSummaryCanvas(st).toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pageW, pageH, undefined, 'FAST');
-          var cum25 = 0, cum26 = 0, months = ['NOV', 'DEC', 'JAN', 'FEB'];
-          for (var i = 0; i < months.length; i++) {
-            var res = renderMonthCanvas(months[i], st, cum25, cum26, i + 2);
-            cum25 = res.cum25; cum26 = res.cum26;
-            pdf.addPage();
-            pdf.addImage(res.canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pageW, pageH, undefined, 'FAST');
+          var ms = getSelectedMonths();
+          if (!ms.length) ms = ['NOV', 'DEC', 'JAN', 'FEB'];
+          var totalPages = 1 + ms.length;
+          if (window.jspdf && typeof window.jspdf.jsPDF === 'function') {
+            var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+            var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+            pdf.addImage(renderSummaryPageToCanvas(st, totalPages).toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pw, ph, undefined, 'FAST');
+            var c25 = 0, c26 = 0;
+            for (var i = 0; i < ms.length; i++) {
+              var r = renderMonthCompPageToCanvas(ms[i], st, c25, c26, i + 2, totalPages);
+              c25 = r.cum25; c26 = r.cum26;
+              pdf.addPage();
+              pdf.addImage(r.canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pw, ph, undefined, 'FAST');
+            }
+            return new File([pdf.output('blob')], SAFE_PDF_NAME, { type: 'application/pdf' });
           }
-          __pendingShareBlob = pdf.output('blob');
-          __cachePromise = null;
-          return __pendingShareBlob;
-        })();
-        return __cachePromise;
+        } catch (e) {}
+        return null;
       }
+
       async function downloadUnifiedReportPDF() {
-        var blob = await warmSharePDFCache();
-        triggerBlobDownload(blob, SAFE_PDF_NAME);
+        setStatus('⏳ चयनित माह का PDF तैयार हो रहा है...', false);
+        var f = await createUnifiedPDFFile();
+        if (!f) { window.print(); return; }
+        triggerDownload(f, SAFE_PDF_NAME);
         setStatus('✅ "' + SAFE_PDF_NAME + '" डाउनलोड हो गया।', false);
       }
+
       async function shareUnifiedReportPDFWhatsApp() {
-        var blob = await warmSharePDFCache();
-        var file = new File([blob], SAFE_PDF_NAME, { type: 'application/pdf' });
-        byId('shareModalFileName').textContent = SAFE_PDF_NAME + ' • ' + Math.max(1, Math.round(blob.size / 1024)) + ' KB • 5 पृष्ठ';
-        byId('sharePreviewContent').innerHTML = (byId('monthlySummaryTableWrap').outerHTML || '') + '<div style="margin-top:8px;"></div>' + (byId('reportContainer').innerHTML || '');
-        byId('shareModalDownloadBtn').onclick = function () { triggerBlobDownload(blob, SAFE_PDF_NAME); };
-        byId('shareModalNativeBtn').onclick = async function () {
-          if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-            try { await navigator.share({ files: [file] }); return; } catch (e) {}
+        try {
+          var st = loadState(), pv = byId('sharePreviewContent');
+          var ms = getSelectedMonths();
+          if (!ms.length) ms = ['NOV', 'DEC', 'JAN', 'FEB'];
+          var totalPages = 1 + ms.length;
+          pv.innerHTML = '';
+          var c1 = renderSummaryPageToCanvas(st, totalPages);
+          c1.style.cssText = 'width:100%;height:auto;display:block;border:1px solid #cbd5e1;margin-bottom:10px;';
+          pv.appendChild(c1);
+          var c25 = 0, c26 = 0;
+          for (var i = 0; i < ms.length; i++) {
+            var r = renderMonthCompPageToCanvas(ms[i], st, c25, c26, i + 2, totalPages);
+            c25 = r.cum25; c26 = r.cum26;
+            r.canvas.style.cssText = 'width:100%;height:auto;display:block;border:1px solid #cbd5e1;margin-bottom:10px;';
+            pv.appendChild(r.canvas);
           }
-          triggerBlobDownload(blob, SAFE_PDF_NAME);
-        };
-        byId('sharePdfModal').classList.add('open');
+          byId('shareModalDownloadBtn').onclick = downloadUnifiedReportPDF;
+          byId('shareModalNativeBtn').onclick = async function () {
+            var f = await createUnifiedPDFFile();
+            if (f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })) {
+              try { await navigator.share({ files: [f] }); return; } catch (e) {}
+            }
+            if (f) triggerDownload(f, SAFE_PDF_NAME);
+          };
+          byId('sharePdfModal').classList.add('open');
+        } catch (e) { setStatus('⚠️ शेयर प्रीव्यू त्रुटि।', true); }
       }
-      function closeSharePdfModal() { byId('sharePdfModal').classList.remove('open'); }
+
+      function closeSharePdfModal() { if (byId('sharePdfModal')) byId('sharePdfModal').classList.remove('open'); }
       function adjustShareZoom(d) {
-        __shareZoom = Math.max(0.6, Math.min(2.0, Number((__shareZoom + d).toFixed(2))));
-        byId('shareZoomLabel').textContent = Math.round(__shareZoom * 100) + '%';
-        byId('sharePreviewContent').style.transform = 'scale(' + __shareZoom + ')';
+        __shareZoom = Math.max(0.6, Math.min(2.0, __shareZoom + d));
+        if (byId('shareZoomLabel')) byId('shareZoomLabel').textContent = Math.round(__shareZoom * 100) + '%';
+        if (byId('sharePreviewContent')) byId('sharePreviewContent').style.transform = 'scale(' + __shareZoom + ')';
       }
+
+      /* Export / Backup / ZIP */
+      function triggerDownload(blob, name) {
+        try {
+          var u = URL.createObjectURL(blob), a = document.createElement('a');
+          a.href = u; a.download = name; a.click();
+          setTimeout(function () { try { URL.revokeObjectURL(u); } catch (e) {} }, 8000);
+        } catch (e) {}
+      }
+
       function openReportInTab() {
-        var blob = new Blob(['<!DOCTYPE html>' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
-        var url = URL.createObjectURL(blob); window.open(url, '_blank', 'noopener');
+        try {
+          window.open(URL.createObjectURL(new Blob(['<!DOCTYPE html>' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' })), '_blank', 'noopener');
+        } catch (e) {}
       }
-      function backupJSON() { triggerBlobDownload(new Blob([JSON.stringify({ locked_25_26: LOCKED_25_26, state_26_27: loadState() }, null, 2)], { type: 'application/json' }), 'mungeli_v75_backup.json'); }
+
+      function backupJSON() {
+        triggerDownload(new Blob([JSON.stringify({ locked_25_26: LOCKED_25_26, state_26_27: loadState() }, null, 2)], { type: 'application/json' }), 'mungeli_v91_backup.json');
+      }
+
       function exportExcel() {
-        if (!window.XLSX) return;
-        var st = loadState(), rows = [['माह', 'दिनांक 26-27', 'टोकन जारी (क्विंटल)', 'किसान', 'धान खरीदी (क्विंटल)']];
-        ['NOV', 'DEC', 'JAN', 'FEB'].forEach(function (mKey) {
-          (LOCKED_25_26[mKey] || []).forEach(function (r25) {
-            var parts = r25[0].split('/'), dk26 = parts.length === 3 ? parts[0] + '/' + parts[1] + '/' + (mKey === 'JAN' || mKey === 'FEB' ? '2027' : '2026') : r25[0];
-            var buy = st.BUY26 ? st.BUY26[dk26] : null;
-            rows.push([mKey, dk26, getTokenFor2627(st, mKey, dk26), buy ? buy.f : '', buy ? buy.p : '']);
+        try {
+          if (!window.XLSX) { setStatus('⚠️ Excel लाइब्रेरी लोड नहीं हुई।', true); return; }
+          var st = loadState(), rows = [['Month', 'Date_25_26', 'Date_26_27', 'Token_Q', 'Farmers', 'Paddy_Q']];
+          var ms = getSelectedMonths();
+          if (!ms.length) ms = ['NOV', 'DEC', 'JAN', 'FEB'];
+          ms.forEach(function (m) {
+            LOCKED_25_26[m].forEach(function (r) {
+              var p = r[0].split('/'), dk = p[0] + '/' + p[1] + '/' + (m === 'JAN' || m === 'FEB' ? '2027' : '2026');
+              var b = st.BUY26 ? st.BUY26[dk] : null;
+              rows.push([m, r[0], dk, getTokenFor2627(st, m, dk), b ? b.f : '', b ? b.p : '']);
+            });
           });
-        });
-        var wb = window.XLSX.utils.book_new();
-        window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(rows), 'KMS_26_27');
-        window.XLSX.writeFile(wb, 'टोकन_तुलनात्मक_26-27_मुंगेली_v75.xlsx');
+          var wb = window.XLSX.utils.book_new();
+          window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(rows), 'KMS_26_27');
+          window.XLSX.writeFile(wb, 'Mungeli_KMS_26_27_v91.xlsx');
+        } catch (e) { setStatus('⚠️ Excel एक्सपोर्ट त्रुटि।', true); }
       }
 
-      window.toggleLoginPasswordVisibility = toggleLoginPasswordVisibility;
-      window.attemptMasterLogin = attemptMasterLogin;
-      window.resetMasterCredentials = resetMasterCredentials;
-      window.openResetPasswordModal = openResetPasswordModal;
-      window.closeResetPasswordModal = closeResetPasswordModal;
-      window.saveCustomPasswordInModal = saveCustomPasswordInModal;
-      window.restoreDefaultPasswordInModal = restoreDefaultPasswordInModal;
-      window.logoutMasterSession = logoutMasterSession;
-      window.triggerPwaInstall = triggerPwaInstall;
-      window.downloadGithubPackageZip = downloadGithubPackageZip;
-      window.onCardUpload = onCardUpload; window.closeReplaceModal = closeReplaceModal; window.toggleCardChecks = toggleCardChecks;
-      window.clearCardFiles = clearCardFiles; window.resetCardData = resetCardData; window.resetAllCards = resetAllCards;
-      window.openCardPreview = openCardPreview; window.closePreviewModal = closePreviewModal;
-      window.prevPreviewPage = prevPreviewPage; window.nextPreviewPage = nextPreviewPage; window.setPreviewScale = setPreviewScale;
-      window.openReportInTab = openReportInTab; window.downloadUnifiedReportPDF = downloadUnifiedReportPDF;
-      window.shareUnifiedReportPDFWhatsApp = shareUnifiedReportPDFWhatsApp; window.closeSharePdfModal = closeSharePdfModal;
-      window.adjustShareZoom = adjustShareZoom; window.backupJSON = backupJSON; window.exportExcel = exportExcel;
-      window.cardFiles = cardFiles;
+      async function onGitHubZipUpload(input) {
+        try {
+          var f = input && input.files && input.files[0];
+          if (!f || !window.JSZip) return;
+          var zip = await window.JSZip.loadAsync(await f.arrayBuffer());
+          for (var name of Object.keys(zip.files)) {
+            if (name.endsWith('.json')) {
+              var parsed = JSON.parse(await zip.files[name].async('string'));
+              saveState(parsed.state_26_27 || parsed);
+              renderReport();
+            }
+          }
+          setStatus('✅ GitHub ZIP (' + f.name + ') लोड हो गया।', false);
+        } catch (e) { setStatus('⚠️ ZIP पढ़ने में त्रुटि।', true); }
+        if (input) input.value = '';
+      }
 
-      window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPwaPrompt = e; });
-      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      async function downloadGitHubRepoZip() {
+        try {
+          if (!window.JSZip) { setStatus('⚠️ JSZip लाइब्रेरी लोड नहीं हुई।', true); return; }
+          var zip = new window.JSZip();
+          zip.file('index.html', '<!DOCTYPE html>' + document.documentElement.outerHTML);
+          zip.file('manifest.json', JSON.stringify({ name: 'मुंगेली KMS 2026-27', short_name: 'मुंगेली KMS', start_url: './index.html', display: 'standalone', theme_color: '#064e3b' }, null, 2));
+          zip.file('sw.js', "const C='mungeli-kms-v91';self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});");
+          triggerDownload(await zip.generateAsync({ type: 'blob' }), 'mungeli-kms-2026-27-pwa-v91.zip');
+        } catch (e) { setStatus('⚠️ ZIP बनाने में त्रुटि।', true); }
       }
-      var restoreEl = byId('jsonRestore');
-      if (restoreEl) {
-        restoreEl.addEventListener('change', async function (e) {
-          var f = e.target.files && e.target.files[0];
-          if (!f) return;
-          try {
-            var parsed = JSON.parse(await f.text());
-            saveState(parsed.state_26_27 || parsed);
-            renderReport();
-            setStatus('✅ JSON बैकअप रिस्टोर हो गया।', false);
-          } catch (err) { setStatus('⚠️ अमान्य JSON फ़ाइल।', true); }
-        });
+
+      function triggerPWAInstall() {
+        setStatus('📲 मोबाइल Chrome में "Add to Home screen / Install app" चुनें।', false);
       }
-      var mulEl = byId('tonMulToggle');
-      if (mulEl) mulEl.addEventListener('change', renderReport);
-      var saved = getSavedCredentials();
-      if (saved && saved.pass) byId('loginPassword').value = saved.pass;
-      if (saved && saved.loggedIn) byId('loginGateOverlay').classList.add('hidden-gate');
-      CARDS.forEach(renderCardUI);
-      renderReport();
+
+      Object.assign(window, {
+        syncAuthGateUI: syncAuthGateUI,
+        submitLogin: submitLogin,
+        logoutAdmin: logoutAdmin,
+        openPasswordResetModal: openPasswordResetModal,
+        closePasswordResetModal: closePasswordResetModal,
+        saveNewPassword: saveNewPassword,
+        restoreDefaultPassword: restoreDefaultPassword,
+        onCardUpload: onCardUpload,
+        toggleCardChecks: toggleCardChecks,
+        clearCardFiles: clearCardFiles,
+        resetCardData: resetCardData,
+        resetAllCards: resetAllCards,
+        openCardPreview: openCardPreview,
+        closePreviewModal: closePreviewModal,
+        prevPreviewPage: prevPreviewPage,
+        nextPreviewPage: nextPreviewPage,
+        setPreviewScale: setPreviewScale,
+        renderReport: renderReport,
+        downloadUnifiedReportPDF: downloadUnifiedReportPDF,
+        shareUnifiedReportPDFWhatsApp: shareUnifiedReportPDFWhatsApp,
+        closeSharePdfModal: closeSharePdfModal,
+        adjustShareZoom: adjustShareZoom,
+        openReportInTab: openReportInTab,
+        backupJSON: backupJSON,
+        exportExcel: exportExcel,
+        onGitHubZipUpload: onGitHubZipUpload,
+        downloadGitHubRepoZip: downloadGitHubRepoZip,
+        triggerPWAInstall: triggerPWAInstall,
+        getSelectedMonths: getSelectedMonths,
+        onMonthFilterChange: onMonthFilterChange,
+        selectAllMonths: selectAllMonths
+      });
+
+      function boot() {
+        try {
+          if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          }
+        } catch (e) {}
+        try {
+          var jr = byId('jsonRestore');
+          if (jr) {
+            jr.addEventListener('change', async function (e) {
+              var f = e.target && e.target.files ? e.target.files[0] : null;
+              if (!f) return;
+              try {
+                var p = JSON.parse(await f.text());
+                saveState(p.state_26_27 || p);
+                renderReport();
+                setStatus('✅ JSON रिस्टोर हो गया।', false);
+              } catch (err) { setStatus('⚠️ अमान्य JSON फ़ाइल।', true); }
+            });
+          }
+        } catch (e) {}
+        try { syncAuthGateUI(); } catch (e) {}
+        try { CARDS.forEach(renderCardUI); } catch (e) {}
+        try { renderReport(); } catch (e) {}
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+      else boot();
     })();
   </script>
 
-</body></html>
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>

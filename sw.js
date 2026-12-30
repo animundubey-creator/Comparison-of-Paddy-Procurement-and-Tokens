@@ -1,4 +1,1 @@
-const CACHE_NAME = 'mungeli-kms-2026-27-v75';
-self.addEventListener('install', function (e) { self.skipWaiting(); });
-self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
-self.addEventListener('fetch', function (e) { e.respondWith(fetch(e.request).catch(function () { return caches.match('./index.html'); })); });
+const C='mungeli-kms-v91';self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});
